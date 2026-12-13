@@ -1,0 +1,3210 @@
+{
+ "versao": 1,
+ "atualizado_em": "2026-12-13T15:53:36+00:00",
+ "origem": "importacao: iFood + catalogo de combos",
+ "produtos": [
+  {
+   "id": "combo-bob-pinga",
+   "codigo_pdv": "",
+   "nome": "Combo Bob Pinga",
+   "descricao": "1 Bob Pinga 975 ml, 1 Baly Caipirinha, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 60.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Bob Pinga 975 ml",
+    "1 Baly Caipirinha",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 0,
+   "foto": "fotos/01-combo-bob-pinga.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "chopp-unsa-bier-pilsen",
+   "codigo_pdv": "",
+   "nome": "Chopp Unsa Bier Pilsen",
+   "descricao": "1 Chopp Unsa Bier Pilsen 2 L",
+   "categoria": "chopp",
+   "preco": 25.9,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 1,
+   "foto": "fotos/02-chopps.jpg",
+   "origem": [
+    "catalogo_combos",
+    "ifood"
+   ],
+   "nome_ifood": "Chopp Unsa 2l"
+  },
+  {
+   "id": "chopp-thann-pilsen",
+   "codigo_pdv": "",
+   "nome": "Chopp Thann Pilsen",
+   "descricao": "1 Chopp Thann Pilsen 1,5 L",
+   "categoria": "chopp",
+   "preco": 18.0,
+   "preco_promocional": null,
+   "volume": "1,5 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 2,
+   "foto": "fotos/02-chopps.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "chopp-thann-vinho",
+   "codigo_pdv": "",
+   "nome": "Chopp Thann Vinho",
+   "descricao": "1 Chopp Thann Vinho 1,5 L",
+   "categoria": "chopp",
+   "preco": 20.99,
+   "preco_promocional": null,
+   "volume": "1,5 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 3,
+   "foto": "fotos/02-chopps.jpg",
+   "origem": [
+    "catalogo_combos",
+    "ifood"
+   ],
+   "nome_ifood": "Chopp Thann Bier vinho 1,5l"
+  },
+  {
+   "id": "combo-busca-brisa",
+   "codigo_pdv": "",
+   "nome": "Combo Busca Brisa",
+   "descricao": "1 Busca Brisa 1 L, 1 Baly Tadala, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 70.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Busca Brisa 1 L",
+    "1 Baly Tadala",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 4,
+   "foto": "fotos/03-combo-busca-brisa.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "combo-smirnoff",
+   "codigo_pdv": "",
+   "nome": "Combo Smirnoff",
+   "descricao": "1 Vodka Smirnoff, 1 Baly Melancia 2 L, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 84.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Vodka Smirnoff",
+    "1 Baly Melancia 2 L",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 5,
+   "foto": "fotos/04-combo-smirnoff.jpg",
+   "origem": [
+    "catalogo_combos",
+    "ifood"
+   ],
+   "nome_ifood": "Kit Smirnoff + Baly 2l + Gelo"
+  },
+  {
+   "id": "combo-rajska",
+   "codigo_pdv": "",
+   "nome": "Combo Rajska",
+   "descricao": "1 Vodka Rajska 1 L, 1 Baly Tradicional, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 50.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Vodka Rajska 1 L",
+    "1 Baly Tradicional",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 6,
+   "foto": "fotos/05-combo-rajska.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "combo-ninnoff",
+   "codigo_pdv": "",
+   "nome": "Combo Ninnoff",
+   "descricao": "1 Ninnoff Original 900 ml, 1 Baly Tradicional, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 42.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Ninnoff Original 900 ml",
+    "1 Baly Tradicional",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 7,
+   "foto": "fotos/06-combo-ninnoff.jpg",
+   "origem": [
+    "catalogo_combos",
+    "ifood"
+   ],
+   "nome_ifood": "Kit Ninnoff + Baly + gelo"
+  },
+  {
+   "id": "combo-black-fire",
+   "codigo_pdv": "",
+   "nome": "Combo Black Fire",
+   "descricao": "1 Black Fire Canela 1 L, 1 Baly Tradicional, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 55.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Black Fire Canela 1 L",
+    "1 Baly Tradicional",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 8,
+   "foto": "fotos/07-combo-black-fire.jpg",
+   "origem": [
+    "catalogo_combos",
+    "ifood"
+   ],
+   "nome_ifood": "Kit whisky Black Fire Canela 1l + gelo 2,5kg + Baly 2l"
+  },
+  {
+   "id": "combo-passport",
+   "codigo_pdv": "",
+   "nome": "Combo Passport",
+   "descricao": "1 Whisky Passport Selection 1 L, 1 Baly Tradicional, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 90.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Whisky Passport Selection 1 L",
+    "1 Baly Tradicional",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 9,
+   "foto": "fotos/08-combo-passport.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "combo-white-horse",
+   "codigo_pdv": "",
+   "nome": "Combo White Horse",
+   "descricao": "1 Whisky White Horse 1 L, 1 Baly Tradicional, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 120.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Whisky White Horse 1 L",
+    "1 Baly Tradicional",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 10,
+   "foto": "fotos/09-combo-white-horse.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "combo-jack-daniel-s",
+   "codigo_pdv": "",
+   "nome": "Combo Jack Daniel's",
+   "descricao": "1 Whisky Jack Daniel's Old No. 7 1 L, 1 Baly Tradicional, 1 gelo 2,5 kg",
+   "categoria": "combos",
+   "preco": 190.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [
+    "1 Whisky Jack Daniel's Old No. 7 1 L",
+    "1 Baly Tradicional",
+    "1 gelo 2",
+    "5 kg"
+   ],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": true,
+   "ordem": 11,
+   "foto": "fotos/10-combo-jack-daniels.jpg",
+   "origem": [
+    "catalogo_combos"
+   ]
+  },
+  {
+   "id": "bebida-alcoolica-mista-bob-pinga-975ml",
+   "codigo_pdv": "",
+   "nome": "Bebida Alcoólica Mista Bob Pinga 975ml",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 34.9,
+   "preco_promocional": null,
+   "volume": "975 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 100,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "busca-brisa",
+   "codigo_pdv": "",
+   "nome": "Busca Brisa",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 51.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 101,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "cachaca-pirassununga-51-965ml",
+   "codigo_pdv": "",
+   "nome": "Cachaça Pirassununga 51 965ml",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 22.0,
+   "preco_promocional": null,
+   "volume": "965 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 102,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "destilado-gin-rock-s-doce",
+   "codigo_pdv": "",
+   "nome": "Destilado Gin Rock's Doce",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 49.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 103,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "destilado-gin-rock-s-seco",
+   "codigo_pdv": "",
+   "nome": "Destilado Gin Rock's seco",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 49.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 104,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "dreher-900ml",
+   "codigo_pdv": "",
+   "nome": "Dreher 900ml",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 32.9,
+   "preco_promocional": null,
+   "volume": "900 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 105,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "licor-fino-de-ervas-jagehaus-750ml",
+   "codigo_pdv": "",
+   "nome": "Licor Fino de Ervas Jagehaus 750ml",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 99.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 106,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "cachaca-velho-barreiro-910ml",
+   "codigo_pdv": "",
+   "nome": "Cachaça Velho Barreiro 910ml",
+   "descricao": "",
+   "categoria": "destilados",
+   "preco": 22.0,
+   "preco_promocional": null,
+   "volume": "910 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 107,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "vodka-ninnoff-original-960ml",
+   "codigo_pdv": "",
+   "nome": "Vodka Ninnoff Original 960ml",
+   "descricao": "",
+   "categoria": "vodkas",
+   "preco": 18.5,
+   "preco_promocional": null,
+   "volume": "960 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 108,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "vodka-rajska-1l",
+   "codigo_pdv": "",
+   "nome": "Vodka Rajska 1l",
+   "descricao": "",
+   "categoria": "vodkas",
+   "preco": 34.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 109,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "vodka-smirnoff-998ml",
+   "codigo_pdv": "",
+   "nome": "Vodka Smirnoff 998ml",
+   "descricao": "",
+   "categoria": "vodkas",
+   "preco": 64.99,
+   "preco_promocional": null,
+   "volume": "998 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 110,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Destilados"
+  },
+  {
+   "id": "black-fire-canela-1l",
+   "codigo_pdv": "",
+   "nome": "Black Fire Canela 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 33.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 111,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "black-fire-tradicional-1l",
+   "codigo_pdv": "",
+   "nome": "Black Fire Tradicional 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 33.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 112,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "jack-fire-1l",
+   "codigo_pdv": "",
+   "nome": "Jack Fire 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 229.0,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 113,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "jack-maca-1l",
+   "codigo_pdv": "",
+   "nome": "Jack Maçã 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 229.0,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 114,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "jack-mel-1l",
+   "codigo_pdv": "",
+   "nome": "Jack Mel 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 229.0,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 115,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "jack-tradicional-1l",
+   "codigo_pdv": "",
+   "nome": "Jack tradicional 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 229.0,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 116,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "white-horse-1l",
+   "codigo_pdv": "",
+   "nome": "White Horse 1l",
+   "descricao": "",
+   "categoria": "whiskies",
+   "preco": 119.0,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 117,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Whisky"
+  },
+  {
+   "id": "maracutala-batida-de-morango",
+   "codigo_pdv": "",
+   "nome": "Maracutala Batida de Morango",
+   "descricao": "",
+   "categoria": "maracutala",
+   "preco": 59.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 118,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maracutala"
+  },
+  {
+   "id": "maracutala-chocolate-branco",
+   "codigo_pdv": "",
+   "nome": "Maracutala chocolate branco",
+   "descricao": "",
+   "categoria": "maracutala",
+   "preco": 59.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 119,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maracutala"
+  },
+  {
+   "id": "maracutala-batida-de-coco",
+   "codigo_pdv": "",
+   "nome": "Maracutala Batida de Coco",
+   "descricao": "",
+   "categoria": "maracutala",
+   "preco": 59.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 120,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maracutala"
+  },
+  {
+   "id": "maracutala-batida-de-chocolate",
+   "codigo_pdv": "",
+   "nome": "Maracutala Batida de Chocolate",
+   "descricao": "",
+   "categoria": "maracutala",
+   "preco": 59.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 121,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maracutala"
+  },
+  {
+   "id": "licor-batida-doce-de-leite-cremoso-maracutala-750ml",
+   "codigo_pdv": "",
+   "nome": "Licor Batida Doce de Leite Cremoso Maracutala 750ml",
+   "descricao": "",
+   "categoria": "maracutala",
+   "preco": 59.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 122,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maracutala"
+  },
+  {
+   "id": "quentao-do-gabi",
+   "codigo_pdv": "",
+   "nome": "Quentão Do Gabi",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 19.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 123,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-reservado-merlot-concha-y-toro-750ml",
+   "codigo_pdv": "",
+   "nome": "Vinho Reservado Merlot Concha Y Toro 750ml",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 46.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 124,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-reservado-sauvignon-blanc-concha-y-toro-750ml",
+   "codigo_pdv": "",
+   "nome": "Vinho Reservado Sauvignon Blanc Concha Y Toro 750ml",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 46.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 125,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-sangue-de-boi-suave-750ml",
+   "codigo_pdv": "",
+   "nome": "Vinho Sangue de Boi Suave 750ml",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 21.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 126,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "concha-y-toro-carmenere-750ml",
+   "codigo_pdv": "",
+   "nome": "Concha Y Toro Carmenere 750ml",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 46.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 127,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-branco-concha-y-toro-chardonnay-reservado-pedro-jimene",
+   "codigo_pdv": "",
+   "nome": "Vinho Branco Concha Y Toro Chardonnay Reservado Pedro Jimenez 750ml",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 46.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 128,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-chileno-tinto-meio-seco-reservado-cabernet-sauvignon-c",
+   "codigo_pdv": "",
+   "nome": "Vinho Chileno Tinto Meio Seco Reservado Cabernet Sauvignon Concha Y Toro 750ml",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 46.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 129,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-del-prado-tinto-suave-1-9l",
+   "codigo_pdv": "",
+   "nome": "Vinho Del Prado tinto suave 1,9l",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 24.0,
+   "preco_promocional": null,
+   "volume": "1,9 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 130,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-del-prado-tinto-seco-1-9l",
+   "codigo_pdv": "",
+   "nome": "Vinho Del Prado tinto seco 1,9l",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 24.0,
+   "preco_promocional": null,
+   "volume": "1,9 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 131,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-del-prado-branco-suave-1-9l",
+   "codigo_pdv": "",
+   "nome": "Vinho Del Prado Branco Suave 1,9l",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 24.0,
+   "preco_promocional": null,
+   "volume": "1,9 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 132,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "vinho-del-prado-branco-seco-1-9l",
+   "codigo_pdv": "",
+   "nome": "Vinho Del Prado branco seco 1,9l",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 24.0,
+   "preco_promocional": null,
+   "volume": "1,9 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 133,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "cooler-de-pessego-del-prado-1-45l",
+   "codigo_pdv": "",
+   "nome": "Cooler de Pêssego Del Prado 1,45l",
+   "descricao": "",
+   "categoria": "vinhos",
+   "preco": 24.0,
+   "preco_promocional": null,
+   "volume": "1,45 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 134,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Vinho"
+  },
+  {
+   "id": "cerveja-original-lata-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Original Lata 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 8.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 135,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-pilsen-brahma-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Pilsen Brahma 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 7.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 136,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-pilsen-original-473ml-pack-12-unidades",
+   "codigo_pdv": "",
+   "nome": "Cerveja Pilsen Original 473ml Pack 12 unidades",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 96.0,
+   "preco_promocional": null,
+   "volume": "473 ml + pack com 12 unidades",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 137,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-puro-malte-spaten-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Puro Malte Spaten 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 8.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 138,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-skol-pilsen-latao-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Skol Pilsen Latão 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 7.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 139,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-puro-malte-gelada-amstel-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Puro Malte Gelada Amstel 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 7.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 140,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-heineken-lager-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Heineken Lager 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 8.49,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 141,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-kaiser-latao-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Kaiser Latão 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 6.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 142,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-latao-budweiser-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Latão Budweiser 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 7.5,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 143,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-eisenbahn-pilsen-puro-malte-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Eisenbahn Pilsen Puro Malte 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 7.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 144,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "cerveja-polar-473ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Polar 473ml",
+   "descricao": "",
+   "categoria": "cervejas",
+   "preco": 7.0,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 145,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Cervejas"
+  },
+  {
+   "id": "mansao-maromba-abracadabra-tangerina-473ml",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba Abracadabra tangerina 473ml",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 9.9,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 146,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-double-darks-1l",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba Double darks 1l",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 147,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-gin-combo-melancia-1l",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba Gin + Combo Melancia 1l",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 148,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-gin-tropical-1l",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba Gin tropical 1l",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 149,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-job",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba Job",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 150,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-tigrinho-473ml",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba tigrinho 473ml",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 8.9,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 151,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-tradicional-1l",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba tradicional 1l",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 152,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "mansao-maromba-whisky-combo-maca-verde-1l",
+   "codigo_pdv": "",
+   "nome": "Mansão Maromba Whisky + Combo Maçã Verde 1l",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 153,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "whisky-combo-mansao-maromba-tigrinho",
+   "codigo_pdv": "",
+   "nome": "Whisky Combo Mansão Maromba Tigrinho",
+   "descricao": "",
+   "categoria": "maromba",
+   "preco": 26.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 154,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Maromba"
+  },
+  {
+   "id": "kit-whisky-black-fire-1l-gelo-2-5kg-baly-2l",
+   "codigo_pdv": "",
+   "nome": "Kit whisky Black Fire 1l + gelo 2,5kg + Baly 2l",
+   "descricao": "",
+   "categoria": "combos",
+   "preco": 55.0,
+   "preco_promocional": null,
+   "volume": "1 L + 2,5 kg + 2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 155,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Kit"
+  },
+  {
+   "id": "kit-vodka-gelo-energetico",
+   "codigo_pdv": "",
+   "nome": "Kit Vodka + Gelo + Energético",
+   "descricao": "",
+   "categoria": "combos",
+   "preco": 55.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 157,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Kit"
+  },
+  {
+   "id": "jack-daniels-copao-700ml",
+   "codigo_pdv": "",
+   "nome": "Jack Daniels Copão 700ml",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 34.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 160,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "jack-daniels-copao-700ml-dose-dupla",
+   "codigo_pdv": "",
+   "nome": "Jack Daniels Copão 700ml dose dupla",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 49.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 161,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "jack-daniels-honey-copao-700ml",
+   "codigo_pdv": "",
+   "nome": "Jack Daniels Honey Copão 700ml",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 34.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 162,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "jack-daniels-honey-copao-700ml-dose-dupla",
+   "codigo_pdv": "",
+   "nome": "Jack Daniels Honey Copão 700ml dose dupla",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 49.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 163,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "jack-daniels-apple-copao-700ml",
+   "codigo_pdv": "",
+   "nome": "Jack Daniels Apple Copão 700ml",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 34.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 164,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "jack-daniels-apple-copao-700ml-dose-dupla",
+   "codigo_pdv": "",
+   "nome": "Jack Daniels Apple Copão 700ml dose dupla",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 49.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 165,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "white-horse-copao-700ml",
+   "codigo_pdv": "",
+   "nome": "White Horse Copão 700ml",
+   "descricao": "",
+   "categoria": "copao",
+   "preco": 29.9,
+   "preco_promocional": null,
+   "volume": "700 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 166,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Copão"
+  },
+  {
+   "id": "acai-natural-1l-serve-ate-3-pessoas",
+   "codigo_pdv": "",
+   "nome": "Açaí Natural 1l (serve até 3 pessoas)",
+   "descricao": "",
+   "categoria": "picole-sorvete-e-acai",
+   "preco": 39.9,
+   "preco_promocional": null,
+   "volume": "1 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 167,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Picolé Sorvete e Açaí"
+  },
+  {
+   "id": "picole-bergamota",
+   "codigo_pdv": "",
+   "nome": "Picolé bergamota",
+   "descricao": "",
+   "categoria": "picole-sorvete-e-acai",
+   "preco": 6.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 168,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Picolé Sorvete e Açaí"
+  },
+  {
+   "id": "picole-leite-condensado-59g",
+   "codigo_pdv": "",
+   "nome": "Picolé Leite Condensado 59g",
+   "descricao": "",
+   "categoria": "picole-sorvete-e-acai",
+   "preco": 7.99,
+   "preco_promocional": null,
+   "volume": "59 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 169,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Picolé Sorvete e Açaí"
+  },
+  {
+   "id": "picole-morango-59g",
+   "codigo_pdv": "",
+   "nome": "Picolé Morango 59g",
+   "descricao": "",
+   "categoria": "picole-sorvete-e-acai",
+   "preco": 6.99,
+   "preco_promocional": null,
+   "volume": "59 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 170,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Picolé Sorvete e Açaí"
+  },
+  {
+   "id": "picole-tutti-frutti-60g",
+   "codigo_pdv": "",
+   "nome": "Picolé Tutti Frutti 60g",
+   "descricao": "",
+   "categoria": "picole-sorvete-e-acai",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "60 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 171,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Picolé Sorvete e Açaí"
+  },
+  {
+   "id": "carvao-4kg",
+   "codigo_pdv": "",
+   "nome": "Carvão 4kg",
+   "descricao": "",
+   "categoria": "carvao",
+   "preco": 27.9,
+   "preco_promocional": null,
+   "volume": "4 kg",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 172,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Carvão"
+  },
+  {
+   "id": "carvao-3kg",
+   "codigo_pdv": "",
+   "nome": "Carvão 3kg",
+   "descricao": "",
+   "categoria": "carvao",
+   "preco": 23.9,
+   "preco_promocional": null,
+   "volume": "3 kg",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 173,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Carvão"
+  },
+  {
+   "id": "cerveja-corona-long-neck-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Corona Long Neck 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 10.5,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 174,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-heineken-0-0-long-neck-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Heineken 0.0% Long Neck 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 9.99,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 175,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-amstel-ultra-sem-gluten-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Amstel Ultra Sem Glúten 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 8.5,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 176,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-long-neck-heineken-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Long Neck Heineken 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 10.0,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 177,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-stella-artois-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Stella Artois 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 8.99,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 178,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-spaten-puro-malte-355ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Spaten Puro Malte 355ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 7.99,
+   "preco_promocional": null,
+   "volume": "355 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 179,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-quilmes-classic-340ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Quilmes Classic 340ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 11.99,
+   "preco_promocional": null,
+   "volume": "340 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 180,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-stella-artois-pure-gold-sem-gluten-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Stella Artois Pure Gold Sem Glúten 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 8.99,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 181,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-corona-zero-alcool-long-neck-330ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Corona Zero Álcool Long Neck 330ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 10.0,
+   "preco_promocional": null,
+   "volume": "330 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 182,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "cerveja-brahma-malzbier-long-neck-355ml",
+   "codigo_pdv": "",
+   "nome": "Cerveja Brahma Malzbier Long Neck 355ml",
+   "descricao": "",
+   "categoria": "long-neck",
+   "preco": 8.99,
+   "preco_promocional": null,
+   "volume": "355 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 183,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Long Neck"
+  },
+  {
+   "id": "espumante-salton-brut-rose-750ml",
+   "codigo_pdv": "",
+   "nome": "Espumante Salton Brut Rosé 750ml",
+   "descricao": "",
+   "categoria": "espumantes",
+   "preco": 41.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 184,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Espumantes"
+  },
+  {
+   "id": "espumante-salton-brut-750ml",
+   "codigo_pdv": "",
+   "nome": "Espumante Salton Brut 750ml",
+   "descricao": "",
+   "categoria": "espumantes",
+   "preco": 41.9,
+   "preco_promocional": null,
+   "volume": "750 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 185,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Espumantes"
+  },
+  {
+   "id": "gelo-2-5kg",
+   "codigo_pdv": "",
+   "nome": "Gelo 2,5kg",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 8.49,
+   "preco_promocional": null,
+   "volume": "2,5 kg",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 186,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-abacaxi-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo Abacaxi Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 187,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-baly-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo Baly Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 188,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-beats-green-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo Beats Green Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 189,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-cerveja-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo Cerveja Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 190,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-saborizado-coco-leve-melancia-190g",
+   "codigo_pdv": "",
+   "nome": "Gelo Saborizado Coco Leve Melancia 190g",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "190 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 191,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-coco-leve-morango-190ml",
+   "codigo_pdv": "",
+   "nome": "Gelo Coco Leve Morango 190ml",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "190 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 192,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-saborizado-coco-leve-agua-de-coco-190g",
+   "codigo_pdv": "",
+   "nome": "Gelo Saborizado Coco Leve Água de Coco 190g",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "190 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 193,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-limao-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo Limão Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 194,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-maca-verde-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo Maçã verde Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 195,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-uva-verde-coco-leve",
+   "codigo_pdv": "",
+   "nome": "Gelo uva verde Coco Leve",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 196,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "gelo-saborizado-coco-leve-maracuja-190g",
+   "codigo_pdv": "",
+   "nome": "Gelo Saborizado Coco Leve Maracujá 190g",
+   "descricao": "",
+   "categoria": "gelo",
+   "preco": 4.99,
+   "preco_promocional": null,
+   "volume": "190 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 197,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Gelo"
+  },
+  {
+   "id": "carvao-para-narguile-1-un",
+   "codigo_pdv": "",
+   "nome": "Carvão para narguilé 1 un",
+   "descricao": "",
+   "categoria": "narguile",
+   "preco": 2.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 200,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Seda"
+  },
+  {
+   "id": "caixa-papel-aluminio-para-narguile-zomo",
+   "codigo_pdv": "",
+   "nome": "Caixa papel alumínio para narguilé Zomo",
+   "descricao": "",
+   "categoria": "narguile",
+   "preco": 40.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 201,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Seda"
+  },
+  {
+   "id": "papel-aluminio-para-narguile-1-un",
+   "codigo_pdv": "",
+   "nome": "Papel alumínio para narguilé 1 un",
+   "descricao": "",
+   "categoria": "narguile",
+   "preco": 2.0,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 202,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Seda"
+  },
+  {
+   "id": "energetico-baly-abacaxi-com-hortela-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Abacaxi com Hortelã 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 203,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-baly-maca-verde-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Maçã Verde 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 204,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-baly-melancia-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Melancia 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 205,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-baly-morango-e-pessego-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Morango e Pêssego 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 206,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-baly-coco-e-acai-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Coco e Açaí 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 207,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-red-bull-250ml",
+   "codigo_pdv": "",
+   "nome": "Energético Red Bull 250ml",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 11.99,
+   "preco_promocional": null,
+   "volume": "250 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 208,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-baly-tradicional-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Tradicional 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 209,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-baly-tropical-2l",
+   "codigo_pdv": "",
+   "nome": "Energético Baly Tropical 2l",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 16.5,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 210,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "monster-zero-473ml",
+   "codigo_pdv": "",
+   "nome": "Monster zero 473ml",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 13.9,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 211,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-monster-473ml",
+   "codigo_pdv": "",
+   "nome": "Energético Monster 473ml",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 13.99,
+   "preco_promocional": null,
+   "volume": "473 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 212,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-red-bull-melancia-250ml",
+   "codigo_pdv": "",
+   "nome": "Energético Red Bull Melancia 250ml",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 14.9,
+   "preco_promocional": null,
+   "volume": "250 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 213,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "energetico-red-bull-morango-e-pessego-250ml",
+   "codigo_pdv": "",
+   "nome": "Energético Red Bull Morango e Pêssego 250ml",
+   "descricao": "",
+   "categoria": "energeticos",
+   "preco": 14.9,
+   "preco_promocional": null,
+   "volume": "250 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 214,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Energéticos"
+  },
+  {
+   "id": "beats-gt-long-neck-269ml",
+   "codigo_pdv": "",
+   "nome": "Beats GT Long Neck 269ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 10.99,
+   "preco_promocional": null,
+   "volume": "269 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 215,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "beats-senses-long-neck-269ml",
+   "codigo_pdv": "",
+   "nome": "Beats Senses Long Neck 269ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 10.99,
+   "preco_promocional": null,
+   "volume": "269 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 216,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "ice-kisla-frutas-vermelhas-275ml",
+   "codigo_pdv": "",
+   "nome": "Ice Kisla frutas vermelhas 275ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 10.9,
+   "preco_promocional": null,
+   "volume": "275 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 217,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "ice-kisla-limao-275ml",
+   "codigo_pdv": "",
+   "nome": "Ice Kisla limão 275ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 10.99,
+   "preco_promocional": null,
+   "volume": "275 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 218,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "smirnoff-ice-275ml",
+   "codigo_pdv": "",
+   "nome": "Smirnoff Ice 275ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 13.99,
+   "preco_promocional": null,
+   "volume": "275 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 219,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "beats-red-mix-long-neck-269ml",
+   "codigo_pdv": "",
+   "nome": "Beats Red Mix Long Neck 269ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 10.99,
+   "preco_promocional": null,
+   "volume": "269 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 220,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "beats-tropical-long-neck-269ml",
+   "codigo_pdv": "",
+   "nome": "Beats Tropical Long Neck 269ml",
+   "descricao": "",
+   "categoria": "beats-e-ice",
+   "preco": 10.99,
+   "preco_promocional": null,
+   "volume": "269 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 221,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Beats e Ice"
+  },
+  {
+   "id": "bala-halls-extra-forte-27-5g",
+   "codigo_pdv": "",
+   "nome": "Bala Halls Extra Forte 27,5g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 3.0,
+   "preco_promocional": null,
+   "volume": "27,5 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 222,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "bala-halls-menta-28g",
+   "codigo_pdv": "",
+   "nome": "Bala Halls Menta 28g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 3.0,
+   "preco_promocional": null,
+   "volume": "28 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 223,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "bala-halls-morango-28g",
+   "codigo_pdv": "",
+   "nome": "Bala Halls Morango 28g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 3.0,
+   "preco_promocional": null,
+   "volume": "28 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 224,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chiclete-trident-hortela-8g",
+   "codigo_pdv": "",
+   "nome": "Chiclete Trident Hortelã 8g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 4.0,
+   "preco_promocional": null,
+   "volume": "8 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 225,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chiclete-trident-menta-sem-acucar-8g",
+   "codigo_pdv": "",
+   "nome": "Chiclete Trident Menta Sem Açúcar 8g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 4.0,
+   "preco_promocional": null,
+   "volume": "8 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 226,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chocolate-nestle-suflair-80g",
+   "codigo_pdv": "",
+   "nome": "Chocolate Nestlé Suflair 80g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "80 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 227,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chocolate-branco-galak-80g",
+   "codigo_pdv": "",
+   "nome": "Chocolate Branco Galak 80g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "80 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 228,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chocolate-nestle-alpino-ao-leite-85g",
+   "codigo_pdv": "",
+   "nome": "Chocolate Nestlé Alpino Ao Leite 85g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "85 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 229,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chocolate-nestle-suflair-duo-80g",
+   "codigo_pdv": "",
+   "nome": "Chocolate Nestlé Suflair Duo 80g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "80 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 230,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "kit-kat-white-41-5g",
+   "codigo_pdv": "",
+   "nome": "Kit Kat White 41,5g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 6.5,
+   "preco_promocional": null,
+   "volume": "41,5 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 231,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "kit-kat-ao-leite-41-5g",
+   "codigo_pdv": "",
+   "nome": "Kit Kat Ao Leite 41,5g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 6.5,
+   "preco_promocional": null,
+   "volume": "41,5 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 232,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "chocolate-laka-oreo-lacta-80g",
+   "codigo_pdv": "",
+   "nome": "Chocolate Laka Oreo Lacta 80g",
+   "descricao": "",
+   "categoria": "doces",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "80 g",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 233,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Doces"
+  },
+  {
+   "id": "agua-de-coco-kero-coco-200ml",
+   "codigo_pdv": "",
+   "nome": "Água de Coco Kero Coco 200ml",
+   "descricao": "",
+   "categoria": "agua",
+   "preco": 5.99,
+   "preco_promocional": null,
+   "volume": "200 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 234,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "agua-mineral-com-gas-crystal-1-5l",
+   "codigo_pdv": "",
+   "nome": "Água Mineral Com Gás Crystal 1,5l",
+   "descricao": "",
+   "categoria": "agua",
+   "preco": 6.99,
+   "preco_promocional": null,
+   "volume": "1,5 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 235,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "agua-mineral-sem-gas-crystal-1-5l",
+   "codigo_pdv": "",
+   "nome": "Água Mineral Sem Gás Crystal 1,5l",
+   "descricao": "",
+   "categoria": "agua",
+   "preco": 6.99,
+   "preco_promocional": null,
+   "volume": "1,5 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 236,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "coca-cola-600ml",
+   "codigo_pdv": "",
+   "nome": "Coca-Cola 600ml",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 7.99,
+   "preco_promocional": null,
+   "volume": "600 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 237,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "coca-cola-sem-acucar-lata-350ml",
+   "codigo_pdv": "",
+   "nome": "Coca-Cola Sem Açúcar lata 350ml",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 5.99,
+   "preco_promocional": null,
+   "volume": "350 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 238,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "fanta-laranja-lata-350ml",
+   "codigo_pdv": "",
+   "nome": "Fanta Laranja lata 350ml",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 5.99,
+   "preco_promocional": null,
+   "volume": "350 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 239,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "fanta-uva-lata-350ml",
+   "codigo_pdv": "",
+   "nome": "Fanta Uva lata 350ml",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 5.99,
+   "preco_promocional": null,
+   "volume": "350 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 240,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "coca-cola-lata-350ml",
+   "codigo_pdv": "",
+   "nome": "Coca-Cola lata 350ml",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 5.99,
+   "preco_promocional": null,
+   "volume": "350 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 241,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "guarana-antarctica-sem-acucar-2l",
+   "codigo_pdv": "",
+   "nome": "Guaraná Antarctica Sem Açúcar 2l",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 12.99,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 242,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "sprite-lata-350ml",
+   "codigo_pdv": "",
+   "nome": "Sprite lata 350ml",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 5.99,
+   "preco_promocional": null,
+   "volume": "350 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 243,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "sprite-2l",
+   "codigo_pdv": "",
+   "nome": "Sprite 2l",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 12.99,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 244,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "guarana-antarctica-2l",
+   "codigo_pdv": "",
+   "nome": "Guaraná Antarctica 2l",
+   "descricao": "",
+   "categoria": "refrigerantes",
+   "preco": 12.99,
+   "preco_promocional": null,
+   "volume": "2 L",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 245,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Refrigerantes Sucos Água"
+  },
+  {
+   "id": "caixa-cooler",
+   "codigo_pdv": "",
+   "nome": "Caixa cooler",
+   "descricao": "",
+   "categoria": "conveniencia",
+   "preco": 35.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 246,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Diversos"
+  },
+  {
+   "id": "copo-770ml",
+   "codigo_pdv": "",
+   "nome": "Copo 770ml",
+   "descricao": "",
+   "categoria": "conveniencia",
+   "preco": 1.5,
+   "preco_promocional": null,
+   "volume": "770 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 247,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Diversos"
+  },
+  {
+   "id": "embalagem-para-vinho-1",
+   "codigo_pdv": "",
+   "nome": "Embalagem para vinho 1",
+   "descricao": "",
+   "categoria": "conveniencia",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 248,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Diversos"
+  },
+  {
+   "id": "embalagem-para-vinho-2",
+   "codigo_pdv": "",
+   "nome": "Embalagem para vinho 2",
+   "descricao": "",
+   "categoria": "conveniencia",
+   "preco": 12.9,
+   "preco_promocional": null,
+   "volume": "",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 249,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Diversos"
+  },
+  {
+   "id": "copo-300ml",
+   "codigo_pdv": "",
+   "nome": "Copo 300ml",
+   "descricao": "",
+   "categoria": "conveniencia",
+   "preco": 0.5,
+   "preco_promocional": null,
+   "volume": "300 ml",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 250,
+   "foto": "",
+   "origem": [
+    "ifood"
+   ],
+   "categoria_ifood": "Diversos"
+  }
+ ]
+}

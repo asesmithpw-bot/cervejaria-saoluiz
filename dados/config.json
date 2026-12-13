@@ -1,0 +1,124 @@
+{
+  "versao": 1,
+  "loja": {
+    "nome": "Cervejaria São Luiz",
+    "cidade": "Passo Fundo/RS",
+    "endereco": "Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040",
+    "instagram": "saoluiz_cervejaria",
+    "horarios": ""
+  },
+  "whatsapp": {
+    "numero": "5554997113610",
+    "link_alternativo": "https://wa.me/qr/IGE23RNUQKGPC1"
+  },
+  "entrega": {
+    "retirada": true,
+    "entrega": true,
+    "taxas": [],
+    "pedido_minimo": 0,
+    "frete_gratis_acima": 0,
+    "observacao": ""
+  },
+  "pagamentos": [
+    "Pix",
+    "Cartão de débito",
+    "Cartão de crédito",
+    "Dinheiro"
+  ],
+  "categorias": [
+    {
+      "id": "combos",
+      "nome": "Combos"
+    },
+    {
+      "id": "cervejas",
+      "nome": "Cervejas"
+    },
+    {
+      "id": "long-neck",
+      "nome": "Long Neck"
+    },
+    {
+      "id": "chopp",
+      "nome": "Chopp"
+    },
+    {
+      "id": "whiskies",
+      "nome": "Whiskies"
+    },
+    {
+      "id": "vodkas",
+      "nome": "Vodkas"
+    },
+    {
+      "id": "destilados",
+      "nome": "Destilados"
+    },
+    {
+      "id": "copao",
+      "nome": "Copão"
+    },
+    {
+      "id": "maromba",
+      "nome": "Mansão Maromba"
+    },
+    {
+      "id": "beats-e-ice",
+      "nome": "Beats e Ice"
+    },
+    {
+      "id": "maracutala",
+      "nome": "Maracutala"
+    },
+    {
+      "id": "vinhos",
+      "nome": "Vinhos"
+    },
+    {
+      "id": "espumantes",
+      "nome": "Espumantes"
+    },
+    {
+      "id": "energeticos",
+      "nome": "Energéticos"
+    },
+    {
+      "id": "refrigerantes",
+      "nome": "Refrigerantes e sucos"
+    },
+    {
+      "id": "agua",
+      "nome": "Água"
+    },
+    {
+      "id": "gelo",
+      "nome": "Gelo"
+    },
+    {
+      "id": "picole-sorvete-e-acai",
+      "nome": "Picolé, sorvete e açaí"
+    },
+    {
+      "id": "doces",
+      "nome": "Doces"
+    },
+    {
+      "id": "carvao",
+      "nome": "Carvão"
+    },
+    {
+      "id": "narguile",
+      "nome": "Narguilé"
+    },
+    {
+      "id": "conveniencia",
+      "nome": "Conveniência"
+    }
+  ],
+  "integracao": {
+    "fonte_produtos": "arquivo",
+    "url_produtos": "dados/produtos.json",
+    "url_api_pdv": "",
+    "envio_pedidos": "whatsapp"
+  }
+}
