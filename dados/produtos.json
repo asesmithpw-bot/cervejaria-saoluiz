@@ -1707,6 +1707,26 @@
    "categoria_ifood": "Carvão"
   },
   {
+   "id": "carvao-5kg",
+   "codigo_pdv": "",
+   "nome": "Carvão 5kg",
+   "descricao": "",
+   "categoria": "carvao",
+   "preco": 34.9,
+   "preco_promocional": null,
+   "volume": "5 kg",
+   "itens_combo": [],
+   "estoque": null,
+   "disponivel": true,
+   "destaque": false,
+   "ordem": 174,
+   "foto": "fotos/carvao-5kg.jpg",
+   "origem": [
+    "loja"
+   ],
+   "categoria_ifood": ""
+  },
+  {
    "id": "cerveja-corona-long-neck-330ml",
    "codigo_pdv": "",
    "nome": "Cerveja Corona Long Neck 330ml",
@@ -1719,7 +1739,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 174,
+   "ordem": 175,
    "foto": "fotos/cerveja-corona-long-neck-330ml.jpg",
    "origem": [
     "ifood"
@@ -1739,7 +1759,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 175,
+   "ordem": 176,
    "foto": "fotos/cerveja-heineken-0-0-long-neck-330ml.jpg",
    "origem": [
     "ifood"
@@ -1759,7 +1779,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 176,
+   "ordem": 177,
    "foto": "fotos/cerveja-amstel-ultra-sem-gluten-330ml.jpg",
    "origem": [
     "ifood"
@@ -1779,7 +1799,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 177,
+   "ordem": 178,
    "foto": "fotos/cerveja-long-neck-heineken-330ml.jpg",
    "origem": [
     "ifood"
@@ -1799,7 +1819,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 178,
+   "ordem": 179,
    "foto": "fotos/cerveja-stella-artois-330ml.jpg",
    "origem": [
     "ifood"
@@ -1819,7 +1839,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 179,
+   "ordem": 180,
    "foto": "fotos/cerveja-spaten-puro-malte-355ml.jpg",
    "origem": [
     "ifood"
@@ -1839,7 +1859,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 180,
+   "ordem": 181,
    "foto": "fotos/cerveja-quilmes-classic-340ml.jpg",
    "origem": [
     "ifood"
@@ -1859,7 +1879,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 181,
+   "ordem": 182,
    "foto": "fotos/cerveja-stella-artois-pure-gold-sem-gluten-330ml.jpg",
    "origem": [
     "ifood"
@@ -1879,7 +1899,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 182,
+   "ordem": 183,
    "foto": "fotos/cerveja-corona-zero-alcool-long-neck-330ml.jpg",
    "origem": [
     "ifood"
@@ -1899,7 +1919,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 183,
+   "ordem": 184,
    "foto": "fotos/cerveja-brahma-malzbier-long-neck-355ml.jpg",
    "origem": [
     "ifood"
@@ -1919,7 +1939,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 184,
+   "ordem": 185,
    "foto": "fotos/espumante-salton-brut-rose-750ml.jpg",
    "origem": [
     "ifood"
@@ -1939,7 +1959,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 185,
+   "ordem": 186,
    "foto": "fotos/espumante-salton-brut-750ml.jpg",
    "origem": [
     "ifood"
@@ -1959,7 +1979,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 186,
+   "ordem": 187,
    "foto": "",
    "origem": [
     "ifood"
@@ -1979,7 +1999,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 187,
+   "ordem": 188,
    "foto": "",
    "origem": [
     "ifood"
@@ -1999,7 +2019,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 188,
+   "ordem": 189,
    "foto": "",
    "origem": [
     "ifood"
@@ -2019,7 +2039,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 189,
+   "ordem": 190,
    "foto": "",
    "origem": [
     "ifood"
@@ -2039,7 +2059,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 190,
+   "ordem": 191,
    "foto": "",
    "origem": [
     "ifood"
@@ -2059,7 +2079,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 191,
+   "ordem": 192,
    "foto": "",
    "origem": [
     "ifood"
@@ -2079,7 +2099,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 192,
+   "ordem": 193,
    "foto": "",
    "origem": [
     "ifood"
@@ -2099,7 +2119,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 193,
+   "ordem": 194,
    "foto": "",
    "origem": [
     "ifood"
@@ -2119,7 +2139,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 194,
+   "ordem": 195,
    "foto": "",
    "origem": [
     "ifood"
@@ -2139,7 +2159,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 195,
+   "ordem": 196,
    "foto": "",
    "origem": [
     "ifood"
@@ -2159,7 +2179,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 196,
+   "ordem": 197,
    "foto": "",
    "origem": [
     "ifood"
@@ -2179,7 +2199,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 197,
+   "ordem": 198,
    "foto": "",
    "origem": [
     "ifood"
@@ -2199,7 +2219,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 200,
+   "ordem": 201,
    "foto": "",
    "origem": [
     "ifood"
@@ -2219,7 +2239,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 201,
+   "ordem": 202,
    "foto": "",
    "origem": [
     "ifood"
@@ -2239,7 +2259,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 202,
+   "ordem": 203,
    "foto": "",
    "origem": [
     "ifood"
@@ -2259,7 +2279,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 203,
+   "ordem": 204,
    "foto": "fotos/energetico-baly-abacaxi-com-hortela-2l.jpg",
    "origem": [
     "ifood"
@@ -2279,7 +2299,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 204,
+   "ordem": 205,
    "foto": "fotos/energetico-baly-maca-verde-2l.jpg",
    "origem": [
     "ifood"
@@ -2299,7 +2319,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 205,
+   "ordem": 206,
    "foto": "fotos/energetico-baly-melancia-2l.jpg",
    "origem": [
     "ifood"
@@ -2319,7 +2339,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 206,
+   "ordem": 207,
    "foto": "fotos/energetico-baly-morango-e-pessego-2l.jpg",
    "origem": [
     "ifood"
@@ -2339,7 +2359,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 207,
+   "ordem": 208,
    "foto": "fotos/energetico-baly-coco-e-acai-2l.jpg",
    "origem": [
     "ifood"
@@ -2359,7 +2379,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 208,
+   "ordem": 209,
    "foto": "fotos/energetico-red-bull-250ml.jpg",
    "origem": [
     "ifood"
@@ -2379,7 +2399,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 209,
+   "ordem": 210,
    "foto": "fotos/energetico-baly-tradicional-2l.jpg",
    "origem": [
     "ifood"
@@ -2399,7 +2419,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 210,
+   "ordem": 211,
    "foto": "fotos/energetico-baly-tropical-2l.jpg",
    "origem": [
     "ifood"
@@ -2419,7 +2439,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 211,
+   "ordem": 212,
    "foto": "fotos/monster-zero-473ml.jpg",
    "origem": [
     "ifood"
@@ -2439,7 +2459,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 212,
+   "ordem": 213,
    "foto": "fotos/energetico-monster-473ml.jpg",
    "origem": [
     "ifood"
@@ -2459,7 +2479,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 213,
+   "ordem": 214,
    "foto": "fotos/energetico-red-bull-melancia-250ml.jpg",
    "origem": [
     "ifood"
@@ -2479,7 +2499,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 214,
+   "ordem": 215,
    "foto": "fotos/energetico-red-bull-morango-e-pessego-250ml.jpg",
    "origem": [
     "ifood"
@@ -2499,7 +2519,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 215,
+   "ordem": 216,
    "foto": "fotos/beats-gt-long-neck-269ml.jpg",
    "origem": [
     "ifood"
@@ -2519,7 +2539,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 216,
+   "ordem": 217,
    "foto": "fotos/beats-senses-long-neck-269ml.jpg",
    "origem": [
     "ifood"
@@ -2539,7 +2559,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 217,
+   "ordem": 218,
    "foto": "fotos/ice-kisla-frutas-vermelhas-275ml.jpg",
    "origem": [
     "ifood"
@@ -2559,7 +2579,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 218,
+   "ordem": 219,
    "foto": "fotos/ice-kisla-limao-275ml.jpg",
    "origem": [
     "ifood"
@@ -2579,7 +2599,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 219,
+   "ordem": 220,
    "foto": "fotos/smirnoff-ice-275ml.jpg",
    "origem": [
     "ifood"
@@ -2599,7 +2619,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 220,
+   "ordem": 221,
    "foto": "fotos/beats-red-mix-long-neck-269ml.jpg",
    "origem": [
     "ifood"
@@ -2619,7 +2639,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 221,
+   "ordem": 222,
    "foto": "fotos/beats-tropical-long-neck-269ml.jpg",
    "origem": [
     "ifood"
@@ -2639,7 +2659,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 222,
+   "ordem": 223,
    "foto": "",
    "origem": [
     "ifood"
@@ -2659,7 +2679,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 223,
+   "ordem": 224,
    "foto": "fotos/bala-halls-menta-28g.jpg",
    "origem": [
     "ifood"
@@ -2679,7 +2699,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 224,
+   "ordem": 225,
    "foto": "fotos/bala-halls-morango-28g.jpg",
    "origem": [
     "ifood"
@@ -2699,7 +2719,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 225,
+   "ordem": 226,
    "foto": "fotos/chiclete-trident-hortela-8g.jpg",
    "origem": [
     "ifood"
@@ -2719,7 +2739,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 226,
+   "ordem": 227,
    "foto": "fotos/chiclete-trident-menta-sem-acucar-8g.jpg",
    "origem": [
     "ifood"
@@ -2739,7 +2759,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 227,
+   "ordem": 228,
    "foto": "fotos/chocolate-nestle-suflair-80g.jpg",
    "origem": [
     "ifood"
@@ -2759,7 +2779,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 228,
+   "ordem": 229,
    "foto": "fotos/chocolate-branco-galak-80g.jpg",
    "origem": [
     "ifood"
@@ -2779,7 +2799,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 229,
+   "ordem": 230,
    "foto": "fotos/chocolate-nestle-alpino-ao-leite-85g.jpg",
    "origem": [
     "ifood"
@@ -2799,7 +2819,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 230,
+   "ordem": 231,
    "foto": "fotos/chocolate-nestle-suflair-duo-80g.jpg",
    "origem": [
     "ifood"
@@ -2819,7 +2839,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 231,
+   "ordem": 232,
    "foto": "fotos/kit-kat-white-41-5g.jpg",
    "origem": [
     "ifood"
@@ -2839,7 +2859,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 232,
+   "ordem": 233,
    "foto": "fotos/kit-kat-ao-leite-41-5g.jpg",
    "origem": [
     "ifood"
@@ -2859,7 +2879,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 233,
+   "ordem": 234,
    "foto": "fotos/chocolate-laka-oreo-lacta-80g.jpg",
    "origem": [
     "ifood"
@@ -2879,7 +2899,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 234,
+   "ordem": 235,
    "foto": "fotos/agua-de-coco-kero-coco-200ml.jpg",
    "origem": [
     "ifood"
@@ -2899,7 +2919,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 235,
+   "ordem": 236,
    "foto": "fotos/agua-mineral-com-gas-crystal-1-5l.jpg",
    "origem": [
     "ifood"
@@ -2919,7 +2939,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 236,
+   "ordem": 237,
    "foto": "fotos/agua-mineral-sem-gas-crystal-1-5l.jpg",
    "origem": [
     "ifood"
@@ -2939,7 +2959,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 237,
+   "ordem": 238,
    "foto": "fotos/coca-cola-600ml.jpg",
    "origem": [
     "ifood"
@@ -2959,7 +2979,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 238,
+   "ordem": 239,
    "foto": "fotos/coca-cola-sem-acucar-lata-350ml.jpg",
    "origem": [
     "ifood"
@@ -2979,7 +2999,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 239,
+   "ordem": 240,
    "foto": "fotos/fanta-laranja-lata-350ml.jpg",
    "origem": [
     "ifood"
@@ -2999,7 +3019,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 240,
+   "ordem": 241,
    "foto": "fotos/fanta-uva-lata-350ml.jpg",
    "origem": [
     "ifood"
@@ -3019,7 +3039,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 241,
+   "ordem": 242,
    "foto": "fotos/coca-cola-lata-350ml.jpg",
    "origem": [
     "ifood"
@@ -3039,7 +3059,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 242,
+   "ordem": 243,
    "foto": "fotos/guarana-antarctica-sem-acucar-2l.jpg",
    "origem": [
     "ifood"
@@ -3059,7 +3079,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 243,
+   "ordem": 244,
    "foto": "fotos/sprite-lata-350ml.jpg",
    "origem": [
     "ifood"
@@ -3079,7 +3099,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 244,
+   "ordem": 245,
    "foto": "fotos/sprite-2l.jpg",
    "origem": [
     "ifood"
@@ -3099,7 +3119,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 245,
+   "ordem": 246,
    "foto": "fotos/guarana-antarctica-2l.jpg",
    "origem": [
     "ifood"
@@ -3119,7 +3139,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 246,
+   "ordem": 247,
    "foto": "",
    "origem": [
     "ifood"
@@ -3139,7 +3159,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 247,
+   "ordem": 248,
    "foto": "",
    "origem": [
     "ifood"
@@ -3159,7 +3179,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 248,
+   "ordem": 249,
    "foto": "",
    "origem": [
     "ifood"
@@ -3179,7 +3199,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 249,
+   "ordem": 250,
    "foto": "",
    "origem": [
     "ifood"
@@ -3199,7 +3219,7 @@
    "estoque": null,
    "disponivel": true,
    "destaque": false,
-   "ordem": 250,
+   "ordem": 251,
    "foto": "",
    "origem": [
     "ifood"
