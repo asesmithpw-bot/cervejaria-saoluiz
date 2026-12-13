@@ -85,6 +85,7 @@ function vitrine() {
   const ofertas = produtos.filter(p => p.preco_promocional && p.disponivel);
   $('secOfertas').classList.toggle('hide', !ofertas.length);
   $('faixaOfertas').innerHTML = ofertas.map(card).join('');
+  $('bannerOfertas').href = ofertas.length ? '#secOfertas' : combos.length ? '#secCombos' : '#catalogo';
   $('avisoCatalogo').classList.toggle('hide', produtos.length > 0);
 
   const lista = filtrados();
@@ -158,7 +159,7 @@ function infoEntrega() {
   blocos.push(`<div><h3>Pagamento</h3><ul>${(config.pagamentos || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`);
   blocos.push(`<div><h3>Como pedir</h3><ul><li>Escolha os produtos e as quantidades</li><li>Informe entrega ou retirada e o pagamento</li><li>Envie o pedido pronto pelo WhatsApp</li><li>A loja confirma disponibilidade e valor final</li></ul></div>`);
   $('infoEntrega').innerHTML = blocos.join('');
-  if (l.endereco) { $('rodEnd').textContent = l.endereco; $('rodEnd').href = linkMapa(l.endereco); $('bannerMapa').href = linkMapa(l.endereco); }
+  if (l.endereco) { $('rodEnd').textContent = l.endereco; $('rodEnd').href = linkMapa(l.endereco); $('bannerMapa').href = linkMapa(l.endereco); $('bannerEnd').textContent = l.endereco; }
 }
 
 /* ---------- carrinho ---------- */

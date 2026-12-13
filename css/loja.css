@@ -38,15 +38,33 @@ button:disabled{cursor:not-allowed;opacity:.45}
 
 /* banner */
 .banner{position:relative;background:#000 url(../img/fachada.jpg) center 40%/cover;isolation:isolate}
-.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000c 45%,#0006 100%),linear-gradient(0deg,#000 0%,transparent 40%);z-index:-1}
-.banner .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center;padding-block:clamp(32px,6vw,72px)}
-.banner p{font-size:18px;color:#e9dfcd;max-width:32em;margin:14px 0 0}
-.banner .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.banner .acts a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:700}
-.banner .logo{width:min(260px,100%);justify-self:center;filter:drop-shadow(0 12px 30px #000)}
-.selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14px;color:#e9dfcd}
-.selos span{display:flex;align-items:center;gap:6px}.selos svg{width:18px;height:18px;stroke:var(--gold2)}
-@media(max-width:700px){.banner .wrap{grid-template-columns:minmax(0,1fr)}.banner .logo{display:none}}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000d 50%,#0007 100%),linear-gradient(0deg,#000 0%,transparent 45%);z-index:-1}
+.banner .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(20px,3vw,36px)}
+.banner .sobre{display:block;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.banner h1{font-size:clamp(30px,4.2vw,48px)}
+.banner p{font-size:17px;line-height:1.45;color:#e9dfcd;max-width:36em;margin:10px 0 0}
+.banner .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.banner .acts a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;text-decoration:none;font-weight:700}
+.banner .acts a.gold{box-shadow:0 6px 20px #d9a93a33}
+.banner .acts a:hover{filter:brightness(1.08)}
+.banner .logo{width:clamp(150px,17vw,210px);justify-self:end;filter:drop-shadow(0 10px 26px #000)}
+.selos{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff1f;font-size:14px;color:#e9dfcd;max-width:44em}
+.selos span{display:flex;align-items:center;gap:6px}.selos svg{width:18px;height:18px;flex:none;stroke:var(--gold2)}
+#secCombos{padding-top:clamp(18px,2.4vw,30px)}
+@media(max-width:700px){
+ .banner .wrap{grid-template-columns:minmax(0,1fr);padding-block:16px 18px}
+ .banner .sobre{display:none}
+ .banner .logo{position:absolute;top:12px;right:max(16px,4vw);width:66px}
+ .banner h1{font-size:29px;padding-right:76px}
+ .banner p{font-size:15px;margin-top:8px}
+ .banner .acts{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:8px}
+ .banner .acts a{padding:0 14px;min-height:46px;font-size:15px}
+ .selos{margin-top:12px;padding-top:10px;gap:4px 14px;font-size:13px}
+ #secCombos{padding-top:16px}
+ #secCombos>.wrap>header{flex-wrap:nowrap;align-items:center;margin-bottom:12px}
+ #secCombos>.wrap>header button{flex:none;min-height:38px;padding:0 14px;font-size:14px}
+}
+@media(max-width:360px){.banner .acts{grid-template-columns:1fr}}
 .aviso{background:#2a1e08;border-block:1px solid #5a4214;color:#f6dc9a;padding:10px 0;font-size:14px}
 
 /* atalhos de categoria */
