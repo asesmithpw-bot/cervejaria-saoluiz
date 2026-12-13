@@ -31,7 +31,6 @@ const icone = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[id] ||
 
 let config = null, produtos = [], categorias = [], cat = 'todos', termo = '';
 let carrinho = {}, modo = 'retirada', pag = '';
-const qtdSel = {};
 try { carrinho = JSON.parse(localStorage.getItem(CARRINHO) || '{}') || {}; } catch (e) {}
 const salvar = () => { try { localStorage.setItem(CARRINHO, JSON.stringify(carrinho)); } catch (e) {} };
 const prod = id => produtos.find(p => p.id === id);
@@ -47,22 +46,47 @@ $('idadeSim').addEventListener('click', () => { $('idade').classList.add('hide')
 $('idadeNao').addEventListener('click', () => { $('idadeMsg').textContent = 'Desculpe, o acesso à loja é permitido somente para maiores de 18 anos.'; });
 
 /* ---------- vitrine ---------- */
+/* Fotos do catálogo têm uma versão leve (400×500) em fotos/m/ para a vitrine;
+   a original (800×1000) fica para telas maiores e para o detalhe do produto. */
+const mini = f => /^fotos\/[\w.-]+\.jpg$/.test(f) ? f.replace('fotos/', 'fotos/m/') : '';
+function imgProduto(p) {
+  const m = mini(p.foto);
+  return m
+    ? `<img src="${esc(m)}" srcset="${esc(m)} 400w, ${esc(p.foto)} 800w" sizes="(min-width:1000px) 240px, (min-width:600px) 32vw, 50vw" data-full="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy" decoding="async" width="400" height="500">`
+    : `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy" decoding="async" width="400" height="500">`;
+}
+// se a versão leve não existir (foto nova enviada pelo painel), usa a original
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (i.tagName === 'IMG' && i.dataset.full) { const f = i.dataset.full; delete i.dataset.full; i.removeAttribute('srcset'); i.src = f; }
+}, true);
+
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function compra(p) {
+  const q = carrinho[p.id] || 0, nome = esc(p.nome);
+  if (!p.disponivel) return `<div class="compra"><button class="add" disabled>Esgotado</button></div>`;
+  if (!q) return `<div class="compra"><button class="gold add" data-add aria-label="Adicionar ${nome} ao carrinho">${PLUS}Adicionar</button></div>`;
+  return `<div class="compra"><div class="qtd on" role="group" aria-label="Quantidade de ${nome} no carrinho">
+    <button data-car="-1" aria-label="Diminuir">−</button><output>${q}</output><button data-car="1" aria-label="Aumentar" ${q >= maxQtd(p) ? 'disabled' : ''}>+</button></div></div>`;
+}
+
 function card(p) {
-  const q = qtdSel[p.id] || 1, off = !p.disponivel;
-  const foto = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy">` : `${icone(p.categoria)}<span>Foto em breve</span>`;
+  const off = !p.disponivel;
+  const foto = p.foto ? imgProduto(p) : `${icone(p.categoria)}<span>Foto em breve</span>`;
   return `<article class="prod${off ? ' indisp' : ''}" data-id="${esc(p.id)}">
     ${off ? '<span class="selo off">Indisponível</span>' : p.preco_promocional ? '<span class="selo">Oferta</span>' : ''}
     <button class="foto${p.foto ? '' : ' vazia'}" data-ver="${esc(p.id)}" aria-label="Ver detalhes de ${esc(p.nome)}">${foto}</button>
     <div class="corpo">
       <h3>${esc(p.nome)}</h3>
-      ${p.descricao ? `<p class="desc">${esc(p.descricao)}</p>${p.descricao.length > 70 ? `<button class="mais" data-ver="${esc(p.id)}">Ver descrição</button>` : ''}` : ''}
+      ${p.descricao ? `<p class="desc">${esc(p.descricao)}</p>` : ''}
       <div class="preco"><b>${brl(D.precoFinal(p))}</b>${p.preco_promocional ? `<s>${brl(p.preco)}</s>` : ''}</div>
-      <div class="compra">
-        <div class="qtd"><button data-sel="-1" aria-label="Diminuir" ${off ? 'disabled' : ''}>−</button><output>${q}</output><button data-sel="1" aria-label="Aumentar" ${off ? 'disabled' : ''}>+</button></div>
-        <button class="gold add" data-add ${off ? 'disabled' : ''}>${off ? 'Esgotado' : 'Adicionar'}</button>
-      </div>
+      ${compra(p)}
     </div>
   </article>`;
+}
+function atualizarCards(id) {
+  const p = prod(id); if (!p) return;
+  document.querySelectorAll(`[data-id="${CSS.escape(id)}"] .compra`).forEach(el => { el.outerHTML = compra(p); });
 }
 
 const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -74,10 +98,6 @@ function filtrados() {
 function vitrine() {
   const nomeCat = id => categorias.find(c => c.id === id)?.nome || 'Outros';
   $('cats').innerHTML = [{id: 'todos', nome: 'Todos'}, ...categorias].map(c => `<button data-cat="${esc(c.id)}" aria-pressed="${c.id === cat}">${esc(c.nome)}</button>`).join('');
-  $('atalhos').innerHTML = categorias.map(c => {
-    const n = produtos.filter(p => p.categoria === c.id && p.disponivel).length;
-    return `<button data-cat="${esc(c.id)}" data-rolar>${icone(c.id)}${esc(c.nome)}<small>${n ? n + (n > 1 ? ' itens' : ' item') : 'em breve'}</small></button>`;
-  }).join('');
 
   const combos = produtos.filter(p => p.categoria === 'combos' && p.disponivel).sort((a, b) => b.destaque - a.destaque);
   $('secCombos').classList.toggle('hide', !combos.length);
@@ -85,7 +105,6 @@ function vitrine() {
   const ofertas = produtos.filter(p => p.preco_promocional && p.disponivel);
   $('secOfertas').classList.toggle('hide', !ofertas.length);
   $('faixaOfertas').innerHTML = ofertas.map(card).join('');
-  $('bannerOfertas').href = ofertas.length ? '#secOfertas' : combos.length ? '#secCombos' : '#catalogo';
   $('avisoCatalogo').classList.toggle('hide', produtos.length > 0);
 
   const lista = filtrados();
@@ -94,11 +113,12 @@ function vitrine() {
   if (!lista.length) {
     $('lista').innerHTML = `<div class="vazio"><b>${termo.trim() ? 'Nenhum produto encontrado' : produtos.length ? 'Ainda não há produtos nesta categoria' : 'Catálogo em atualização'}</b>Não achou o que procura? Chame no WhatsApp que a gente verifica para você.</div>`;
   } else if (cat === 'todos' && !termo.trim()) {
-    $('lista').innerHTML = categorias.concat([{id: '', nome: 'Outros'}]).map(c => {
+    // combos já aparecem na faixa "Combos em destaque" logo acima
+    $('lista').innerHTML = categorias.concat([{id: '', nome: 'Outros'}]).filter(c => !(c.id === 'combos' && combos.length)).map(c => {
       const ps = lista.filter(p => c.id ? p.categoria === c.id : !categorias.some(k => k.id === p.categoria));
       if (!ps.length) return '';
-      const lim = c.id === 'combos' ? 12 : 8;
-      return `<div class="grupo"><h3>${esc(c.nome)} <small>${ps.length}</small></h3><div class="grade">${ps.slice(0, lim).map(card).join('')}</div>${ps.length > lim && c.id ? `<button class="ghost vertodos" data-ir="${esc(c.id)}">Ver todos os ${ps.length} em ${esc(c.nome)}</button>` : ''}</div>`;
+      const lim = 6;
+      return `<div class="grupo"><div class="gtopo"><h3>${esc(c.nome)} <small>${ps.length}</small></h3>${ps.length > lim && c.id ? `<button class="vermais" data-ir="${esc(c.id)}">Ver todos</button>` : ''}</div><div class="grade">${ps.slice(0, lim).map(card).join('')}</div></div>`;
     }).join('');
   } else {
     $('lista').innerHTML = `<div class="grade">${lista.map(card).join('')}</div>`;
@@ -108,42 +128,44 @@ function vitrine() {
 function abrirProduto(p) {
   const off = !p.disponivel;
   $('modalC').innerHTML = `${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}">` : ''}
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start;margin-top:16px"><h2 style="font-size:24px">${esc(p.nome)}</h2><button id="mFechar">Fechar</button></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start;margin-top:16px"><h2 style="font-size:22px">${esc(p.nome)}</h2><button id="mFechar">Fechar</button></div>
     ${p.descricao ? `<p>${esc(p.descricao)}</p>` : ''}
     ${p.volume ? `<p class="small">Volume/quantidade: ${esc(p.volume)}</p>` : ''}
     <div class="preco"><b>${brl(D.precoFinal(p))}</b>${p.preco_promocional ? `<s>${brl(p.preco)}</s>` : ''}${off ? ' <span class="selo off" style="position:static">Indisponível</span>' : ''}</div>
-    <div class="prod" data-id="${esc(p.id)}" style="border:0;background:none"><div class="compra">
-      <div class="qtd"><button data-sel="-1" aria-label="Diminuir" ${off ? 'disabled' : ''}>−</button><output>${qtdSel[p.id] || 1}</output><button data-sel="1" aria-label="Aumentar" ${off ? 'disabled' : ''}>+</button></div>
-      <button class="gold add" data-add ${off ? 'disabled' : ''}>Adicionar ao carrinho</button></div></div>`;
+    <div class="prod modalCompra" data-id="${esc(p.id)}">${compra(p)}</div>`;
   $('modal').showModal();
   $('mFechar').addEventListener('click', () => $('modal').close());
 }
 
-function adicionar(id, q) {
-  const p = prod(id); if (!p || !p.disponivel) return;
-  const novo = Math.min((carrinho[id] || 0) + q, maxQtd(p));
-  if (novo === (carrinho[id] || 0)) { toast('Quantidade máxima disponível já está no carrinho'); return; }
-  carrinho[id] = novo; qtdSel[id] = 1; salvar(); vitrine(); resumo();
-  toast(`${q}x ${p.nome} no carrinho`);
+/* altera a quantidade no carrinho (cards, detalhe do produto e carrinho usam a mesma regra) */
+function mudar(id, d) {
+  const p = prod(id); if (!p) return;
+  const atual = carrinho[id] || 0;
+  if (d > 0 && !p.disponivel) return;
+  if (d > 0 && atual + d > maxQtd(p)) { toast('Quantidade máxima disponível já está no carrinho'); return; }
+  if (atual + d <= 0) delete carrinho[id]; else carrinho[id] = atual + d;
+  resumo(); atualizarCards(id);
+  if (d > 0 && !atual) toast(`${p.nome} no carrinho`);
 }
 
+function irPara(novaCat) {
+  cat = novaCat; termo = ''; $('busca').value = ''; vitrine(); $('catalogo').scrollIntoView();
+  document.querySelector(`#cats [data-cat="${CSS.escape(cat)}"]`)?.scrollIntoView({block: 'nearest', inline: 'center'});
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.cat) { cat = b.dataset.cat; termo = ''; $('busca').value = ''; vitrine(); $('catalogo').scrollIntoView(); document.querySelector(`#cats [data-cat="${CSS.escape(cat)}"]`)?.scrollIntoView({block: 'nearest', inline: 'center'}); return; }
-  if (b.dataset.ir) { cat = b.dataset.ir; termo = ''; $('busca').value = ''; vitrine(); $('catalogo').scrollIntoView(); return; }
+  if (b.dataset.cat) { irPara(b.dataset.cat); return; }
+  if (b.dataset.ir) { irPara(b.dataset.ir); return; }
   if (b.dataset.ver) { const p = prod(b.dataset.ver); if (p) abrirProduto(p); return; }
   const art = b.closest('[data-id]'); if (!art) return;
-  const id = art.dataset.id, p = prod(id);
-  if (b.dataset.sel) {
-    qtdSel[id] = Math.max(1, Math.min((qtdSel[id] || 1) + +b.dataset.sel, maxQtd(p) || 1));
-    document.querySelectorAll(`[data-id="${CSS.escape(id)}"] output`).forEach(o => o.textContent = qtdSel[id]);
-  } else if (b.hasAttribute('data-add')) {
-    adicionar(id, qtdSel[id] || 1);
-    if ($('modal').open) $('modal').close();
-  }
+  if (b.dataset.car) mudar(art.dataset.id, +b.dataset.car);
+  else if (b.hasAttribute('data-add')) mudar(art.dataset.id, 1);
 });
 let tb;
-$('busca').addEventListener('input', e => { termo = e.target.value; clearTimeout(tb); tb = setTimeout(() => { if (termo.trim()) cat = 'todos'; vitrine(); }, 150); });
+$('busca').addEventListener('input', e => {
+  const antes = termo.trim(); termo = e.target.value; clearTimeout(tb);
+  tb = setTimeout(() => { if (termo.trim()) cat = 'todos'; vitrine(); if (termo.trim() && !antes) $('catalogo').scrollIntoView(); }, 150);
+});
 $('busca').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('catalogo').scrollIntoView(); } });
 
 /* ---------- entrega / informações ---------- */
@@ -178,29 +200,26 @@ function resumo() {
   // remove itens que saíram do catálogo
   Object.keys(carrinho).forEach(id => { if (!prod(id) || carrinho[id] <= 0) delete carrinho[id]; });
   const n = Object.values(carrinho).reduce((a, b) => a + b, 0), t = totais();
-  $('nTopo').textContent = n; $('nFlut').textContent = n; $('totFlut').textContent = brl(t.sub);
+  $('nTopo').textContent = n; $('nTopo').classList.toggle('hide', !n);
+  $('nFlut').textContent = n; $('nFlutTxt').textContent = n === 1 ? 'item' : 'itens'; $('totFlut').textContent = brl(t.sub);
+  $('flutCarrinho').classList.toggle('hide', !n); document.body.classList.toggle('comItens', !!n);
+  $('flutCarrinho').setAttribute('aria-label', `Ver carrinho: ${n} ${n === 1 ? 'item' : 'itens'}, ${brl(t.sub)}`);
   $('itens').innerHTML = n ? Object.entries(carrinho).map(([id, q]) => { const p = prod(id); return `
     <div class="item" data-id="${esc(id)}">
-      ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : '<img src="img/logo.png" alt="">'}
+      ${p.foto ? `<img src="${esc(mini(p.foto) || p.foto)}" data-full="${esc(p.foto)}" alt="">` : '<img src="img/logo.png" alt="">'}
       <div><b>${esc(p.nome)}</b><div class="small">${brl(D.precoFinal(p))} cada${p.disponivel ? '' : ' · <span style="color:#ff9a7a">indisponível</span>'}</div>
-        <div class="qtd" style="width:max-content;margin-top:6px"><button data-car="-1" aria-label="Menos">−</button><output>${q}</output><button data-car="1" aria-label="Mais">+</button></div></div>
+        <div class="qtd"><button data-car="-1" aria-label="${q === 1 ? 'Remover' : 'Diminuir'}">${q === 1 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>' : '−'}</button><output>${q}</output><button data-car="1" aria-label="Aumentar" ${q >= maxQtd(p) ? 'disabled' : ''}>+</button></div></div>
       <b>${brl(D.precoFinal(p) * q)}</b>
     </div>`; }).join('') : '<div class="vazio" style="margin-top:14px"><b>Seu carrinho está vazio</b>Escolha seus produtos para montar o pedido.</div>';
   $('fin').classList.toggle('hide', !n);
   $('tSub').textContent = brl(t.sub);
   $('tEnt').textContent = modo === 'retirada' ? 'Retirada (sem taxa)' : t.ent == null ? 'A combinar' : t.ent ? brl(t.ent) : 'Grátis';
   $('tTot').textContent = brl(t.tot) + (t.ent == null ? ' + entrega' : '');
+  $('enviar').textContent = `Enviar pelo WhatsApp · ${brl(t.tot)}`;
   $('blocoEnd').classList.toggle('hide', modo !== 'entrega');
   $('lTroco').classList.toggle('hide', pag !== 'Dinheiro');
   salvar();
 }
-$('itens').addEventListener('click', e => {
-  const b = e.target.closest('[data-car]'); if (!b) return;
-  const id = b.closest('[data-id]').dataset.id, p = prod(id);
-  carrinho[id] = Math.min((carrinho[id] || 0) + +b.dataset.car, maxQtd(p));
-  if (carrinho[id] <= 0) delete carrinho[id];
-  resumo();
-});
 
 function montarFormulario() {
   const e = config.entrega || {};
