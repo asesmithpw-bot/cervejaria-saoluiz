@@ -300,7 +300,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 100,
-   "foto": "",
+   "foto": "fotos/bebida-alcoolica-mista-bob-pinga-975ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -320,7 +320,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 101,
-   "foto": "",
+   "foto": "fotos/busca-brisa.jpg",
    "origem": [
     "ifood"
    ],
@@ -340,7 +340,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 102,
-   "foto": "",
+   "foto": "fotos/cachaca-pirassununga-51-965ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -380,7 +380,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 104,
-   "foto": "",
+   "foto": "fotos/destilado-gin-rock-s-seco.jpg",
    "origem": [
     "ifood"
    ],
@@ -400,7 +400,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 105,
-   "foto": "",
+   "foto": "fotos/dreher-900ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -420,7 +420,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 106,
-   "foto": "",
+   "foto": "fotos/licor-fino-de-ervas-jagehaus-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -440,7 +440,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 107,
-   "foto": "",
+   "foto": "fotos/cachaca-velho-barreiro-910ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -480,7 +480,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 109,
-   "foto": "",
+   "foto": "fotos/vodka-rajska-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -500,7 +500,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 110,
-   "foto": "",
+   "foto": "fotos/vodka-smirnoff-998ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -520,7 +520,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 111,
-   "foto": "",
+   "foto": "fotos/black-fire-canela-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -540,7 +540,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 112,
-   "foto": "",
+   "foto": "fotos/black-fire-tradicional-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -560,7 +560,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 113,
-   "foto": "",
+   "foto": "fotos/jack-fire-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -580,7 +580,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 114,
-   "foto": "",
+   "foto": "fotos/jack-maca-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -600,7 +600,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 115,
-   "foto": "",
+   "foto": "fotos/jack-mel-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -640,7 +640,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 117,
-   "foto": "",
+   "foto": "fotos/white-horse-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -660,7 +660,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 118,
-   "foto": "",
+   "foto": "fotos/maracutala-batida-de-morango.jpg",
    "origem": [
     "ifood"
    ],
@@ -680,7 +680,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 119,
-   "foto": "",
+   "foto": "fotos/maracutala-chocolate-branco.jpg",
    "origem": [
     "ifood"
    ],
@@ -700,7 +700,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 120,
-   "foto": "",
+   "foto": "fotos/maracutala-batida-de-coco.jpg",
    "origem": [
     "ifood"
    ],
@@ -720,7 +720,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 121,
-   "foto": "",
+   "foto": "fotos/maracutala-batida-de-chocolate.jpg",
    "origem": [
     "ifood"
    ],
@@ -740,7 +740,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 122,
-   "foto": "",
+   "foto": "fotos/licor-batida-doce-de-leite-cremoso-maracutala-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -780,7 +780,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 124,
-   "foto": "",
+   "foto": "fotos/vinho-reservado-merlot-concha-y-toro-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -800,7 +800,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 125,
-   "foto": "",
+   "foto": "fotos/vinho-reservado-sauvignon-blanc-concha-y-toro-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -820,7 +820,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 126,
-   "foto": "",
+   "foto": "fotos/vinho-sangue-de-boi-suave-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -840,7 +840,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 127,
-   "foto": "",
+   "foto": "fotos/concha-y-toro-carmenere-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -860,7 +860,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 128,
-   "foto": "",
+   "foto": "fotos/vinho-branco-concha-y-toro-chardonnay-reservado-pedro-jimene.jpg",
    "origem": [
     "ifood"
    ],
@@ -880,7 +880,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 129,
-   "foto": "",
+   "foto": "fotos/vinho-chileno-tinto-meio-seco-reservado-cabernet-sauvignon-c.jpg",
    "origem": [
     "ifood"
    ],
@@ -900,7 +900,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 130,
-   "foto": "",
+   "foto": "fotos/vinho-del-prado-tinto-suave-1-9l.jpg",
    "origem": [
     "ifood"
    ],
@@ -920,7 +920,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 131,
-   "foto": "",
+   "foto": "fotos/vinho-del-prado-tinto-seco-1-9l.jpg",
    "origem": [
     "ifood"
    ],
@@ -960,7 +960,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 133,
-   "foto": "",
+   "foto": "fotos/vinho-del-prado-branco-seco-1-9l.jpg",
    "origem": [
     "ifood"
    ],
@@ -1020,7 +1020,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 136,
-   "foto": "",
+   "foto": "fotos/cerveja-pilsen-brahma-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1040,7 +1040,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 137,
-   "foto": "",
+   "foto": "fotos/cerveja-pilsen-original-473ml-pack-12-unidades.jpg",
    "origem": [
     "ifood"
    ],
@@ -1060,7 +1060,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 138,
-   "foto": "",
+   "foto": "fotos/cerveja-puro-malte-spaten-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1080,7 +1080,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 139,
-   "foto": "",
+   "foto": "fotos/cerveja-skol-pilsen-latao-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1100,7 +1100,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 140,
-   "foto": "",
+   "foto": "fotos/cerveja-puro-malte-gelada-amstel-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1120,7 +1120,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 141,
-   "foto": "",
+   "foto": "fotos/cerveja-heineken-lager-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1140,7 +1140,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 142,
-   "foto": "",
+   "foto": "fotos/cerveja-kaiser-latao-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1160,7 +1160,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 143,
-   "foto": "",
+   "foto": "fotos/cerveja-latao-budweiser-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1180,7 +1180,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 144,
-   "foto": "",
+   "foto": "fotos/cerveja-eisenbahn-pilsen-puro-malte-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1200,7 +1200,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 145,
-   "foto": "",
+   "foto": "fotos/cerveja-polar-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1220,7 +1220,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 146,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-abracadabra-tangerina-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1240,7 +1240,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 147,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-double-darks-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -1260,7 +1260,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 148,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-gin-combo-melancia-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -1280,7 +1280,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 149,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-gin-tropical-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -1300,7 +1300,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 150,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-job.jpg",
    "origem": [
     "ifood"
    ],
@@ -1320,7 +1320,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 151,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-tigrinho-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1340,7 +1340,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 152,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-tradicional-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -1360,7 +1360,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 153,
-   "foto": "",
+   "foto": "fotos/mansao-maromba-whisky-combo-maca-verde-1l.jpg",
    "origem": [
     "ifood"
    ],
@@ -1380,7 +1380,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 154,
-   "foto": "",
+   "foto": "fotos/whisky-combo-mansao-maromba-tigrinho.jpg",
    "origem": [
     "ifood"
    ],
@@ -1720,7 +1720,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 174,
-   "foto": "",
+   "foto": "fotos/cerveja-corona-long-neck-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1740,7 +1740,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 175,
-   "foto": "",
+   "foto": "fotos/cerveja-heineken-0-0-long-neck-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1760,7 +1760,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 176,
-   "foto": "",
+   "foto": "fotos/cerveja-amstel-ultra-sem-gluten-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1780,7 +1780,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 177,
-   "foto": "",
+   "foto": "fotos/cerveja-long-neck-heineken-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1800,7 +1800,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 178,
-   "foto": "",
+   "foto": "fotos/cerveja-stella-artois-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1820,7 +1820,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 179,
-   "foto": "",
+   "foto": "fotos/cerveja-spaten-puro-malte-355ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1840,7 +1840,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 180,
-   "foto": "",
+   "foto": "fotos/cerveja-quilmes-classic-340ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1860,7 +1860,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 181,
-   "foto": "",
+   "foto": "fotos/cerveja-stella-artois-pure-gold-sem-gluten-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1880,7 +1880,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 182,
-   "foto": "",
+   "foto": "fotos/cerveja-corona-zero-alcool-long-neck-330ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1900,7 +1900,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 183,
-   "foto": "",
+   "foto": "fotos/cerveja-brahma-malzbier-long-neck-355ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1920,7 +1920,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 184,
-   "foto": "",
+   "foto": "fotos/espumante-salton-brut-rose-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -1940,7 +1940,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 185,
-   "foto": "",
+   "foto": "fotos/espumante-salton-brut-750ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2260,7 +2260,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 203,
-   "foto": "",
+   "foto": "fotos/energetico-baly-abacaxi-com-hortela-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2280,7 +2280,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 204,
-   "foto": "",
+   "foto": "fotos/energetico-baly-maca-verde-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2300,7 +2300,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 205,
-   "foto": "",
+   "foto": "fotos/energetico-baly-melancia-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2320,7 +2320,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 206,
-   "foto": "",
+   "foto": "fotos/energetico-baly-morango-e-pessego-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2340,7 +2340,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 207,
-   "foto": "",
+   "foto": "fotos/energetico-baly-coco-e-acai-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2380,7 +2380,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 209,
-   "foto": "",
+   "foto": "fotos/energetico-baly-tradicional-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2400,7 +2400,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 210,
-   "foto": "",
+   "foto": "fotos/energetico-baly-tropical-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2420,7 +2420,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 211,
-   "foto": "",
+   "foto": "fotos/monster-zero-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2440,7 +2440,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 212,
-   "foto": "",
+   "foto": "fotos/energetico-monster-473ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2480,7 +2480,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 214,
-   "foto": "",
+   "foto": "fotos/energetico-red-bull-morango-e-pessego-250ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2500,7 +2500,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 215,
-   "foto": "",
+   "foto": "fotos/beats-gt-long-neck-269ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2520,7 +2520,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 216,
-   "foto": "",
+   "foto": "fotos/beats-senses-long-neck-269ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2540,7 +2540,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 217,
-   "foto": "",
+   "foto": "fotos/ice-kisla-frutas-vermelhas-275ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2560,7 +2560,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 218,
-   "foto": "",
+   "foto": "fotos/ice-kisla-limao-275ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2580,7 +2580,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 219,
-   "foto": "",
+   "foto": "fotos/smirnoff-ice-275ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2600,7 +2600,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 220,
-   "foto": "",
+   "foto": "fotos/beats-red-mix-long-neck-269ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2620,7 +2620,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 221,
-   "foto": "",
+   "foto": "fotos/beats-tropical-long-neck-269ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2660,7 +2660,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 223,
-   "foto": "",
+   "foto": "fotos/bala-halls-menta-28g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2700,7 +2700,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 225,
-   "foto": "",
+   "foto": "fotos/chiclete-trident-hortela-8g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2720,7 +2720,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 226,
-   "foto": "",
+   "foto": "fotos/chiclete-trident-menta-sem-acucar-8g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2740,7 +2740,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 227,
-   "foto": "",
+   "foto": "fotos/chocolate-nestle-suflair-80g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2760,7 +2760,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 228,
-   "foto": "",
+   "foto": "fotos/chocolate-branco-galak-80g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2780,7 +2780,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 229,
-   "foto": "",
+   "foto": "fotos/chocolate-nestle-alpino-ao-leite-85g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2820,7 +2820,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 231,
-   "foto": "",
+   "foto": "fotos/kit-kat-white-41-5g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2840,7 +2840,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 232,
-   "foto": "",
+   "foto": "fotos/kit-kat-ao-leite-41-5g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2860,7 +2860,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 233,
-   "foto": "",
+   "foto": "fotos/chocolate-laka-oreo-lacta-80g.jpg",
    "origem": [
     "ifood"
    ],
@@ -2880,7 +2880,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 234,
-   "foto": "",
+   "foto": "fotos/agua-de-coco-kero-coco-200ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2900,7 +2900,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 235,
-   "foto": "",
+   "foto": "fotos/agua-mineral-com-gas-crystal-1-5l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2920,7 +2920,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 236,
-   "foto": "",
+   "foto": "fotos/agua-mineral-sem-gas-crystal-1-5l.jpg",
    "origem": [
     "ifood"
    ],
@@ -2940,7 +2940,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 237,
-   "foto": "",
+   "foto": "fotos/coca-cola-600ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2960,7 +2960,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 238,
-   "foto": "",
+   "foto": "fotos/coca-cola-sem-acucar-lata-350ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -2980,7 +2980,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 239,
-   "foto": "",
+   "foto": "fotos/fanta-laranja-lata-350ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -3000,7 +3000,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 240,
-   "foto": "",
+   "foto": "fotos/fanta-uva-lata-350ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -3020,7 +3020,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 241,
-   "foto": "",
+   "foto": "fotos/coca-cola-lata-350ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -3040,7 +3040,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 242,
-   "foto": "",
+   "foto": "fotos/guarana-antarctica-sem-acucar-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -3060,7 +3060,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 243,
-   "foto": "",
+   "foto": "fotos/sprite-lata-350ml.jpg",
    "origem": [
     "ifood"
    ],
@@ -3080,7 +3080,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 244,
-   "foto": "",
+   "foto": "fotos/sprite-2l.jpg",
    "origem": [
     "ifood"
    ],
@@ -3100,7 +3100,7 @@
    "disponivel": true,
    "destaque": false,
    "ordem": 245,
-   "foto": "",
+   "foto": "fotos/guarana-antarctica-2l.jpg",
    "origem": [
     "ifood"
    ],
