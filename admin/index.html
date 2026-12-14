@@ -14,7 +14,7 @@
 <body class="painel">
 <header id="topo" class="pTopo">
   <div class="wrap bar">
-    <a class="marca" href="../" aria-label="Abrir a loja"><img src="../img/logo.png" alt="" width="36" height="36"><span><b>Painel</b><small>Cervejaria São Luiz</small></span></a>
+    <a class="marca" id="linkLoja" href="../" aria-label="Abrir a loja"><script>if (/^admin-/.test(location.hostname)) document.getElementById('linkLoja').href = 'https://' + location.hostname.replace(/^admin-/, '') + '/';</script><img src="../img/logo.png" alt="" width="36" height="36"><span><b>Painel</b><small>Cervejaria São Luiz</small></span></a>
     <span id="quem" class="small"></span>
     <button id="sair" class="hide">Sair</button>
   </div>
