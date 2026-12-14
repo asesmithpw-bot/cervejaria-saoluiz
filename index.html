@@ -15,7 +15,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="img/logo.png">
-<link rel="stylesheet" href="css/loja.css?v=20261214b">
+<link rel="stylesheet" href="css/loja.css?v=20261214c">
 </head>
 <body>
 
@@ -32,7 +32,6 @@
 
 <header id="topo">
   <div class="wrap bar">
-    <a class="marca" href="#inicio" aria-label="Cervejaria São Luiz, início"><img src="img/logo.png" alt="" width="40" height="40"><span><b>São Luiz</b><small>Cervejaria · Passo Fundo</small></span></a>
     <label class="busca"><span class="hide">Pesquisar produtos</span>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="busca" type="search" placeholder="Buscar bebidas, gelo…" autocomplete="off" enterkeyhint="search">
@@ -45,21 +44,17 @@
 <main id="inicio">
   <section class="banner">
     <div class="wrap">
-      <div class="txt">
-        <p class="statusLoja" role="status"><i aria-hidden="true"></i>Carregando horário…</p>
-        <h1>Seu rolê começa aqui.</h1>
-        <p>Bebidas geladas, combos e tudo que sua resenha precisa.</p>
-        <div class="acts">
-          <a class="gold" href="#catalogo">Ver produtos</a>
-          <a class="ghost" href="#entrega">Horários e entrega</a>
-        </div>
-        <div class="selos">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Entrega</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg>Retirada na loja</span>
-          <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener" title="Abrir no Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040</span></a>
-        </div>
-      </div>
-      <img class="logo" src="img/logo.png" alt="Logo da Cervejaria São Luiz" width="180" height="180">
+      <img class="logo" src="img/logo.png" alt="Cervejaria São Luiz" width="104" height="104" fetchpriority="high">
+      <p class="statusLoja" data-curto role="status"><i aria-hidden="true"></i>Carregando horário…</p>
+      <h1>Seu rolê começa aqui.</h1>
+      <p class="sub">Bebidas geladas, combos e tudo que sua resenha precisa.</p>
+      <a class="gold cta" href="#catalogo">Ver produtos</a>
+      <nav class="infos" aria-label="Informações da loja">
+        <button type="button" data-info="delivery" data-titulo="Delivery"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Delivery</button>
+        <button type="button" data-info="retirada" data-titulo="Retirada na loja"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 9h16l-1-4H5zM5 9v11h14V9"/><path d="M10 20v-5h4v5"/></svg>Retirada</button>
+        <button type="button" data-info="horarios" data-titulo="Horários"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Horários</button>
+        <button type="button" data-info="local" data-titulo="Localização"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Localização</button>
+      </nav>
     </div>
   </section>
   <div id="aviso" class="aviso hide"><div class="wrap"></div></div>
@@ -77,32 +72,41 @@
       <div id="lista"><div class="vazio"><b>Carregando produtos…</b></div></div>
     </div>
   </section>
-
-  <section class="sec" id="entrega" style="background:var(--bg2)">
-    <div class="wrap">
-      <header><h2>Horários e entrega</h2></header>
-      <div class="info">
-        <div><h3>Horário de atendimento</h3><p class="statusLoja" style="margin:0 0 10px"><i aria-hidden="true"></i></p><div class="taxas" id="horarios"></div></div>
-        <div><h3>Entrega em Passo Fundo</h3><p style="margin:0 0 8px">Taxa calculada pela distância real até o seu endereço:</p>
-          <div class="taxas"><div><span>Até 2 km</span><b>R$ 10,00</b></div><div><span>Até 3 km</span><b>R$ 12,00</b></div><div><span>Até 4 km</span><b>R$ 14,00</b></div><div><span>Até 5 km</span><b>R$ 16,00</b></div><div><span>Até 6 km</span><b>R$ 18,00</b></div><div><span>Cada km a mais</span><b>+ R$ 2,00</b></div></div>
-          <p class="small" style="margin:8px 0 0">Retirada na loja sem taxa.</p></div>
-        <div><h3>Pagamento</h3><ul><li>Pix, cartão ou dinheiro na entrega ou na retirada</li><li>Dinheiro com troco: informe para quanto</li></ul></div>
-        <div><h3>Como pedir</h3><ul><li>Escolha os produtos e as quantidades</li><li>Informe entrega ou retirada e o pagamento</li><li>Faça o pedido pelo site</li><li>Acompanhe a confirmação aqui mesmo</li></ul></div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div><strong>Cervejaria São Luiz</strong><br><a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener">Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040</a><br><a href="https://www.instagram.com/saoluiz_cervejaria/">@saoluiz_cervejaria</a></div>
-    <div><strong>Beba com moderação.</strong><br>Venda proibida para menores de 18 anos.<br>Se beber, não dirija.</div>
-  </div>
-  <div class="wrap credito">
-    <img src="img/castro-one-ai.png" alt="CASTRO ONE AI" width="120" height="32" loading="lazy">
-    <span>Desenvolvido por CASTRO ONE AI<br><small>Inteligência que move negócios.</small></span>
+  <div class="wrap rodape">
+    <p><strong>Cervejaria São Luiz</strong> · <a href="https://www.instagram.com/saoluiz_cervejaria/">@saoluiz_cervejaria</a></p>
+    <p>Beba com moderação. Venda proibida para menores de 18 anos. Se beber, não dirija.</p>
+    <div class="credito">
+      <img src="img/castro-one-ai.png" alt="CASTRO ONE AI — Inteligência que move negócios." width="160" height="42" loading="lazy">
+      <small>A inteligência que move negócios.</small>
+    </div>
   </div>
 </footer>
+
+<dialog id="info" aria-labelledby="infoTitulo"><div class="m">
+  <div class="mTopo"><h2 id="infoTitulo">Informações</h2><button id="infoFechar">Fechar</button></div>
+  <div data-painel="delivery" class="painel">
+    <p>Entregamos em Passo Fundo. A taxa é calculada pela distância real, por ruas, até o seu endereço:</p>
+    <div class="taxas"><div><span>Até 2 km</span><b>R$ 10,00</b></div><div><span>Até 3 km</span><b>R$ 12,00</b></div><div><span>Até 4 km</span><b>R$ 14,00</b></div><div><span>Até 5 km</span><b>R$ 16,00</b></div><div><span>Até 6 km</span><b>R$ 18,00</b></div><div><span>Cada km a mais</span><b>+ R$ 2,00</b></div></div>
+    <p class="small">Você vê a taxa antes de confirmar o pedido. Pagamento na entrega: Pix, cartão ou dinheiro (informe o troco).</p>
+  </div>
+  <div data-painel="retirada" class="painel">
+    <p><b>Retirada sem taxa.</b> Monte o pedido, escolha <b>Retirar na loja</b> no carrinho e venha buscar quando a loja avisar que está pronto.</p>
+    <p class="small">Pagamento na retirada: Pix, cartão ou dinheiro.</p>
+    <button type="button" class="ghost" id="irLocal">Ver localização</button>
+  </div>
+  <div data-painel="horarios" class="painel">
+    <p class="statusLoja" role="status"><i aria-hidden="true"></i></p>
+    <div class="taxas" id="horarios"></div>
+    <p class="small">Horário de Brasília. Fora do horário você pode olhar os produtos, mas os pedidos ficam fechados.</p>
+  </div>
+  <div data-painel="local" class="painel">
+    <p><b>Cervejaria São Luiz</b><br>Av. Giavarina, 199 – São Luiz Gonzaga<br>Passo Fundo/RS – CEP 99054-040</p>
+    <a class="gold botao" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener">Abrir no Google Maps</a>
+  </div>
+</div></dialog>
 
 <button class="acomp hide" id="linkAcomp">Acompanhar meu pedido</button>
 <button class="flut gold hide" id="flutCarrinho"><span class="qt"><span id="nFlut">0</span> <span id="nFlutTxt">itens</span></span><span class="vc">Ver carrinho</span><span class="tot" id="totFlut">R$ 0,00</span></button>
@@ -160,6 +164,6 @@
 </div></dialog>
 <div id="toast" role="status"></div>
 
-<script type="module" src="js/loja/app.js?v=20261214b"></script>
+<script type="module" src="js/loja/app.js?v=20261214c"></script>
 </body>
 </html>

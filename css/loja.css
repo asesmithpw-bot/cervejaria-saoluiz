@@ -1,7 +1,7 @@
-﻿/* Cervejaria São Luiz — loja. Mobile first: a base é o celular; os @media (min-width) ajustam tablet e computador. */
+/* Cervejaria São Luiz — loja. Mobile first: a base é o celular; os @media (min-width) ajustam tablet e computador. */
 :root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--bg3:#1f1f22;--ink:#f5efe3;--soft:#b9b0a2;--gold:#d9a93a;--gold2:#f1cf6e;--orange:#e8732c;--line:#2e2c29;--ok:#59b36a;--pad:16px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
 h1{font-size:28px}h2{font-size:20px}h3{font-size:17px;font-family:"Work Sans",sans-serif;font-weight:700;line-height:1.25}
@@ -15,20 +15,15 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold2)}
 .small{font-size:13px;color:var(--soft)}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
-.sec{padding-block:18px}
-.sec>.wrap>header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.sec{padding-block:12px}
+.sec>.wrap>header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .hide{display:none!important}
 .vermais{flex:none;background:none;color:var(--gold2);min-height:40px;padding:0 4px;font-size:15px;font-weight:600}
 .vermais::after{content:" ›";font-size:18px}
 
 /* topo: uma linha (logo, busca, carrinho) + categorias */
 #topo{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #2a2418}
-#topo .bar{display:flex;align-items:center;gap:10px;padding-block:8px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.marca img{width:40px;height:40px}
-.marca span{display:none}
-.marca b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:18px;line-height:1;color:var(--gold2)}
-.marca small{display:block;font-size:12px;color:var(--soft);letter-spacing:.02em}
+#topo .bar{display:flex;align-items:center;gap:8px;padding-block:8px 6px}
 .busca{flex:1;position:relative}
 .busca input{width:100%;min-height:42px;border-radius:999px;border:1px solid #3a342a;background:#141414;padding:0 14px 0 40px;-webkit-appearance:none;appearance:none}
 .busca input::placeholder{color:#8f877a}
@@ -42,32 +37,31 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .cats button{flex:none;background:#151515;border:1px solid #2e2a22;border-radius:999px;font-weight:600;font-size:14px;padding:0 14px;min-height:36px}
 .cats button[aria-pressed=true]{background:var(--gold);color:#1a1206;border-color:var(--gold)}
 
-/* banner compacto */
-.banner{position:relative;background:#000 url(../img/fachada.jpg) center 40%/cover;isolation:isolate}
-.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000d 55%,#0008 100%),linear-gradient(0deg,#000 0%,transparent 50%);z-index:-1}
-.banner .wrap{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:0 12px;align-items:center;padding-block:14px 16px}
-.banner .txt{display:contents}
-.banner .sobre{display:none}
-.banner h1{font-size:27px;grid-column:1}
-.banner .logo{grid-row:1;grid-column:2;width:58px;height:58px;filter:drop-shadow(0 6px 16px #000)}
-.banner p,.banner .acts,.banner .selos{grid-column:1/-1}
-.banner p{font-size:15px;line-height:1.4;color:#e9dfcd;margin:6px 0 0}
-.banner .acts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;margin-top:12px}
-.banner .acts a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 6px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;text-align:center;line-height:1.15;white-space:nowrap}
-@media(max-width:374px){.banner .acts a{font-size:14px}}
-.selos{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:10px;font-size:13px;color:#d8cfbf}
-.selos span,.selos a.mapa{display:flex;align-items:center;gap:6px}
-.selos svg{width:16px;height:16px;flex:none;stroke:var(--gold2)}
-#bannerEnd{text-wrap:balance}
+/* banner central: logo original, status, chamada e um botão */
+.banner{background:radial-gradient(ellipse at 50% 0%,#1d1709 0%,#000 70%);border-bottom:1px solid #1f1a10}
+.banner .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:14px 10px;max-width:560px}
+.banner .logo{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 16px #000)}
+.banner .statusLoja{margin:10px 0 0;padding:3px 11px;font-size:13px}
+.banner h1{font-size:26px;margin-top:10px;text-wrap:balance}
+.banner .sub{font-size:14px;line-height:1.4;color:#d8cfbf;margin:6px 0 0;text-wrap:balance}
+.banner .cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
+.infos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;margin-top:8px}
+.infos button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:4px 2px;background:none;border-radius:10px;font-size:12px;font-weight:600;color:#e6dccb;white-space:nowrap}
+.infos svg{width:22px;height:22px;stroke:var(--gold2);stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:380px){.infos button{font-size:13px}}
+#info .painel{display:grid;gap:10px}
+#info .painel p{white-space:normal}
+#info .botao,#info #irLocal{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700}
+#info .statusLoja{justify-self:start;margin:0}
 .aviso{background:#2a1e08;border-block:1px solid #5a4214;color:#f6dc9a;padding:10px 0;font-size:14px}
 
 /* faixas e grade de produtos */
-#secCombos{background:linear-gradient(180deg,#17130a,var(--bg));padding-bottom:6px}
+#secCombos{padding-bottom:4px}
 .faixa{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--pad) - 10px)/2.15);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) 8px;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
 .faixa::-webkit-scrollbar{display:none}
 .faixa>*{scroll-snap-align:start}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grupo{margin-top:22px}.grupo:first-child{margin-top:0}
+.grupo{margin-top:18px}.grupo:first-child{margin-top:0}
 .gtopo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .gtopo h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px;display:flex;gap:8px;align-items:baseline}
 .gtopo h3 small{font-family:"Work Sans",sans-serif;font-size:13px;color:var(--soft)}
@@ -109,9 +103,6 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .info ul{margin:0;padding-left:18px}
 .taxas{display:grid;gap:6px}.taxas div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px}
 
-footer{background:#000;border-top:3px solid var(--gold);padding-block:24px 96px;color:var(--soft);font-size:14px}
-footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
-footer strong{color:var(--ink)}
 
 /* flutuantes: WhatsApp e barra do carrinho (só aparece com itens) */
 .flut{position:fixed;z-index:25;box-shadow:0 8px 24px #000a;text-decoration:none;font-weight:700}
@@ -125,13 +116,6 @@ footer strong{color:var(--ink)}
  :root{--pad:24px}
  .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
  .faixa{grid-auto-columns:calc((100% - 2*var(--pad) - 28px)/3.2);gap:14px}
- .banner .wrap{grid-template-columns:minmax(0,1fr) 110px;padding-block:22px}
- .banner .logo{width:110px;height:110px;grid-row:1/4}
- .banner h1{font-size:34px}
- .banner p{grid-column:1;font-size:16px}
- .banner .acts{grid-column:1;display:flex;flex-wrap:wrap}
- .banner .acts a{padding:0 22px}
- .selos{grid-column:1}
  #flutCarrinho{left:auto;right:24px;width:420px}
 }
 /* computador */
@@ -140,20 +124,10 @@ footer strong{color:var(--ink)}
  html{scroll-padding-top:120px}
  h2,#catalogo>.wrap>header h2{font-size:28px}
  #topo .bar{gap:16px;padding-block:10px}
- .marca img{width:46px;height:46px}
- .marca span{display:block}
  #btnCarrinho{display:flex;align-items:center;gap:8px;width:auto;padding:0 16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;box-shadow:none}
  #btnCarrinho svg{stroke:#1a1206;width:20px;height:20px}
  #btnCarrinho .t{display:inline}
  #btnCarrinho .n{position:static;background:#000;color:var(--gold2);height:auto;line-height:1.5;font-size:14px}
- .banner .wrap{grid-template-columns:minmax(0,1fr) auto;gap:0 48px;padding-block:32px}
- .banner .txt{display:block}
- .banner .sobre{display:block;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
- .banner h1{font-size:clamp(38px,4vw,50px)}
- .banner p{font-size:18px;margin-top:10px}
- .banner .acts{margin-top:18px}
- .banner .logo{grid-row:auto;grid-column:2;width:180px;height:180px}
- .selos{margin-top:16px;font-size:14px}
  .sec{padding-block:28px}
  .grade{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
  .faixa{grid-auto-columns:220px;margin-inline:0;padding-inline:0;scrollbar-width:thin}
@@ -236,7 +210,6 @@ dialog p{white-space:pre-line;margin:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 a.mapa{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}a.mapa:hover{color:var(--gold2)}
-.selos a.mapa{display:flex;align-items:center;gap:6px}
 
 /* ---------- loja online (2026-12-14) ---------- */
 .statusLoja{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#222;color:#ddd}
@@ -263,10 +236,17 @@ a.mapa{color:inherit;text-decoration:underline;text-decoration-color:var(--gold)
 #calcular{width:100%}
 #rota{margin:0}#rota b{color:var(--ink)}
 .alerta{color:#ff9a7a}
-footer .credito{margin-top:18px;padding-top:14px;border-top:1px solid #222;display:flex;align-items:center;gap:12px;justify-content:flex-start;flex-wrap:nowrap;font-size:12px;opacity:.75}
-footer .credito img{height:26px;width:auto}
-footer .credito small{font-size:11px}
 .acomp{position:fixed;z-index:24;left:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:44px;border-radius:999px;background:#0f2a15;color:#8be39b;box-shadow:0 8px 24px #000a;font-size:14px}
 body.comItens .acomp{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
 .pedidoStatus{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--gold2)}
 #horarios div span{color:var(--soft)}#pedidoResumo div{display:flex;justify-content:space-between;gap:10px}#pedidoResumo div span{flex:1;min-width:0}#pedidoResumo div b{white-space:nowrap}
+footer{background:#000;border-top:1px solid #2a2418;padding-block:18px 24px;color:var(--soft);font-size:13px;text-align:center}
+body.comItens footer{padding-bottom:96px}
+footer .rodape{display:grid;gap:6px;justify-items:center;max-width:560px}
+footer .rodape p{margin:0;line-height:1.45}
+footer strong{color:var(--ink)}
+footer .credito{margin-top:12px;padding-top:12px;border-top:1px solid #1d1d1d;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.75}
+footer .credito img{height:40px;width:auto}footer .credito small{font-size:11px;letter-spacing:.04em;color:#9a9284}
+@media(min-width:600px){.banner .logo{width:112px;height:112px}.banner h1{font-size:32px}.banner .sub{font-size:15px}.banner .cta{width:auto;padding:0 56px}.infos{max-width:440px}}
+@media(min-width:900px){.banner .wrap{padding-block:22px 14px}.banner h1{font-size:38px}}
+@media(max-width:359px){.sec>.wrap>header h2{font-size:18px}.banner h1{font-size:24px}}

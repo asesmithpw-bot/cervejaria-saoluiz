@@ -1,4 +1,4 @@
-﻿/* Cervejaria São Luiz — loja online.
+/* Cervejaria São Luiz — loja online.
  * Catálogo, preços e saldo vêm ao vivo do banco do PDV; o pedido é gravado no mesmo banco
  * e a equipe confirma no painel (/admin), que lança a comanda no PDV. */
 import { db, auth, fs, fa } from './firebase.js';
@@ -34,7 +34,8 @@ function pintarHorario() {
   for (const el of document.querySelectorAll('.statusLoja')) {
     el.classList.toggle('aberto', e.aberto && !pausado);
     el.classList.toggle('fechado', !e.aberto || pausado);
-    el.innerHTML = `<i aria-hidden="true"></i>${esc(pausado ? 'Pedidos online pausados no momento' : e.texto)}`;
+    const curto = !e.aberto ? `Fechado${e.proxima ? ` · abre ${e.proxima.quando === 'hoje' ? '' : e.proxima.quando + ' '}às ${e.proxima.hora}` : ''}` : `Aberto · fecha às ${e.fechaAs}`;
+    el.innerHTML = `<i aria-hidden="true"></i>${esc(pausado ? (el.dataset.curto != null ? 'Pedidos pausados' : 'Pedidos online pausados no momento') : el.dataset.curto != null ? curto : e.texto)}`;
   }
   $('horarios').innerHTML = textoHorarios(loja.hours).map(h => `<div><span>${esc(h.dia)}</span><b>${esc(h.texto)}</b></div>`).join('');
   $('aviso').classList.toggle('hide', !loja.notice);
@@ -351,6 +352,16 @@ $('btnCarrinho').addEventListener('click', abrirCarrinho);
 $('flutCarrinho').addEventListener('click', abrirCarrinho);
 $('fechar').addEventListener('click', fecharCarrinho);
 $('sombra').addEventListener('click', fecharCarrinho);
+
+/* ---------- ícones de informação do banner (Delivery, Retirada, Horários, Localização) ---------- */
+document.querySelectorAll('[data-info]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#info [data-painel]').forEach(p => p.classList.toggle('hide', p.dataset.painel !== b.dataset.info));
+  $('infoTitulo').textContent = b.dataset.titulo;
+  if (!$('info').open) $('info').showModal();
+}));
+$('infoFechar').addEventListener('click', () => $('info').close());
+$('info').addEventListener('click', e => { if (e.target === $('info')) $('info').close(); });
+$('irLocal').addEventListener('click', () => document.querySelector('[data-info=local]').click());
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCarrinho(); });
 
 /* ---------- início ---------- */
