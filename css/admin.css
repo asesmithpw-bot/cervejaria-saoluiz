@@ -69,3 +69,5 @@ legend{padding:0 6px;font-weight:700;color:var(--gold2)}
 .hora label.chk{font-size:13px;gap:6px}
 .hora span{font-size:13px;color:var(--soft)}
 #login{display:grid;place-items:center;min-height:60vh}
+.perigo{background:transparent;border:1px solid #c0392b;color:#ff8a7a}
+.perigo[data-confirmar]{background:#c0392b;color:#fff}

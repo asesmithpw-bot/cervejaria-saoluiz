@@ -159,8 +159,12 @@ $('listaPedidos').addEventListener('click', async e => {
 
 /* ---------- produtos ---------- */
 const destaques = () => loja?.featured || [];
+/* Produto não é apagado (as vendas antigas apontam para ele): fica inativo e marcado como removido. */
+const REMOVIDO = 'Removido pelo painel';
+const removido = p => p.active === false && p.reviewNote === REMOVIDO;
 function estadoProduto(p) {
   const t = [];
+  if (removido(p)) return [['removido', 'Removido']];
   if (p.active === false) t.push(['pausado', 'Pausado']);
   if (p.stock === 0) t.push(['esgotado', 'Esgotado']);
   if (!Number.isSafeInteger(p.price) || p.price <= 0) t.push(['sempreco', 'Sem preço']);
@@ -176,6 +180,7 @@ function pintarProdutos() {
   $('fCat').innerHTML = '<option value="">Todas as categorias</option>' + cats.map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
   const termos = slug($('bProd').value).split('-').filter(Boolean), cat = $('fCat').value, est = $('fEstado').value;
   const lista = produtos.filter(p => !isDoubleDose(p))
+    .filter(p => est === 'removido' ? removido(p) : !removido(p))
     .filter(p => termos.every(t => slug(`${p.name} ${p.category}`).includes(t)) && (!cat || p.category === cat) && (!est || estadoProduto(p).some(([k]) => k === est)))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'pt-BR'));
   $('contProd').textContent = `${lista.length} produto${lista.length === 1 ? '' : 's'}`;
@@ -221,7 +226,8 @@ function abrirProduto(p) {
         <div class="acoesEst"><button type="button" id="pAjustar">Corrigir saldo</button>${p.stock !== 0 ? '<button type="button" id="pEsgotar">Marcar esgotado</button>' : ''}</div>`}
     </fieldset>
     <p class="erro" id="pErro" role="alert"></p>
-    <button type="button" class="gold" id="pSalvar">${novo ? 'Cadastrar produto' : 'Salvar alterações'}</button>`;
+    <button type="button" class="gold" id="pSalvar">${novo ? 'Cadastrar produto' : 'Salvar alterações'}</button>
+    ${novo ? '' : removido(p) ? '<button type="button" id="pRestaurar">Restaurar produto</button>' : '<button type="button" class="perigo" id="pRemover">Remover produto</button><p class="small">Remover tira o produto da loja, do PDV e desta lista. As vendas antigas continuam no histórico.</p>'}`;
   const fechar = () => $('dProd').close();
   $('pFechar').onclick = fechar;
   $('pArq').onchange = async e => {
@@ -236,6 +242,18 @@ function abrirProduto(p) {
   $('pEntrar')?.addEventListener('click', () => executar(() => pdv.entradaEstoque(p.id, $('pEntrada').value.trim(), p.stock), 'Entrada registrada.'));
   $('pAjustar')?.addEventListener('click', () => executar(() => pdv.ajustarEstoque(p.id, $('pSaldo').value.trim(), p.stock, $('pMotivo').value || 'Ajuste pelo painel da loja'), 'Saldo corrigido.'));
   $('pEsgotar')?.addEventListener('click', () => executar(() => pdv.ajustarEstoque(p.id, '0', p.stock, $('pMotivo').value || 'Marcado como esgotado no painel da loja'), 'Produto marcado como esgotado.'));
+  $('pRemover')?.addEventListener('click', e => {
+    const b = e.currentTarget;
+    if (!b.dataset.confirmar) { b.dataset.confirmar = '1'; b.textContent = `Toque de novo para remover "${p.name}"`; return; }
+    b.disabled = true;
+    executar(async () => {
+      await pdv.salvarProduto({ id: p.id, active: false, reviewNote: REMOVIDO });
+      const dupla = doubleDoseFor(p, produtos);
+      if (dupla && dupla.active !== false) await pdv.salvarProduto({ id: dupla.id, active: false });
+      if (destaques().includes(p.id)) await salvarLoja({ featured: destaques().filter(x => x !== p.id) });
+    }, 'Produto removido.').finally(() => { b.disabled = false; });
+  });
+  $('pRestaurar')?.addEventListener('click', () => executar(() => pdv.salvarProduto({ id: p.id, active: true, reviewNote: '' }), 'Produto restaurado.'));
   $('pSalvar').onclick = () => executar(async () => {
     const nome = $('pNome').value.trim(), categoria = $('pCat').value.trim();
     if (!nome || !categoria) throw Error('Preencha nome e categoria.');
