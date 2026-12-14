@@ -87,8 +87,8 @@
 <dialog id="info" aria-labelledby="infoTitulo"><div class="m">
   <div class="mTopo"><h2 id="infoTitulo">Informações</h2><button id="infoFechar">Fechar</button></div>
   <div data-painel="delivery" class="painel">
-    <p>Entregamos em Passo Fundo. A taxa é calculada pela distância real, por ruas, até o seu endereço:</p>
-    <div class="taxas"><div><span>Até 2 km</span><b>R$ 10,00</b></div><div><span>Até 3 km</span><b>R$ 12,00</b></div><div><span>Até 4 km</span><b>R$ 14,00</b></div><div><span>Até 5 km</span><b>R$ 16,00</b></div><div><span>Até 6 km</span><b>R$ 18,00</b></div><div><span>Cada km a mais</span><b>+ R$ 2,00</b></div></div>
+    <p id="taxasIntro">Entregamos em Passo Fundo. A taxa é calculada pela distância real, por ruas, até o seu endereço:</p>
+    <div class="taxas" id="taxasEntrega"><div><span>Até 2 km</span><b>R$ 10,00</b></div><div><span>Até 3 km</span><b>R$ 12,00</b></div><div><span>Até 4 km</span><b>R$ 14,00</b></div><div><span>Até 5 km</span><b>R$ 16,00</b></div><div><span>Até 6 km</span><b>R$ 18,00</b></div><div><span>Cada km a mais</span><b>+ R$ 2,00</b></div></div>
     <p class="small">Você vê a taxa antes de confirmar o pedido. Pagamento na entrega: Pix, cartão ou dinheiro (informe o troco).</p>
   </div>
   <div data-painel="retirada" class="painel">
@@ -126,12 +126,12 @@
       </fieldset>
       <fieldset id="blocoEnd"><legend>Endereço de entrega</legend>
         <div class="dupla"><label>Rua<input id="fRua" autocomplete="address-line1" maxlength="120"></label><label>Número<input id="fNum" inputmode="numeric" maxlength="20"></label></div>
-        <div class="dupla"><label>Bairro<input id="fBairro" autocomplete="address-level3" maxlength="80"></label><label>Complemento<input id="fComp" autocomplete="address-line2" maxlength="80"></label></div>
+        <div class="dupla"><label id="lBairroTxt">Bairro<input id="fBairro" autocomplete="address-level3" maxlength="80"></label><label id="lBairroSel" class="hide">Bairro<select id="fBairroSel"></select></label><label>Complemento<input id="fComp" autocomplete="address-line2" maxlength="80"></label></div>
         <label>Ponto de referência<input id="fRef" maxlength="120"></label>
         <button type="button" class="ghost" id="calcular">Calcular taxa de entrega</button>
         <p class="small" id="rota" aria-live="polite"></p>
         <div id="entregaManual" class="manual hide">
-          <p>A taxa automática de entrega está sendo ativada. Por enquanto, para receber em casa, envie o pedido pelo WhatsApp que a loja confirma a taxa. <b>Para retirar na loja, o pedido pelo site já funciona.</b></p>
+          <p id="manualTxt">A taxa automática de entrega está sendo ativada. Por enquanto, para receber em casa, envie o pedido pelo WhatsApp que a loja confirma a taxa. <b>Para retirar na loja, o pedido pelo site já funciona.</b></p>
           <a class="gold" id="lnkWhats" href="#" target="_blank" rel="noopener">Pedir entrega pelo WhatsApp</a>
         </div>
       </fieldset>
@@ -163,6 +163,6 @@
 </div></dialog>
 <div id="toast" role="status"></div>
 
-<script type="module" src="js/loja/app.js?v=20261214c"></script>
+<script type="module" src="js/loja/app.js?v=20261215"></script>
 </body>
 </html>

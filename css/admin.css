@@ -57,6 +57,10 @@ legend{padding:0 6px;font-weight:700;color:var(--gold2)}
 .fotoEd .hide+div,.fotoEd div{display:grid;gap:6px}
 .botao{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;padding:0 14px;cursor:pointer;font-weight:700}
 .dupla{align-items:end}
+.bairros{display:grid;gap:6px}
+.bLinha{display:grid;grid-template-columns:minmax(0,1fr) 96px 40px;gap:8px;align-items:center}
+.bLinha input{min-width:0}
+.bLinha .bDel{padding:0;min-height:40px}
 .horas{display:grid;gap:8px}
 .hora{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
 .hora .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}

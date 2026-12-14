@@ -1,9 +1,9 @@
-﻿/* Painel da loja online (/admin): pedidos do site para a equipe; produtos, estoque e
+/* Painel da loja online (/admin): pedidos do site para a equipe; produtos, estoque e
  * configurações da loja só para o administrador. Tudo grava no banco do PDV e as regras
  * do Firestore conferem as permissões no servidor. */
 import { db, auth, fs, fa } from '../loja/firebase.js';
-import { criarPdv } from './pdv.js';
-import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja } from '../loja/regras.js';
+import { criarPdv } from './pdv.js?v=20261215';
+import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja } from '../loja/regras.js?v=20261215';
 import { isDoubleDose, doubleDoseFor } from '../pdv/double-dose.js';
 
 const ADMIN_UID = 'BmmtW8ULAGPKl45diJAG7Kzrqyk2';
@@ -126,7 +126,7 @@ function cardPedido(p) {
   return `<article class="pedido st-${esc(p.status)}">
     <div class="pTopo2"><b>${esc(p.code)}</b><span class="st">${STATUS[p.status] || esc(p.status)}</span><span class="small">${hora(p.createdAt)}</span></div>
     <div><b>${esc(p.customer?.name)}</b> · <a href="tel:${esc(p.customer?.phone)}">${esc(p.customer?.phone)}</a> · <a href="https://wa.me/55${esc(String(p.customer?.phone || '').replace(/\D/g, '').replace(/^55/, ''))}" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div>${p.mode === 'entrega' ? `<b>Entrega</b> · <a href="${mapa}" target="_blank" rel="noopener">${esc(a.street)}, ${esc(a.number)}${a.complement ? ' – ' + esc(a.complement) : ''} – ${esc(a.district)}</a>${a.reference ? `<br><span class="small">Ref.: ${esc(a.reference)}</span>` : ''}<br><span class="small">${(p.delivery.distanceM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km por ruas</span>` : '<b>Retirada na loja</b>'}</div>
+    <div>${p.mode === 'entrega' ? `<b>Entrega</b> · <a href="${mapa}" target="_blank" rel="noopener">${esc(a.street)}, ${esc(a.number)}${a.complement ? ' – ' + esc(a.complement) : ''} – ${esc(a.district)}</a>${a.reference ? `<br><span class="small">Ref.: ${esc(a.reference)}</span>` : ''}<br><span class="small">${p.delivery?.distanceM ? `${(p.delivery.distanceM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km por ruas` : `Taxa do bairro ${esc(a.district)}`}</span>` : '<b>Retirada na loja</b>'}</div>
     <div class="itensP">${p.items.map(i => `<div><span>${i.qty}x ${esc(i.name)}${i.kit ? ' <small>(kit)</small>' : ''}</span><b>${brl(i.unitPrice * i.qty)}</b></div>`).join('')}
       ${p.delivery?.fee ? `<div><span>Taxa de entrega</span><b>${brl(p.delivery.fee)}</b></div>` : ''}
       <div class="t"><span>Total · ${esc(p.payment)}${p.changeFor ? ` · troco para ${brl(p.changeFor)}` : ''}</span><b>${brl(p.total)}</b></div></div>
@@ -274,8 +274,50 @@ async function comprimirFoto(arq) {
 
 /* ---------- configurações da loja ---------- */
 function base() {
-  return { hours: HORARIOS_PADRAO, pickup: true, minOrder: 0, featured: [], mapsKey: '', notice: '', ordersPaused: false, payments: PAGAMENTOS_PADRAO, ...(loja || {}), delivery: { ...ENTREGA_PADRAO, ...(loja?.delivery || {}) } };
+  return { hours: HORARIOS_PADRAO, pickup: true, minOrder: 0, featured: [], mapsKey: '', notice: '', ordersPaused: false, payments: PAGAMENTOS_PADRAO, districts: {}, ...(loja || {}), delivery: { ...ENTREGA_PADRAO, ...(loja?.delivery || {}) } };
 }
+
+/* ---------- taxa por bairro ---------- */
+// Sugestão de nomes para começar; os valores ficam em branco para a loja preencher.
+const BAIRROS_PF = ['Annes', 'Boqueirão', 'Centro', 'Cidade Nova', 'Exposição', 'Hípica', 'Integração', 'Jaboticabal', 'José Alexandre Zachia', 'Lucas Araújo', 'Nenê Graeff', 'Parque Farroupilha', 'Petrópolis', 'Planaltina', 'Santa Maria', 'Santa Marta', 'São Cristóvão', 'São José', 'São Luiz Gonzaga', 'Valinhos', 'Vera Cruz', 'Victor Issler', 'Vila Fátima', 'Vila Luiza', 'Vila Rodrigues', 'Vila Schell'];
+function linhaBairro(nome = '', taxa = null) {
+  return `<div class="bLinha"><input class="bNome" maxlength="60" placeholder="Bairro" aria-label="Bairro" value="${esc(nome)}"><input class="bTaxa" inputmode="decimal" placeholder="Taxa R$" aria-label="Taxa de ${esc(nome || 'entrega')} em reais" value="${reais(taxa)}"><button type="button" class="bDel" aria-label="Remover ${esc(nome || 'bairro')}">✕</button></div>`;
+}
+function pintarBairros(districts) {
+  const lista = Object.values(districts || {}).filter(b => b && b.n).sort((a, b) => a.n.localeCompare(b.n, 'pt-BR'));
+  $('cBairros').innerHTML = lista.map(b => linhaBairro(b.n, b.f)).join('') || '<p class="small" id="semBairros">Nenhum bairro cadastrado.</p>';
+}
+function lerBairros() {
+  const out = {}, semValor = [];
+  for (const el of document.querySelectorAll('#cBairros .bLinha')) {
+    const nome = el.querySelector('.bNome').value.trim().replace(/\s+/g, ' '), txt = el.querySelector('.bTaxa').value;
+    if (!nome && !txt.trim()) continue;
+    if (!nome) throw Error('Há uma taxa de bairro sem o nome do bairro.');
+    let f; try { f = centavos(txt); } catch { throw Error(`Taxa inválida em ${nome}: use o formato 7,00`); }
+    if (f == null) { semValor.push(nome); continue; }
+    const id = slug(nome);
+    if (!id) throw Error(`Nome de bairro inválido: ${nome}`);
+    if (out[id]) throw Error(`O bairro ${nome} aparece duas vezes.`);
+    out[id] = { n: nome.slice(0, 60), f };
+  }
+  if (Object.keys(out).length > 150) throw Error('Cadastre no máximo 150 bairros.');
+  return { districts: out, semValor };
+}
+$('cAddBairro').addEventListener('click', () => {
+  $('semBairros')?.remove();
+  $('cBairros').insertAdjacentHTML('beforeend', linhaBairro());
+  $('cBairros').lastElementChild.querySelector('.bNome').focus();
+  $('fLoja').dataset.editando = '1';
+});
+$('cSugBairros').addEventListener('click', () => {
+  $('semBairros')?.remove();
+  const tem = new Set([...document.querySelectorAll('#cBairros .bNome')].map(i => slug(i.value)));
+  const novos = BAIRROS_PF.filter(n => !tem.has(slug(n)));
+  $('cBairros').insertAdjacentHTML('beforeend', novos.map(n => linhaBairro(n)).join(''));
+  $('fLoja').dataset.editando = '1';
+  toast(novos.length ? `${novos.length} bairros adicionados. Preencha a taxa dos que vocês atendem e apague os outros.` : 'Os bairros sugeridos já estão na lista.');
+});
+$('cBairros').addEventListener('click', e => { const b = e.target.closest('.bDel'); if (b) { b.closest('.bLinha').remove(); $('fLoja').dataset.editando = '1'; } });
 async function salvarLoja(mud) {
   const { updatedAt, updatedBy, ...atual } = base();
   await fs.setDoc(fs.doc(db, 'storefront', 'config'), { ...atual, ...mud, updatedAt: fs.serverTimestamp(), updatedBy: auth.currentUser.uid });
@@ -290,7 +332,11 @@ function pintarLoja() {
   const d = c.delivery;
   $('cEntrega').checked = d.enabled; $('cBaseKm').value = d.baseKm; $('cBaseFee').value = reais(d.baseFee); $('cPerKm').value = reais(d.perKm); $('cMaxKm').value = d.maxKm; $('cOrigem').value = d.origin;
   $('cMaps').value = c.mapsKey;
-  $('cMapsInfo').textContent = c.mapsKey ? 'Chave salva: a taxa de entrega é calculada automaticamente na loja.' : 'Sem chave: a loja aceita pedidos de retirada pelo site; para entrega, mostra o WhatsApp.';
+  pintarBairros(c.districts);
+  const nB = Object.keys(c.districts || {}).length;
+  $('cMapsInfo').textContent = c.mapsKey ? 'Chave salva: a taxa de entrega é calculada pela distância (a tabela de bairros fica guardada, sem uso).'
+    : nB ? `Sem chave: a loja usa a taxa por bairro (${nB} bairro${nB === 1 ? '' : 's'}). Não é preciso chave.`
+    : 'Sem chave e sem bairros: a loja aceita retirada pelo site; para entrega, mostra o WhatsApp.';
   $('cErro').textContent = ''; delete $('fLoja').dataset.editando;
 }
 $('fLoja').addEventListener('input', () => { $('fLoja').dataset.editando = '1'; });
@@ -309,10 +355,11 @@ $('fLoja').addEventListener('submit', async e => {
     const atual = base().delivery;
     const delivery = { ...atual, enabled: $('cEntrega').checked, baseKm: int($('cBaseKm').value, 0, 50, 'Km da taxa base'), baseFee: centavos($('cBaseFee').value, { vazio: 0 }), perKm: centavos($('cPerKm').value, { vazio: 0 }), maxKm: int($('cMaxKm').value, 1, 100, 'Distância máxima'), origin: $('cOrigem').value.trim().slice(0, 200) };
     if (delivery.origin !== atual.origin) { delivery.originLat = 0; delivery.originLng = 0; }
-    await salvarLoja({ hours, payments: pays, ordersPaused: $('cPausado').checked, notice: $('cAviso').value.trim().slice(0, 300), minOrder: centavos($('cMinimo').value, { vazio: 0 }), pickup: $('cRetirada').checked, delivery, mapsKey: $('cMaps').value.trim().slice(0, 120) });
+    const { districts, semValor } = lerBairros();
+    await salvarLoja({ hours, payments: pays, ordersPaused: $('cPausado').checked, notice: $('cAviso').value.trim().slice(0, 300), minOrder: centavos($('cMinimo').value, { vazio: 0 }), pickup: $('cRetirada').checked, delivery, mapsKey: $('cMaps').value.trim().slice(0, 120), districts });
     delete $('fLoja').dataset.editando;
-    toast('Configurações salvas. A loja já mostra as mudanças.');
-    const e2 = estadoLoja(hours); toast(`Salvo. Agora: ${e2.texto}`);
+    const e2 = estadoLoja(hours);
+    toast(semValor.length ? `Salvo. ${semValor.length === 1 ? '1 bairro sem taxa ficou' : `${semValor.length} bairros sem taxa ficaram`} de fora:${semValor.slice(0, 3).join(', ')}${semValor.length > 3 ? '…' : ''}` : `Salvo. Agora: ${e2.texto}`);
   } catch (err) { console.error(err); $('cErro').textContent = err.message; }
   $('cSalvar').disabled = false;
 });

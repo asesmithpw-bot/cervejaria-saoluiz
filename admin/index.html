@@ -9,7 +9,7 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../css/loja.css?v=20261214b">
-<link rel="stylesheet" href="../css/admin.css?v=20261214b">
+<link rel="stylesheet" href="../css/admin.css?v=20261215">
 </head>
 <body class="painel">
 <header id="topo" class="pTopo">
@@ -71,7 +71,12 @@
         <div class="dupla"><label>Até quantos km a taxa base<input id="cBaseKm" inputmode="numeric"></label><label>Taxa base (R$)<input id="cBaseFee" inputmode="decimal"></label></div>
         <div class="dupla"><label>A cada km a mais (R$)<input id="cPerKm" inputmode="decimal"></label><label>Distância máxima (km)<input id="cMaxKm" inputmode="numeric"></label></div>
         <label>Endereço de saída<input id="cOrigem" maxlength="200"></label>
-        <label>Chave do Google Maps<input id="cMaps" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave criada no Google Cloud"></label>
+        <div class="bairros"><b>Taxa por bairro</b>
+          <p class="small">Sem chave do Google Maps, o cliente escolhe o bairro no carrinho e a taxa daqui entra no pedido. Bairro fora da lista vai para o WhatsApp. Taxa 0,00 = entrega grátis.</p>
+          <div id="cBairros"></div>
+          <div class="acoesEst"><button type="button" id="cAddBairro">+ Adicionar bairro</button><button type="button" id="cSugBairros">Sugerir bairros de Passo Fundo</button></div>
+        </div>
+        <label>Chave do Google Maps (opcional)<input id="cMaps" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave criada no Google Cloud"></label>
         <p class="small" id="cMapsInfo"></p>
       </fieldset>
       <p class="erro" id="cErro" role="alert"></p>
@@ -82,6 +87,6 @@
 
 <dialog id="dProd"><form class="m" id="fProd" method="dialog" novalidate></form></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="../js/admin/app.js?v=20261214b"></script>
+<script type="module" src="../js/admin/app.js?v=20261215"></script>
 </body>
 </html>

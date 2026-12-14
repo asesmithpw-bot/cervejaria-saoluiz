@@ -67,6 +67,16 @@ export function taxaEntrega(distM, cfg = ENTREGA_PADRAO) {
   return distM <= base ? cfg.baseFee : cfg.baseFee + cfg.perKm * Math.ceil((distM - base) / 1000);
 }
 
+/* Tabela de taxa por bairro (storefront/config.districts = { id: { n: nome, f: centavos } })
+ * em lista ordenada por nome. Entradas inválidas ficam de fora. */
+export function bairrosDaLoja(districts) {
+  if (!districts || typeof districts !== 'object') return [];
+  return Object.entries(districts)
+    .filter(([id, b]) => id && b && typeof b.n === 'string' && b.n.trim() && Number.isSafeInteger(b.f) && b.f >= 0)
+    .map(([id, b]) => ({ id, nome: b.n.trim(), taxa: b.f }))
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
 /* ---------- catálogo do PDV → vitrine ---------- */
 export const PDV_HOST = 'https://sao-luiz-cervejaria.web.app';
 export const semAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

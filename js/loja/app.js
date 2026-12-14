@@ -4,8 +4,8 @@
 import { db, auth, fs, fa } from './firebase.js';
 import {
   estadoLoja, textoHorarios, taxaEntrega, montarVitrine, categoriasDaVitrine, linhaDoCarrinho, brl, codigoPedido,
-  semAcento, telefoneValido, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
-} from './regras.js';
+  semAcento, telefoneValido, bairrosDaLoja, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
+} from './regras.js?v=20261215';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -160,10 +160,25 @@ $('busca').addEventListener('keydown', e => { if (e.key === 'Enter') { e.prevent
 const linhas = () => Object.entries(carrinho).map(([k, q]) => { const l = linhaDoCarrinho(k, cards); return l ? { ...l, qtd: q } : null; }).filter(Boolean);
 function totais() {
   const sub = linhas().reduce((t, l) => t + l.preco * l.qtd, 0);
-  const ent = modo === 'retirada' ? 0 : rota ? rota.taxa : null;
+  const b = bairroEscolhido();
+  const ent = modo === 'retirada' ? 0 : entregaAutomatica() ? (rota ? rota.taxa : null) : b ? b.taxa : null;
   return { sub, ent, tot: sub + (ent || 0) };
 }
 const entregaAutomatica = () => !!(loja.delivery?.enabled && loja.mapsKey);
+/* Sem Google Maps: taxa fixa pela tabela de bairros do painel. */
+const bairros = () => bairrosDaLoja(loja.districts);
+const entregaPorBairro = () => !entregaAutomatica() && loja.delivery?.enabled !== false && bairros().length > 0;
+const OUTRO = '__outro';
+const bairroEscolhido = () => entregaPorBairro() ? bairros().find(b => b.id === $('fBairroSel').value) || null : null;
+const taxaTexto = c => c ? brl(c) : 'Grátis';
+
+const TAXAS_KM = $('taxasEntrega').innerHTML, INTRO_KM = $('taxasIntro').textContent;
+function pintarTaxas() {
+  if (entregaAutomatica()) { $('taxasIntro').textContent = INTRO_KM; $('taxasEntrega').innerHTML = TAXAS_KM; return; }
+  const bs = bairros();
+  $('taxasIntro').textContent = bs.length ? 'Entregamos nestes bairros de Passo Fundo. A taxa é fixa por bairro:' : 'Entregamos em Passo Fundo. A taxa de entrega é combinada pelo WhatsApp.';
+  $('taxasEntrega').innerHTML = bs.map(b => `<div><span>${esc(b.nome)}</span><b>${taxaTexto(b.taxa)}</b></div>`).join('') + (bs.length ? '<div><span>Outro bairro</span><b>Consulte no WhatsApp</b></div>' : '');
+}
 
 function motivoBloqueio() {
   const e = estado();
@@ -188,18 +203,26 @@ function resumo() {
     </div>`).join('') : '<div class="vazio" style="margin-top:14px"><b>Seu carrinho está vazio</b>Escolha seus produtos para montar o pedido.</div>';
   $('fin').classList.toggle('hide', !n);
   $('tSub').textContent = brl(t.sub);
-  $('tEnt').textContent = modo === 'retirada' ? 'Retirada (sem taxa)' : t.ent == null ? 'Calcule pelo endereço' : brl(t.ent);
+  const porBairro = modo === 'entrega' && entregaPorBairro(), outro = porBairro && $('fBairroSel').value === OUTRO, b = bairroEscolhido();
+  $('tEnt').textContent = modo === 'retirada' ? 'Retirada (sem taxa)' : t.ent != null ? taxaTexto(t.ent) : porBairro ? (outro ? 'A combinar' : 'Escolha o bairro') : entregaAutomatica() ? 'Calcule pelo endereço' : 'A combinar';
   $('tTot').textContent = brl(t.tot) + (modo === 'entrega' && t.ent == null ? ' + entrega' : '');
   $('blocoEnd').classList.toggle('hide', modo !== 'entrega');
   $('lTroco').classList.toggle('hide', pag !== 'Dinheiro');
-  const semMapa = modo === 'entrega' && !entregaAutomatica();
+  $('lBairroSel').classList.toggle('hide', !porBairro);
+  $('lBairroTxt').classList.toggle('hide', porBairro && !outro);
+  const semMapa = modo === 'entrega' && !entregaAutomatica() && (!porBairro || outro);
   $('entregaManual').classList.toggle('hide', !semMapa);
-  $('calcular').classList.toggle('hide', semMapa);
-  $('rota').innerHTML = modo === 'entrega' && rota ? `Entrega para <b>${esc(rota.formatado)}</b> · ${(rota.distanciaM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km · taxa <b>${brl(rota.taxa)}</b>` : '';
+  $('manualTxt').innerHTML = outro
+    ? 'Seu bairro ainda não está na nossa lista. Envie o pedido pelo WhatsApp que a loja confirma a entrega e a taxa.'
+    : 'Para receber em casa, envie o pedido pelo WhatsApp que a loja confirma a taxa. <b>Para retirar na loja, o pedido pelo site já funciona.</b>';
+  $('calcular').classList.toggle('hide', !(modo === 'entrega' && entregaAutomatica()));
+  $('rota').innerHTML = modo !== 'entrega' ? ''
+    : porBairro ? (b ? `Entrega no bairro <b>${esc(b.nome)}</b> · taxa <b>${taxaTexto(b.taxa)}</b>` : '')
+    : rota ? `Entrega para <b>${esc(rota.formatado)}</b> · ${(rota.distanciaM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km · taxa <b>${brl(rota.taxa)}</b>` : '';
   const bloqueio = motivoBloqueio();
   $('bloqueio').textContent = bloqueio;
   $('enviar').disabled = !!bloqueio || enviando || semMapa;
-  $('enviar').textContent = enviando ? 'Enviando pedido…' : semMapa ? 'Entrega pelo site em breve' : `Fazer pedido · ${brl(t.tot)}`;
+  $('enviar').textContent = enviando ? 'Enviando pedido…' : semMapa ? (outro ? 'Para esse bairro, use o WhatsApp' : 'Entrega pelo site em breve') : `Fazer pedido · ${brl(t.tot)}`;
   $('lnkWhats').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(textoWhatsApp())}`;
   salvar();
 }
@@ -212,9 +235,14 @@ function montarFormulario() {
   if (pag && !pags.includes(pag)) pag = '';
   const rotulo = p => p === 'Pix' ? 'Pix (na entrega ou retirada)' : p === 'Dinheiro' ? 'Dinheiro' : `${p} (maquininha)`;
   $('pags').innerHTML = pags.map(p => `<label><input type="radio" name="pag" value="${esc(p)}" ${p === pag ? 'checked' : ''}>${esc(rotulo(p))}</label>`).join('');
+  let salvo = {}; try { salvo = JSON.parse(localStorage.getItem(CLIENTE) || '{}') || {}; } catch {}
+  const bs = bairros(), sel = $('fBairroSel').value || salvo.fBairroSel || '';
+  $('fBairroSel').innerHTML = '<option value="">Escolha o bairro</option>' + bs.map(b => `<option value="${esc(b.id)}">${esc(b.nome)} · ${taxaTexto(b.taxa)}</option>`).join('') + `<option value="${OUTRO}">Meu bairro não está na lista</option>`;
+  $('fBairroSel').value = sel === OUTRO || bs.some(b => b.id === sel) ? sel : '';
+  pintarTaxas();
   if (montarFormulario.feito) return;
   montarFormulario.feito = true;
-  try { const c = JSON.parse(localStorage.getItem(CLIENTE) || '{}'); ['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fComp', 'fRef'].forEach(k => { if (c[k]) $(k).value = c[k]; }); } catch {}
+  ['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fComp', 'fRef'].forEach(k => { if (salvo[k]) $(k).value = salvo[k]; });
 }
 $('fin').addEventListener('change', e => {
   if (e.target.name === 'modo') modo = e.target.value;
@@ -224,7 +252,7 @@ $('fin').addEventListener('change', e => {
 ['fRua', 'fNum', 'fBairro'].forEach(id => $(id).addEventListener('input', () => { if (rota) { rota = null; resumo(); } }));
 $('fin').addEventListener('submit', e => e.preventDefault());
 
-const endereco = () => ({ rua: $('fRua').value.trim(), numero: $('fNum').value.trim(), bairro: $('fBairro').value.trim(), complemento: $('fComp').value.trim(), referencia: $('fRef').value.trim() });
+const endereco = () => ({ rua: $('fRua').value.trim(), numero: $('fNum').value.trim(), bairro: bairroEscolhido()?.nome || $('fBairro').value.trim(), complemento: $('fComp').value.trim(), referencia: $('fRef').value.trim() });
 $('calcular').addEventListener('click', async () => {
   const e = endereco();
   if (!e.rua || !e.numero || !e.bairro) { $('erro').textContent = 'Preencha rua, número e bairro para calcular a entrega.'; return; }
@@ -250,8 +278,14 @@ function validar() {
   if (!telefoneValido($('fTel').value)) return 'Informe um telefone com DDD para contato.';
   if (modo === 'entrega') {
     const e = endereco();
-    if (!e.rua || !e.numero || !e.bairro) return 'Preencha rua, número e bairro para a entrega.';
-    if (!rota) return 'Toque em “Calcular taxa de entrega” antes de fazer o pedido.';
+    if (entregaPorBairro()) {
+      if (!bairroEscolhido()) return $('fBairroSel').value === OUTRO ? 'Para esse bairro, envie o pedido pelo WhatsApp.' : 'Escolha o seu bairro.';
+      if (!e.rua || !e.numero) return 'Preencha rua e número para a entrega.';
+    } else {
+      if (!e.rua || !e.numero || !e.bairro) return 'Preencha rua, número e bairro para a entrega.';
+      if (!entregaAutomatica()) return 'Para receber em casa, envie o pedido pelo WhatsApp.';
+      if (!rota) return 'Toque em “Calcular taxa de entrega” antes de fazer o pedido.';
+    }
   }
   if (!pag) return 'Escolha a forma de pagamento.';
   if (loja.minOrder > 0 && t.sub < loja.minOrder) return `O pedido mínimo é de ${brl(loja.minOrder)}.`;
@@ -268,14 +302,15 @@ $('enviar').addEventListener('click', async () => {
   enviando = true; resumo();
   try {
     if (!auth.currentUser) await fa.signInAnonymously(auth);
-    const t = totais(), e = endereco(), id = crypto.randomUUID();
+    const t = totais(), e = endereco(), id = crypto.randomUUID(), b = modo === 'entrega' ? bairroEscolhido() : null;
+    const local = b ? { formatado: `${e.rua}, ${e.numero} - ${b.nome}, Passo Fundo - RS`.slice(0, 200), lat: 0, lng: 0 } : rota && { formatado: rota.formatado, lat: rota.lat, lng: rota.lng };
     const pedido = {
       code: codigoPedido(), customerUid: auth.currentUser.uid, status: 'new',
       createdAt: fs.serverTimestamp(), statusAt: fs.serverTimestamp(),
       customer: { name: $('fNome').value.trim().slice(0, 80), phone: $('fTel').value.replace(/[^\d+]/g, '').slice(0, 20) },
       mode: modo,
-      address: modo === 'entrega' ? { street: e.rua.slice(0, 120), number: e.numero.slice(0, 20), district: e.bairro.slice(0, 80), complement: e.complemento.slice(0, 80), reference: e.referencia.slice(0, 120), formatted: rota.formatado, lat: rota.lat, lng: rota.lng } : null,
-      delivery: modo === 'entrega' ? { distanceM: rota.distanciaM, fee: rota.taxa } : { distanceM: null, fee: 0 },
+      address: modo === 'entrega' ? { street: e.rua.slice(0, 120), number: e.numero.slice(0, 20), district: e.bairro.slice(0, 80), complement: e.complemento.slice(0, 80), reference: e.referencia.slice(0, 120), formatted: local.formatado, lat: local.lat, lng: local.lng } : null,
+      delivery: modo !== 'entrega' ? { distanceM: null, fee: 0 } : b ? { distanceM: null, fee: b.taxa, district: b.id } : { distanceM: rota.distanciaM, fee: rota.taxa },
       payment: pag, changeFor: pag === 'Dinheiro' && $('fTroco').value.trim() ? centavos($('fTroco').value) : null,
       note: $('fObs').value.trim().slice(0, 300),
       items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, kit: l.kit })),
@@ -283,7 +318,7 @@ $('enviar').addEventListener('click', async () => {
     };
     await fs.setDoc(fs.doc(db, 'onlineOrders', id), pedido);
     try {
-      localStorage.setItem(CLIENTE, JSON.stringify(Object.fromEntries(['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fComp', 'fRef'].map(k => [k, $(k).value]))));
+      localStorage.setItem(CLIENTE, JSON.stringify(Object.fromEntries(['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fBairroSel', 'fComp', 'fRef'].map(k => [k, $(k).value]))));
       localStorage.setItem(ULTIMO, JSON.stringify({ id, code: pedido.code, at: Date.now() }));
     } catch {}
     carrinho = {}; rota = null; $('fObs').value = ''; $('fTroco').value = '';
