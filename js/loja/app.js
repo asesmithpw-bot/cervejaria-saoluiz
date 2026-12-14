@@ -1,0 +1,371 @@
+﻿/* Cervejaria São Luiz — loja online.
+ * Catálogo, preços e saldo vêm ao vivo do banco do PDV; o pedido é gravado no mesmo banco
+ * e a equipe confirma no painel (/admin), que lança a comanda no PDV. */
+import { db, auth, fs, fa } from './firebase.js';
+import {
+  estadoLoja, textoHorarios, taxaEntrega, montarVitrine, categoriasDaVitrine, linhaDoCarrinho, brl, codigoPedido,
+  semAcento, telefoneValido, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
+} from './regras.js';
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CARRINHO = 'sl_carrinho_v2', CLIENTE = 'sl_cliente', ULTIMO = 'sl_ultimo_pedido_v2';
+const WHATS = '5554997113610';
+
+let cards = [], categorias = [], cat = 'todos', termo = '';
+let loja = { hours: HORARIOS_PADRAO, delivery: ENTREGA_PADRAO, pickup: true, minOrder: 0, featured: [], mapsKey: '', notice: '', ordersPaused: false, payments: PAGAMENTOS_PADRAO };
+let carrinho = {}, modo = 'retirada', pag = '', rota = null, calculando = false, enviando = false;
+try { carrinho = JSON.parse(localStorage.getItem(CARRINHO) || '{}') || {}; } catch { carrinho = {}; }
+const salvar = () => { try { localStorage.setItem(CARRINHO, JSON.stringify(carrinho)); } catch {} };
+
+let tt;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+
+/* ---------- idade ---------- */
+let maior = false; try { maior = localStorage.getItem('sl_maior18') === '1'; } catch {}
+if (maior) $('idade').classList.add('hide');
+$('idadeSim').addEventListener('click', () => { $('idade').classList.add('hide'); try { localStorage.setItem('sl_maior18', '1'); } catch {} });
+$('idadeNao').addEventListener('click', () => { $('idadeMsg').textContent = 'Desculpe, o acesso à loja é permitido somente para maiores de 18 anos.'; });
+
+/* ---------- horário ---------- */
+function estado() { return estadoLoja(loja.hours); }
+function pintarHorario() {
+  const e = estado(), pausado = loja.ordersPaused;
+  for (const el of document.querySelectorAll('.statusLoja')) {
+    el.classList.toggle('aberto', e.aberto && !pausado);
+    el.classList.toggle('fechado', !e.aberto || pausado);
+    el.innerHTML = `<i aria-hidden="true"></i>${esc(pausado ? 'Pedidos online pausados no momento' : e.texto)}`;
+  }
+  $('horarios').innerHTML = textoHorarios(loja.hours).map(h => `<div><span>${esc(h.dia)}</span><b>${esc(h.texto)}</b></div>`).join('');
+  $('aviso').classList.toggle('hide', !loja.notice);
+  $('aviso').querySelector('.wrap').textContent = loja.notice || '';
+  resumo();
+}
+setInterval(pintarHorario, 30000);
+
+/* ---------- vitrine ---------- */
+const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v5c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V11c0-2 2-3 2-4z"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const qtdNoCarrinho = id => Object.entries(carrinho).filter(([k]) => k.split('|')[0] === id).reduce((t, [, q]) => t + q, 0);
+const maxQtd = l => l.estoque != null ? Math.max(0, l.estoque) : 99;
+
+function compra(c) {
+  if (!c.disponivel && !(c.dupla && c.dupla.disponivel)) return '<div class="compra"><button class="add" disabled>Esgotado</button></div>';
+  if (c.dupla) {
+    const q = qtdNoCarrinho(c.id);
+    return `<div class="compra"><button class="gold add" data-opcoes="${esc(c.id)}">${PLUS}${q ? `Escolher · ${q} no carrinho` : 'Escolher dose'}</button></div>`;
+  }
+  const q = carrinho[c.id] || 0, nome = esc(c.nome);
+  if (!q) return `<div class="compra"><button class="gold add" data-add="${esc(c.id)}" aria-label="Adicionar ${nome} ao carrinho">${PLUS}Adicionar</button></div>`;
+  return `<div class="compra"><div class="qtd on" role="group" aria-label="Quantidade de ${nome} no carrinho">
+    <button data-car="-1" data-chave="${esc(c.id)}" aria-label="Diminuir">−</button><output>${q}</output><button data-car="1" data-chave="${esc(c.id)}" aria-label="Aumentar" ${q >= maxQtd(c) ? 'disabled' : ''}>+</button></div></div>`;
+}
+
+function card(c) {
+  const off = !c.disponivel && !(c.dupla && c.dupla.disponivel);
+  const foto = c.foto ? `<img src="${esc(c.foto)}" alt="${esc(c.nome)}" loading="lazy" decoding="async" width="400" height="500">` : `${ICONE}<span>Foto em breve</span>`;
+  const preco = c.dupla ? `<b>${brl(c.preco)}</b><small class="precoDupla">Dose dupla ${brl(c.dupla.preco)}</small>` : `<b>${brl(c.preco)}</b>`;
+  return `<article class="prod${off ? ' indisp' : ''}" data-id="${esc(c.id)}">
+    ${off ? '<span class="selo off">Esgotado</span>' : ''}
+    <button class="foto${c.foto ? '' : ' vazia'}" data-ver="${esc(c.id)}" aria-label="Ver detalhes de ${esc(c.nome)}">${foto}</button>
+    <div class="corpo"><h3>${esc(c.nome)}</h3>${c.descricao ? `<p class="desc">${esc(c.descricao)}</p>` : ''}
+      <div class="preco">${preco}</div>${compra(c)}</div></article>`;
+}
+function atualizarCards(id) {
+  const c = cards.find(x => x.id === id); if (!c) return;
+  document.querySelectorAll(`[data-id="${CSS.escape(id)}"] .compra`).forEach(el => { el.outerHTML = compra(c); });
+}
+function filtrados() {
+  const ts = semAcento(termo).split(/\s+/).filter(Boolean);
+  return cards.filter(c => { if (cat !== 'todos' && c.categoriaId !== cat) return false; const txt = semAcento(`${c.nome} ${c.descricao} ${c.categoria}`); return ts.every(t => txt.includes(t)); });
+}
+function vitrine() {
+  $('cats').innerHTML = [{ id: 'todos', nome: 'Todos' }, ...categorias].map(c => `<button data-cat="${esc(c.id)}" aria-pressed="${c.id === cat}">${esc(c.nome)}</button>`).join('');
+  const destaques = (loja.featured || []).map(id => cards.find(c => c.id === id)).filter(Boolean);
+  const faixa = destaques.length ? destaques : cards.filter(c => c.categoria === 'Combos' && c.disponivel);
+  $('tituloDestaques').textContent = destaques.length ? 'Destaques' : 'Combos em destaque';
+  $('secCombos').classList.toggle('hide', !faixa.length);
+  $('faixaCombos').innerHTML = faixa.map(card).join('');
+  const lista = filtrados();
+  const nomeCat = categorias.find(c => c.id === cat)?.nome;
+  $('tituloCat').textContent = termo.trim() ? `Resultados para “${termo.trim()}”` : cat === 'todos' ? 'Todos os produtos' : nomeCat || 'Produtos';
+  $('contagem').textContent = lista.length ? `${lista.length} produto${lista.length > 1 ? 's' : ''}` : '';
+  if (!lista.length) {
+    $('lista').innerHTML = `<div class="vazio"><b>${termo.trim() ? 'Nenhum produto encontrado' : 'Ainda não há produtos nesta categoria'}</b>Tente outra palavra ou veja todas as categorias.</div>`;
+  } else if (cat === 'todos' && !termo.trim()) {
+    $('lista').innerHTML = categorias.map(k => {
+      const ps = lista.filter(c => c.categoriaId === k.id); if (!ps.length) return '';
+      const lim = 6;
+      return `<div class="grupo"><div class="gtopo"><h3>${esc(k.nome)} <small>${ps.length}</small></h3>${ps.length > lim ? `<button class="vermais" data-ir="${esc(k.id)}">Ver todos</button>` : ''}</div><div class="grade">${ps.slice(0, lim).map(card).join('')}</div></div>`;
+    }).join('');
+  } else $('lista').innerHTML = `<div class="grade">${lista.map(card).join('')}</div>`;
+}
+
+/* ---------- detalhe e escolha de dose ---------- */
+function abrirProduto(c, escolher = false) {
+  let opcao = c.dupla && !c.disponivel ? 'dupla' : 'normal', qtd = 1;
+  const linha = () => linhaDoCarrinho(opcao === 'dupla' ? c.id + '|dupla' : c.id, cards);
+  const pintar = () => {
+    const l = linha(), off = !l?.disponivel;
+    $('modalC').innerHTML = `${c.foto ? `<img src="${esc(c.foto)}" alt="${esc(c.nome)}">` : ''}
+      <div class="mTopo"><h2>${esc(c.nome)}</h2><button id="mFechar">Fechar</button></div>
+      ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ''}${c.volume ? `<p class="small">Volume/quantidade: ${esc(c.volume)}</p>` : ''}
+      ${c.dupla ? `<fieldset class="doses"><legend>Escolha a dose</legend>
+        <label><input type="radio" name="dose" value="normal" ${opcao === 'normal' ? 'checked' : ''} ${c.disponivel ? '' : 'disabled'}><span>Dose normal</span><b>${brl(c.preco)}</b></label>
+        <label><input type="radio" name="dose" value="dupla" ${opcao === 'dupla' ? 'checked' : ''} ${c.dupla.disponivel ? '' : 'disabled'}><span>Dose dupla</span><b>${brl(c.dupla.preco)}</b></label></fieldset>` : ''}
+      <div class="mCompra">${off ? '<span class="selo off" style="position:static">Esgotado</span>' : `
+        <div class="qtd on" role="group" aria-label="Quantidade"><button data-mq="-1" aria-label="Diminuir" ${qtd <= 1 ? 'disabled' : ''}>−</button><output>${qtd}</output><button data-mq="1" aria-label="Aumentar" ${qtd + (carrinho[l.chave] || 0) >= maxQtd(l) ? 'disabled' : ''}>+</button></div>
+        <button class="gold" id="mAdd">Adicionar · ${brl(l.preco * qtd)}</button>`}</div>`;
+    $('mFechar').addEventListener('click', () => $('modal').close());
+    $('mAdd')?.addEventListener('click', () => { mudar(l.chave, qtd); $('modal').close(); });
+  };
+  $('modalC').onchange = e => { if (e.target.name === 'dose') { opcao = e.target.value; qtd = 1; pintar(); } };
+  $('modalC').onclick = e => { const b = e.target.closest('[data-mq]'); if (b) { qtd = Math.max(1, qtd + +b.dataset.mq); pintar(); } };
+  pintar();
+  $('modal').showModal();
+  if (escolher) $('mAdd')?.focus();
+}
+
+function mudar(chave, d) {
+  const l = linhaDoCarrinho(chave, cards); if (!l) return;
+  const atual = carrinho[chave] || 0;
+  if (d > 0 && !l.disponivel) return;
+  if (d > 0 && atual + d > maxQtd(l)) { toast('A quantidade disponível já está no carrinho'); return; }
+  if (atual + d <= 0) delete carrinho[chave]; else carrinho[chave] = atual + d;
+  resumo(); atualizarCards(l.card.id);
+  if (d > 0 && !atual) toast(`${l.nome} no carrinho`);
+}
+
+function irPara(nova) {
+  cat = nova; termo = ''; $('busca').value = ''; vitrine(); $('catalogo').scrollIntoView();
+  document.querySelector(`#cats [data-cat="${CSS.escape(cat)}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cat) return irPara(b.dataset.cat);
+  if (b.dataset.ir) return irPara(b.dataset.ir);
+  if (b.dataset.ver || b.dataset.opcoes) { const c = cards.find(x => x.id === (b.dataset.ver || b.dataset.opcoes)); if (c) abrirProduto(c, !!b.dataset.opcoes); return; }
+  if (b.dataset.add) return mudar(b.dataset.add, 1);
+  if (b.dataset.car && b.dataset.chave) return mudar(b.dataset.chave, +b.dataset.car);
+});
+let tb;
+$('busca').addEventListener('input', e => {
+  const antes = termo.trim(); termo = e.target.value; clearTimeout(tb);
+  tb = setTimeout(() => { if (termo.trim()) cat = 'todos'; vitrine(); if (termo.trim() && !antes) $('catalogo').scrollIntoView(); }, 150);
+});
+$('busca').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('catalogo').scrollIntoView(); } });
+
+/* ---------- carrinho e finalização ---------- */
+const linhas = () => Object.entries(carrinho).map(([k, q]) => { const l = linhaDoCarrinho(k, cards); return l ? { ...l, qtd: q } : null; }).filter(Boolean);
+function totais() {
+  const sub = linhas().reduce((t, l) => t + l.preco * l.qtd, 0);
+  const ent = modo === 'retirada' ? 0 : rota ? rota.taxa : null;
+  return { sub, ent, tot: sub + (ent || 0) };
+}
+const entregaAutomatica = () => !!(loja.delivery?.enabled && loja.mapsKey);
+
+function motivoBloqueio() {
+  const e = estado();
+  if (loja.ordersPaused) return 'Pedidos online pausados no momento.';
+  if (!e.aberto) return `Loja fechada agora. ${e.proxima ? `Abre ${e.proxima.quando} às ${e.proxima.hora}.` : ''}`;
+  return '';
+}
+
+function resumo() {
+  for (const k of Object.keys(carrinho)) if (!linhaDoCarrinho(k, cards) || carrinho[k] <= 0) { if (cards.length) delete carrinho[k]; }
+  const ls = linhas(), n = ls.reduce((a, l) => a + l.qtd, 0), t = totais();
+  $('nTopo').textContent = n; $('nTopo').classList.toggle('hide', !n);
+  $('nFlut').textContent = n; $('nFlutTxt').textContent = n === 1 ? 'item' : 'itens'; $('totFlut').textContent = brl(t.sub);
+  $('flutCarrinho').classList.toggle('hide', !n); document.body.classList.toggle('comItens', !!n);
+  $('flutCarrinho').setAttribute('aria-label', `Ver carrinho: ${n} ${n === 1 ? 'item' : 'itens'}, ${brl(t.sub)}`);
+  $('itens').innerHTML = n ? ls.map(l => `
+    <div class="item">
+      <img src="${esc(l.foto || 'img/logo.png')}" alt="">
+      <div><b>${esc(l.nome)}</b><div class="small">${brl(l.preco)} cada${l.disponivel ? '' : ' · <span class="alerta">esgotado</span>'}</div>
+        <div class="qtd"><button data-car="-1" data-chave="${esc(l.chave)}" aria-label="${l.qtd === 1 ? 'Remover' : 'Diminuir'}">${l.qtd === 1 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>' : '−'}</button><output>${l.qtd}</output><button data-car="1" data-chave="${esc(l.chave)}" aria-label="Aumentar" ${l.qtd >= maxQtd(l) ? 'disabled' : ''}>+</button></div></div>
+      <b>${brl(l.preco * l.qtd)}</b>
+    </div>`).join('') : '<div class="vazio" style="margin-top:14px"><b>Seu carrinho está vazio</b>Escolha seus produtos para montar o pedido.</div>';
+  $('fin').classList.toggle('hide', !n);
+  $('tSub').textContent = brl(t.sub);
+  $('tEnt').textContent = modo === 'retirada' ? 'Retirada (sem taxa)' : t.ent == null ? 'Calcule pelo endereço' : brl(t.ent);
+  $('tTot').textContent = brl(t.tot) + (modo === 'entrega' && t.ent == null ? ' + entrega' : '');
+  $('blocoEnd').classList.toggle('hide', modo !== 'entrega');
+  $('lTroco').classList.toggle('hide', pag !== 'Dinheiro');
+  const semMapa = modo === 'entrega' && !entregaAutomatica();
+  $('entregaManual').classList.toggle('hide', !semMapa);
+  $('calcular').classList.toggle('hide', semMapa);
+  $('rota').innerHTML = modo === 'entrega' && rota ? `Entrega para <b>${esc(rota.formatado)}</b> · ${(rota.distanciaM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km · taxa <b>${brl(rota.taxa)}</b>` : '';
+  const bloqueio = motivoBloqueio();
+  $('bloqueio').textContent = bloqueio;
+  $('enviar').disabled = !!bloqueio || enviando || semMapa;
+  $('enviar').textContent = enviando ? 'Enviando pedido…' : semMapa ? 'Entrega pelo site em breve' : `Fazer pedido · ${brl(t.tot)}`;
+  $('lnkWhats').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(textoWhatsApp())}`;
+  salvar();
+}
+
+function montarFormulario() {
+  const modos = [loja.pickup !== false && ['retirada', 'Retirar na loja'], loja.delivery?.enabled !== false && ['entrega', 'Receber em casa']].filter(Boolean);
+  modo = modos.some(m => m[0] === modo) ? modo : modos[0]?.[0] || 'retirada';
+  $('modos').innerHTML = modos.map(([v, t]) => `<label><input type="radio" name="modo" value="${v}" ${v === modo ? 'checked' : ''}>${t}</label>`).join('');
+  const pags = loja.payments?.length ? loja.payments : PAGAMENTOS_PADRAO;
+  if (pag && !pags.includes(pag)) pag = '';
+  const rotulo = p => p === 'Pix' ? 'Pix (na entrega ou retirada)' : p === 'Dinheiro' ? 'Dinheiro' : `${p} (maquininha)`;
+  $('pags').innerHTML = pags.map(p => `<label><input type="radio" name="pag" value="${esc(p)}" ${p === pag ? 'checked' : ''}>${esc(rotulo(p))}</label>`).join('');
+  if (montarFormulario.feito) return;
+  montarFormulario.feito = true;
+  try { const c = JSON.parse(localStorage.getItem(CLIENTE) || '{}'); ['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fComp', 'fRef'].forEach(k => { if (c[k]) $(k).value = c[k]; }); } catch {}
+}
+$('fin').addEventListener('change', e => {
+  if (e.target.name === 'modo') modo = e.target.value;
+  if (e.target.name === 'pag') pag = e.target.value;
+  resumo();
+});
+['fRua', 'fNum', 'fBairro'].forEach(id => $(id).addEventListener('input', () => { if (rota) { rota = null; resumo(); } }));
+$('fin').addEventListener('submit', e => e.preventDefault());
+
+const endereco = () => ({ rua: $('fRua').value.trim(), numero: $('fNum').value.trim(), bairro: $('fBairro').value.trim(), complemento: $('fComp').value.trim(), referencia: $('fRef').value.trim() });
+$('calcular').addEventListener('click', async () => {
+  const e = endereco();
+  if (!e.rua || !e.numero || !e.bairro) { $('erro').textContent = 'Preencha rua, número e bairro para calcular a entrega.'; return; }
+  calculando = true; $('calcular').disabled = true; $('calcular').textContent = 'Calculando…'; $('erro').textContent = '';
+  try {
+    const { calcularDistancia } = await import('./mapa.js');
+    const d = loja.delivery, origem = d.originLat && d.originLng ? { lat: d.originLat, lng: d.originLng } : d.origin;
+    const r = await calcularDistancia(loja.mapsKey, origem, e);
+    const taxa = taxaEntrega(r.distanciaM, d);
+    if (taxa == null) throw Error(`Esse endereço fica a mais de ${d.maxKm} km da loja. Escolha retirada ou fale com a gente.`);
+    rota = { ...r, taxa };
+  } catch (err) { rota = null; $('erro').textContent = err.message || 'Não conseguimos calcular a entrega agora.'; }
+  calculando = false; $('calcular').disabled = false; $('calcular').textContent = 'Calcular taxa de entrega';
+  resumo();
+});
+
+function validar() {
+  const ls = linhas(), t = totais();
+  if (!ls.length) return 'Seu carrinho está vazio.';
+  const off = ls.filter(l => !l.disponivel);
+  if (off.length) return `Remova os itens esgotados: ${off.map(l => l.nome).join(', ')}.`;
+  if (!$('fNome').value.trim()) return 'Informe seu nome.';
+  if (!telefoneValido($('fTel').value)) return 'Informe um telefone com DDD para contato.';
+  if (modo === 'entrega') {
+    const e = endereco();
+    if (!e.rua || !e.numero || !e.bairro) return 'Preencha rua, número e bairro para a entrega.';
+    if (!rota) return 'Toque em “Calcular taxa de entrega” antes de fazer o pedido.';
+  }
+  if (!pag) return 'Escolha a forma de pagamento.';
+  if (loja.minOrder > 0 && t.sub < loja.minOrder) return `O pedido mínimo é de ${brl(loja.minOrder)}.`;
+  if (pag === 'Dinheiro' && $('fTroco').value.trim()) {
+    const v = centavos($('fTroco').value);
+    if (v == null || v < t.tot) return `O troco precisa ser para um valor igual ou maior que ${brl(t.tot)}.`;
+  }
+  return motivoBloqueio();
+}
+function centavos(v) { const s = String(v).replace(/[R$\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; return Math.round(+s * 100); }
+
+$('enviar').addEventListener('click', async () => {
+  const msg = validar(); $('erro').textContent = msg; if (msg || enviando) return;
+  enviando = true; resumo();
+  try {
+    if (!auth.currentUser) await fa.signInAnonymously(auth);
+    const t = totais(), e = endereco(), id = crypto.randomUUID();
+    const pedido = {
+      code: codigoPedido(), customerUid: auth.currentUser.uid, status: 'new',
+      createdAt: fs.serverTimestamp(), statusAt: fs.serverTimestamp(),
+      customer: { name: $('fNome').value.trim().slice(0, 80), phone: $('fTel').value.replace(/[^\d+]/g, '').slice(0, 20) },
+      mode: modo,
+      address: modo === 'entrega' ? { street: e.rua.slice(0, 120), number: e.numero.slice(0, 20), district: e.bairro.slice(0, 80), complement: e.complemento.slice(0, 80), reference: e.referencia.slice(0, 120), formatted: rota.formatado, lat: rota.lat, lng: rota.lng } : null,
+      delivery: modo === 'entrega' ? { distanceM: rota.distanciaM, fee: rota.taxa } : { distanceM: null, fee: 0 },
+      payment: pag, changeFor: pag === 'Dinheiro' && $('fTroco').value.trim() ? centavos($('fTroco').value) : null,
+      note: $('fObs').value.trim().slice(0, 300),
+      items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, kit: l.kit })),
+      subtotal: t.sub, total: t.tot,
+    };
+    await fs.setDoc(fs.doc(db, 'onlineOrders', id), pedido);
+    try {
+      localStorage.setItem(CLIENTE, JSON.stringify(Object.fromEntries(['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fComp', 'fRef'].map(k => [k, $(k).value]))));
+      localStorage.setItem(ULTIMO, JSON.stringify({ id, code: pedido.code, at: Date.now() }));
+    } catch {}
+    carrinho = {}; rota = null; $('fObs').value = ''; $('fTroco').value = '';
+    fecharCarrinho(); vitrine(); acompanhar(id, pedido.code);
+  } catch (err) {
+    console.error(err);
+    $('erro').textContent = err?.code === 'permission-denied'
+      ? 'O pedido não foi aceito. Confira o horário e os dados, atualize a página e tente de novo.'
+      : 'Não conseguimos enviar o pedido. Confira sua internet e tente de novo.';
+  }
+  enviando = false; resumo();
+});
+
+function textoWhatsApp() {
+  const ls = linhas(), t = totais(), e = endereco();
+  const L = ['*Pedido pelo site* · Cervejaria São Luiz', ''];
+  ls.forEach(l => L.push(`• ${l.qtd}x ${l.nome} — ${brl(l.preco * l.qtd)}`));
+  L.push('', `Subtotal: ${brl(t.sub)}`, 'Entrega: taxa a confirmar', '');
+  if (pag) L.push(`Pagamento: ${pag}`);
+  if ($('fNome').value.trim()) L.push(`Nome: ${$('fNome').value.trim()}`);
+  if (e.rua) L.push(`Endereço: ${e.rua}, ${e.numero}${e.complemento ? ' – ' + e.complemento : ''} – ${e.bairro}`);
+  if (e.referencia) L.push(`Referência: ${e.referencia}`);
+  return L.join('\n');
+}
+
+/* ---------- acompanhamento do pedido ---------- */
+const STATUS = {
+  new: ['Pedido recebido', 'Aguardando a loja confirmar. Você pode acompanhar por aqui.'],
+  accepted: ['Pedido confirmado', 'A loja já está separando seus produtos.'],
+  ready: ['Pronto para retirada', 'Pode vir buscar na Av. Giavarina, 199.'],
+  delivering: ['Saiu para entrega', 'Seu pedido está a caminho.'],
+  done: ['Pedido concluído', 'Obrigado pela preferência!'],
+  canceled: ['Pedido cancelado', ''],
+};
+let pararAcomp = null;
+function acompanhar(id, code) {
+  pararAcomp?.();
+  $('pedidoCodigo').textContent = code;
+  $('pedidoStatus').textContent = 'Enviando…'; $('pedidoDet').textContent = '';
+  $('acomp').showModal();
+  const ouvir = () => {
+    pararAcomp = fs.onSnapshot(fs.doc(db, 'onlineOrders', id), s => {
+      if (!s.exists()) return;
+      const p = s.data(), [t, d] = STATUS[p.status] || ['', ''];
+      $('pedidoStatus').textContent = t;
+      $('pedidoDet').textContent = p.status === 'canceled' ? (p.cancelReason ? `Motivo: ${p.cancelReason}` : 'Fale com a loja para saber mais.') : d;
+      $('pedidoResumo').innerHTML = `${p.items.map(i => `<div><span>${i.qty}x ${esc(i.name)}</span><b>${brl(i.unitPrice * i.qty)}</b></div>`).join('')}
+        ${p.delivery.fee ? `<div><span>Entrega</span><b>${brl(p.delivery.fee)}</b></div>` : ''}<div class="t"><span>Total · ${esc(p.payment)}</span><b>${brl(p.total)}</b></div>`;
+      $('linkAcomp').classList.add('hide');
+    }, () => { $('pedidoStatus').textContent = 'Pedido enviado'; $('pedidoDet').textContent = 'A loja vai confirmar em instantes.'; });
+  };
+  if (auth.currentUser) ouvir(); else fa.signInAnonymously(auth).then(ouvir, () => {});
+}
+$('acompFechar').addEventListener('click', () => { $('acomp').close(); pararAcomp?.(); pararAcomp = null; mostrarUltimo(); });
+function mostrarUltimo() {
+  let u = null; try { u = JSON.parse(localStorage.getItem(ULTIMO) || 'null'); } catch {}
+  const valido = u && Date.now() - u.at < 12 * 3600 * 1000;
+  $('linkAcomp').classList.toggle('hide', !valido);
+  if (valido) $('linkAcomp').onclick = () => acompanhar(u.id, u.code);
+}
+
+/* ---------- gaveta ---------- */
+function abrirCarrinho() { $('gaveta').classList.add('aberta'); $('gaveta').setAttribute('aria-hidden', 'false'); $('sombra').classList.remove('hide'); $('fechar').focus(); }
+function fecharCarrinho() { $('gaveta').classList.remove('aberta'); $('gaveta').setAttribute('aria-hidden', 'true'); $('sombra').classList.add('hide'); }
+$('btnCarrinho').addEventListener('click', abrirCarrinho);
+$('flutCarrinho').addEventListener('click', abrirCarrinho);
+$('fechar').addEventListener('click', fecharCarrinho);
+$('sombra').addEventListener('click', fecharCarrinho);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharCarrinho(); });
+
+/* ---------- início ---------- */
+if (location.hash === '#admin') location.replace('admin/');
+function erroCatalogo() {
+  $('lista').innerHTML = '<div class="vazio"><b>Não foi possível carregar o catálogo</b>Confira sua internet e atualize a página.</div>';
+}
+fs.onSnapshot(fs.doc(db, 'storefront', 'config'), s => {
+  if (s.exists()) loja = { ...loja, ...s.data(), delivery: { ...ENTREGA_PADRAO, ...(s.data().delivery || {}) } };
+  montarFormulario(); pintarHorario(); vitrine();
+}, () => { montarFormulario(); pintarHorario(); });
+fs.onSnapshot(fs.collection(db, 'products'), s => {
+  cards = montarVitrine(s.docs.map(d => ({ id: d.id, ...d.data() })));
+  categorias = categoriasDaVitrine(cards);
+  if (cat !== 'todos' && !categorias.some(c => c.id === cat)) cat = 'todos';
+  vitrine(); resumo();
+}, erroCatalogo);
+montarFormulario(); pintarHorario(); mostrarUltimo();

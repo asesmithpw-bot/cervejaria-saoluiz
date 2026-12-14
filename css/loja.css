@@ -1,4 +1,4 @@
-/* Cervejaria São Luiz — loja. Mobile first: a base é o celular; os @media (min-width) ajustam tablet e computador. */
+﻿/* Cervejaria São Luiz — loja. Mobile first: a base é o celular; os @media (min-width) ajustam tablet e computador. */
 :root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--bg3:#1f1f22;--ink:#f5efe3;--soft:#b9b0a2;--gold:#d9a93a;--gold2:#f1cf6e;--orange:#e8732c;--line:#2e2c29;--ok:#59b36a;--pad:16px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:112px;-webkit-text-size-adjust:100%}
@@ -115,9 +115,6 @@ footer strong{color:var(--ink)}
 
 /* flutuantes: WhatsApp e barra do carrinho (só aparece com itens) */
 .flut{position:fixed;z-index:25;box-shadow:0 8px 24px #000a;text-decoration:none;font-weight:700}
-#flutZap{right:16px;bottom:max(16px,env(safe-area-inset-bottom));width:54px;height:54px;border-radius:999px;background:#1fa855;display:grid;place-items:center;transition:bottom .2s}
-#flutZap svg{width:28px;height:28px;fill:#fff}
-body.comItens #flutZap{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
 #flutCarrinho{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:58px;border-radius:14px;padding:0 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:15px}
 #flutCarrinho .qt{background:#1a120633;border-radius:999px;padding:3px 10px;font-size:14px}
 #flutCarrinho .vc{text-align:center;font-size:16px}
@@ -165,8 +162,6 @@ body.comItens #flutZap{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)
  .preco b{font-size:20px}
  .gtopo h3{font-size:22px}
  #flutCarrinho{left:auto;right:24px;width:420px;bottom:24px}
- #flutZap{right:24px;bottom:24px}
- body.comItens #flutZap{bottom:96px}
 }
 @media(hover:hover){.prod:hover{border-color:#4a3f26}.cats button:hover{border-color:var(--gold)}.vermais:hover{text-decoration:underline}}
 
@@ -200,7 +195,7 @@ form.fin input,form.fin select,form.fin textarea,.adm input,.adm select,.adm tex
 .totais div{display:flex;justify-content:space-between;gap:10px}
 .totais .t{font-size:20px;font-weight:700;color:var(--gold2)}
 .erro{color:#ff9a7a;font-size:14px;margin:0}
-#enviar{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:#1fa855;color:#fff;font-size:17px;font-weight:700;text-decoration:none;text-align:center;padding:0 12px}
+#enviar{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-size:17px;font-weight:700;text-decoration:none;text-align:center;padding:0 12px}
 
 /* modal */
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px)}
@@ -242,3 +237,36 @@ dialog p{white-space:pre-line;margin:0}
 
 a.mapa{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}a.mapa:hover{color:var(--gold2)}
 .selos a.mapa{display:flex;align-items:center;gap:6px}
+
+/* ---------- loja online (2026-12-14) ---------- */
+.statusLoja{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#222;color:#ddd}
+.statusLoja i{width:10px;height:10px;border-radius:50%;background:#888;flex:none}
+.statusLoja.aberto{background:#0f2a15;color:#8be39b}.statusLoja.aberto i{background:#3ddc5f;box-shadow:0 0 8px #3ddc5f}
+.statusLoja.fechado{background:#2e0f0f;color:#ff9b8f}.statusLoja.fechado i{background:#ff4b3a}
+.gaveta .statusLoja{margin-top:10px}
+.precoDupla{display:block;width:100%;font-size:13px;color:var(--soft);font-weight:600}
+.doses{display:grid;gap:8px;border:0;padding:0}
+.doses legend{font-weight:700;margin-bottom:6px}
+.doses label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;border:1px solid #3a352c;border-radius:12px;padding:12px;min-height:52px;cursor:pointer}
+.doses label:has(input:checked){border-color:var(--gold);background:#231c0c}
+.doses label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.doses input{accent-color:var(--gold);width:20px;height:20px}
+.doses b{color:var(--gold2)}
+.mTopo{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-top:16px}
+.mTopo h2{font-size:21px}
+.mCompra{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mCompra .gold{flex:1;min-height:50px}
+#enviar{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;width:100%}
+.manual{background:#1d1708;border:1px solid #5a4214;border-radius:12px;padding:12px;display:grid;gap:10px;font-size:14px}
+.manual p{margin:0}
+.manual a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700}
+#calcular{width:100%}
+#rota{margin:0}#rota b{color:var(--ink)}
+.alerta{color:#ff9a7a}
+footer .credito{margin-top:18px;padding-top:14px;border-top:1px solid #222;display:flex;align-items:center;gap:12px;justify-content:flex-start;flex-wrap:nowrap;font-size:12px;opacity:.75}
+footer .credito img{height:26px;width:auto}
+footer .credito small{font-size:11px}
+.acomp{position:fixed;z-index:24;left:12px;bottom:max(12px,env(safe-area-inset-bottom));min-height:44px;border-radius:999px;background:#0f2a15;color:#8be39b;box-shadow:0 8px 24px #000a;font-size:14px}
+body.comItens .acomp{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
+.pedidoStatus{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--gold2)}
+#horarios div span{color:var(--soft)}#pedidoResumo div{display:flex;justify-content:space-between;gap:10px}#pedidoResumo div span{flex:1;min-width:0}#pedidoResumo div b{white-space:nowrap}

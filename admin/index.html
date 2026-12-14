@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel · Cervejaria São Luiz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../css/loja.css?v=20261214b">
+<link rel="stylesheet" href="../css/admin.css?v=20261214b">
+</head>
+<body class="painel">
+<header id="topo" class="pTopo">
+  <div class="wrap bar">
+    <a class="marca" href="../" aria-label="Abrir a loja"><img src="../img/logo.png" alt="" width="36" height="36"><span><b>Painel</b><small>Cervejaria São Luiz</small></span></a>
+    <span id="quem" class="small"></span>
+    <button id="sair" class="hide">Sair</button>
+  </div>
+  <nav class="cats hide" id="abas" aria-label="Seções do painel">
+    <button data-aba="pedidos" aria-pressed="true">Pedidos <span class="n hide" id="nNovos">0</span></button>
+    <button data-aba="produtos" data-adm>Produtos</button>
+    <button data-aba="loja" data-adm>Loja</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="login" class="hide">
+    <form id="fLogin" class="cartao" novalidate>
+      <h1>Entrar no painel</h1>
+      <p class="small">Use o mesmo acesso do PDV da Cervejaria.</p>
+      <label>Telefone ou e-mail<input id="lUser" autocomplete="username" inputmode="email" required></label>
+      <label>Senha<input id="lPass" type="password" autocomplete="current-password" required></label>
+      <p class="erro" id="lErro" role="alert"></p>
+      <button class="gold" id="lBtn">Entrar</button>
+    </form>
+  </section>
+
+  <section id="sPedidos" class="hide">
+    <div class="linha"><h2>Pedidos do site</h2><label class="small"><input type="checkbox" id="somAtivo" checked> Som de novo pedido</label></div>
+    <div class="filtros" id="fPedidos"></div>
+    <div id="listaPedidos"></div>
+  </section>
+
+  <section id="sProdutos" class="hide">
+    <div class="linha"><h2>Produtos</h2><button class="gold" id="novoProd">+ Novo produto</button></div>
+    <div class="ferramentas">
+      <input id="bProd" type="search" placeholder="Buscar produto…">
+      <select id="fCat"><option value="">Todas as categorias</option></select>
+      <select id="fEstado"><option value="">Todos</option><option value="pausado">Pausados</option><option value="esgotado">Esgotados</option><option value="semfoto">Sem foto</option><option value="sempreco">Sem preço</option><option value="destaque">Em destaque</option></select>
+    </div>
+    <p class="small" id="contProd"></p>
+    <div id="listaProd" class="listaProd"></div>
+  </section>
+
+  <section id="sLoja" class="hide">
+    <h2>Configurações da loja</h2>
+    <form id="fLoja" class="cartao" novalidate>
+      <fieldset><legend>Pedidos</legend>
+        <label class="chk"><input type="checkbox" id="cPausado"> Pausar pedidos pelo site agora</label>
+        <label>Aviso no topo da loja (opcional)<input id="cAviso" maxlength="300" placeholder="Ex.: Hoje fechamos às 22h"></label>
+        <label>Pedido mínimo (R$)<input id="cMinimo" inputmode="decimal" placeholder="0,00"></label>
+        <label class="chk"><input type="checkbox" id="cRetirada"> Aceitar retirada na loja</label>
+        <div><b>Formas de pagamento</b><div class="opcoes" id="cPags"></div></div>
+      </fieldset>
+      <fieldset><legend>Horário de atendimento (Brasília)</legend><div id="cHoras" class="horas"></div>
+        <p class="small">Se o fechamento for menor que a abertura (ex.: 16:00 às 02:00), o horário passa da meia-noite.</p></fieldset>
+      <fieldset><legend>Entrega</legend>
+        <label class="chk"><input type="checkbox" id="cEntrega"> Fazer entregas</label>
+        <div class="dupla"><label>Até quantos km a taxa base<input id="cBaseKm" inputmode="numeric"></label><label>Taxa base (R$)<input id="cBaseFee" inputmode="decimal"></label></div>
+        <div class="dupla"><label>A cada km a mais (R$)<input id="cPerKm" inputmode="decimal"></label><label>Distância máxima (km)<input id="cMaxKm" inputmode="numeric"></label></div>
+        <label>Endereço de saída<input id="cOrigem" maxlength="200"></label>
+        <label>Chave do Google Maps<input id="cMaps" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave criada no Google Cloud"></label>
+        <p class="small" id="cMapsInfo"></p>
+      </fieldset>
+      <p class="erro" id="cErro" role="alert"></p>
+      <button class="gold" id="cSalvar">Salvar configurações</button>
+    </form>
+  </section>
+</main>
+
+<dialog id="dProd"><form class="m" id="fProd" method="dialog" novalidate></form></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="../js/admin/app.js?v=20261214b"></script>
+</body>
+</html>

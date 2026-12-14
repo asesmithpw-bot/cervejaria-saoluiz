@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cervejaria São Luiz</title>
-<meta name="claude:search" content="Loja virtual de uma distribuidora de bebidas e conveniência em Passo Fundo/RS, com verificação de idade, busca, categorias de bebidas, combos, ofertas, carrinho e finalização do pedido pelo WhatsApp com entrega ou retirada. Visual preto, dourado e laranja, com a fachada da loja no banner. Inclui painel do administrador para cadastrar produtos, preços, disponibilidade e taxas de entrega.">
 <meta name="description" content="Cervejaria São Luiz – bebidas geladas e conveniência em Passo Fundo/RS. Peça online e receba em casa ou retire na loja.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://sao-luiz-cervejaria.web.app">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="img/logo.png">
-<link rel="stylesheet" href="css/loja.css?v=20261214">
+<link rel="stylesheet" href="css/loja.css?v=20261214b">
 </head>
 <body>
 
@@ -27,8 +29,6 @@
     <p id="idadeMsg" class="small" role="status"></p>
   </div>
 </div>
-
-<div id="faixaRasc" class="faixaRasc hide">Pré-visualização do rascunho do painel · os clientes ainda não veem estas alterações</div>
 
 <header id="topo">
   <div class="wrap bar">
@@ -46,105 +46,120 @@
   <section class="banner">
     <div class="wrap">
       <div class="txt">
-        <span class="sobre">Cervejaria São Luiz · Passo Fundo</span>
+        <p class="statusLoja" role="status"><i aria-hidden="true"></i>Carregando horário…</p>
         <h1>Seu rolê começa aqui.</h1>
         <p>Bebidas geladas, combos e tudo que sua resenha precisa.</p>
         <div class="acts">
-          <a class="gold" id="bannerProdutos" href="#catalogo">Ver produtos</a>
-          <a class="ghost" id="bannerZap" href="https://wa.me/5554997113610">Pedir pelo WhatsApp</a>
+          <a class="gold" href="#catalogo">Ver produtos</a>
+          <a class="ghost" href="#entrega">Horários e entrega</a>
         </div>
         <div class="selos">
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Entrega</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg>Retirada na loja</span>
-          <a class="mapa" id="bannerMapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener" title="Abrir no Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="bannerEnd">Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040</span></a>
+          <a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener" title="Abrir no Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040</span></a>
         </div>
       </div>
       <img class="logo" src="img/logo.png" alt="Logo da Cervejaria São Luiz" width="180" height="180">
     </div>
   </section>
-  <div id="avisoCatalogo" class="aviso hide"><div class="wrap">Nosso catálogo online está sendo atualizado. Enquanto isso, chame a gente no WhatsApp para pedir.</div></div>
+  <div id="aviso" class="aviso hide"><div class="wrap"></div></div>
 
   <section class="sec hide" id="secCombos">
     <div class="wrap">
-      <header><h2>Combos em destaque</h2><button class="vermais" data-ir="combos">Ver todos</button></header>
+      <header><h2 id="tituloDestaques">Combos em destaque</h2><button class="vermais" data-ir="combos">Ver todos</button></header>
       <div class="faixa" id="faixaCombos"></div>
-    </div>
-  </section>
-
-  <section class="sec hide" id="secOfertas">
-    <div class="wrap">
-      <header><h2>Ofertas</h2></header>
-      <div class="faixa" id="faixaOfertas"></div>
     </div>
   </section>
 
   <section class="sec" id="catalogo">
     <div class="wrap">
       <header><h2 id="tituloCat">Todos os produtos</h2><span class="small" id="contagem"></span></header>
-      <div id="lista"></div>
+      <div id="lista"><div class="vazio"><b>Carregando produtos…</b></div></div>
     </div>
   </section>
 
   <section class="sec" id="entrega" style="background:var(--bg2)">
     <div class="wrap">
-      <header><h2>Entrega e retirada</h2></header>
-      <div class="info" id="infoEntrega"></div>
+      <header><h2>Horários e entrega</h2></header>
+      <div class="info">
+        <div><h3>Horário de atendimento</h3><p class="statusLoja" style="margin:0 0 10px"><i aria-hidden="true"></i></p><div class="taxas" id="horarios"></div></div>
+        <div><h3>Entrega em Passo Fundo</h3><p style="margin:0 0 8px">Taxa calculada pela distância real até o seu endereço:</p>
+          <div class="taxas"><div><span>Até 2 km</span><b>R$ 10,00</b></div><div><span>Até 3 km</span><b>R$ 12,00</b></div><div><span>Até 4 km</span><b>R$ 14,00</b></div><div><span>Até 5 km</span><b>R$ 16,00</b></div><div><span>Até 6 km</span><b>R$ 18,00</b></div><div><span>Cada km a mais</span><b>+ R$ 2,00</b></div></div>
+          <p class="small" style="margin:8px 0 0">Retirada na loja sem taxa.</p></div>
+        <div><h3>Pagamento</h3><ul><li>Pix, cartão ou dinheiro na entrega ou na retirada</li><li>Dinheiro com troco: informe para quanto</li></ul></div>
+        <div><h3>Como pedir</h3><ul><li>Escolha os produtos e as quantidades</li><li>Informe entrega ou retirada e o pagamento</li><li>Faça o pedido pelo site</li><li>Acompanhe a confirmação aqui mesmo</li></ul></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><strong>Cervejaria São Luiz</strong><br><a class="mapa" id="rodEnd" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener" title="Abrir no Google Maps">Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040</a><br><a href="https://www.instagram.com/saoluiz_cervejaria/">@saoluiz_cervejaria</a></div>
+    <div><strong>Cervejaria São Luiz</strong><br><a class="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Giavarina%2C%20199%20-%20Passo%20Fundo%20-%20RS%2C%2099054-040" target="_blank" rel="noopener">Av. Giavarina, 199 – Passo Fundo/RS – CEP 99054-040</a><br><a href="https://www.instagram.com/saoluiz_cervejaria/">@saoluiz_cervejaria</a></div>
     <div><strong>Beba com moderação.</strong><br>Venda proibida para menores de 18 anos.<br>Se beber, não dirija.</div>
+  </div>
+  <div class="wrap credito">
+    <img src="img/castro-one-ai.png" alt="CASTRO ONE AI" width="120" height="32" loading="lazy">
+    <span>Desenvolvido por CASTRO ONE AI<br><small>Inteligência que move negócios.</small></span>
   </div>
 </footer>
 
-<a class="flut" id="flutZap" href="https://wa.me/5554997113610" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg></a>
+<button class="acomp hide" id="linkAcomp">Acompanhar meu pedido</button>
 <button class="flut gold hide" id="flutCarrinho"><span class="qt"><span id="nFlut">0</span> <span id="nFlutTxt">itens</span></span><span class="vc">Ver carrinho</span><span class="tot" id="totFlut">R$ 0,00</span></button>
 
 <div id="sombra" class="hide"></div>
 <aside class="gaveta" id="gaveta" aria-label="Carrinho" aria-hidden="true">
   <header><h2 style="font-size:22px">Seu pedido</h2><button id="fechar">Fechar</button></header>
   <div class="rolagem">
+    <p class="statusLoja"><i aria-hidden="true"></i></p>
     <div id="itens"></div>
     <form class="fin" id="fin" novalidate>
       <fieldset><legend>Como quer receber?</legend>
         <div class="opcoes" id="modos"></div>
       </fieldset>
       <fieldset><legend>Seus dados</legend>
-        <label>Nome<input id="fNome" autocomplete="name" required></label>
-        <label>Telefone<input id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(54) 9…"></label>
+        <label>Nome<input id="fNome" autocomplete="name" maxlength="80" required></label>
+        <label>Telefone com DDD<input id="fTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(54) 9…" maxlength="20" required></label>
       </fieldset>
       <fieldset id="blocoEnd"><legend>Endereço de entrega</legend>
-        <label id="lZona">Região de entrega<select id="fZona"></select></label>
-        <div class="dupla"><label>Rua<input id="fRua" autocomplete="address-line1"></label><label>Número<input id="fNum" inputmode="numeric"></label></div>
-        <div class="dupla"><label>Bairro<input id="fBairro" autocomplete="address-level3"></label><label>Complemento<input id="fComp" autocomplete="address-line2"></label></div>
-        <label>Ponto de referência<input id="fRef"></label>
+        <div class="dupla"><label>Rua<input id="fRua" autocomplete="address-line1" maxlength="120"></label><label>Número<input id="fNum" inputmode="numeric" maxlength="20"></label></div>
+        <div class="dupla"><label>Bairro<input id="fBairro" autocomplete="address-level3" maxlength="80"></label><label>Complemento<input id="fComp" autocomplete="address-line2" maxlength="80"></label></div>
+        <label>Ponto de referência<input id="fRef" maxlength="120"></label>
+        <button type="button" class="ghost" id="calcular">Calcular taxa de entrega</button>
+        <p class="small" id="rota" aria-live="polite"></p>
+        <div id="entregaManual" class="manual hide">
+          <p>A taxa automática de entrega está sendo ativada. Por enquanto, para receber em casa, envie o pedido pelo WhatsApp que a loja confirma a taxa. <b>Para retirar na loja, o pedido pelo site já funciona.</b></p>
+          <a class="gold" id="lnkWhats" href="#" target="_blank" rel="noopener">Pedir entrega pelo WhatsApp</a>
+        </div>
       </fieldset>
       <fieldset><legend>Forma de pagamento</legend>
         <div class="opcoes" id="pags"></div>
         <label id="lTroco" class="hide">Troco para quanto?<input id="fTroco" inputmode="decimal" placeholder="Ex.: 100"></label>
       </fieldset>
-      <label>Observação<textarea id="fObs" rows="2" placeholder="Ex.: bem gelada, entregar após 19h"></textarea></label>
+      <label>Observação<textarea id="fObs" rows="2" maxlength="300" placeholder="Ex.: bem gelada"></textarea></label>
       <div class="totais">
         <div><span>Subtotal</span><span id="tSub">R$ 0,00</span></div>
         <div><span>Entrega</span><span id="tEnt">—</span></div>
         <div class="t"><span>Total</span><span id="tTot">R$ 0,00</span></div>
       </div>
+      <p class="erro" id="bloqueio" role="status"></p>
       <p class="erro" id="erro" role="alert"></p>
-      <a id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
-      <div id="posEnvio" class="totais hide"><span>Enviou o pedido? Se quiser começar outro, esvazie o carrinho.</span><button type="button" id="limpar">Esvaziar carrinho</button></div>
-      <p class="small" id="dicaEnvio" style="margin:0">O WhatsApp abre com o pedido escrito; é só tocar em enviar. A loja confirma o pedido e o valor final.</p>
+      <button type="button" class="gold enviar" id="enviar">Fazer pedido</button>
+      <p class="small" style="margin:0">O pagamento é feito na entrega ou na retirada. Você acompanha a confirmação da loja por aqui.</p>
     </form>
   </div>
 </aside>
 
 <dialog id="modal"><div class="m" id="modalC"></div></dialog>
+<dialog id="acomp"><div class="m">
+  <div class="mTopo"><h2>Pedido <span id="pedidoCodigo"></span></h2><button id="acompFechar">Fechar</button></div>
+  <p class="pedidoStatus" id="pedidoStatus" role="status"></p>
+  <p id="pedidoDet"></p>
+  <div class="totais" id="pedidoResumo"></div>
+  <p class="small">Guarde o código do pedido. Dúvidas: (54) 99711-3610.</p>
+</div></dialog>
 <div id="toast" role="status"></div>
-<div id="admin" class="hide"></div>
 
-<script src="js/dados.js?v=20261214"></script>
-<script src="js/loja.js?v=20261214"></script>
+<script type="module" src="js/loja/app.js?v=20261214b"></script>
 </body>
 </html>

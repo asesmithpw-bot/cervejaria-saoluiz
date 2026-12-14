@@ -1,0 +1,140 @@
+/* Regras da loja online sem dependências de navegador: horários, taxa de entrega,
+ * conversão do catálogo do PDV e copões com dose dupla. Testadas em tests/loja.test.mjs. */
+import { isDoubleDose, doubleDoseFor } from '../pdv/double-dose.js';
+import { catalogCategory } from '../pdv/catalog-order.js';
+
+export const TZ = 'America/Sao_Paulo';
+export const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+export const DIAS_LONGOS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+// 0 = domingo. "00:00" no fechamento significa meia-noite; fechamento antes da abertura passa da meia-noite.
+export const HORARIOS_PADRAO = {
+  '0': { open: '10:00', close: '20:00', closed: false },
+  '1': { open: '18:00', close: '00:00', closed: false },
+  '2': { open: '16:00', close: '00:00', closed: false },
+  '3': { open: '16:00', close: '00:00', closed: false },
+  '4': { open: '16:00', close: '00:00', closed: false },
+  '5': { open: '16:00', close: '02:00', closed: false },
+  '6': { open: '14:00', close: '02:00', closed: false },
+};
+export const ENTREGA_PADRAO = { enabled: true, baseKm: 2, baseFee: 1000, perKm: 200, maxKm: 15, origin: 'Av. Giavarina, 199 - São Luiz Gonzaga, Passo Fundo - RS, 99054-040', originLat: 0, originLng: 0 };
+export const PAGAMENTOS_PADRAO = ['Pix', 'Cartão de débito', 'Cartão de crédito', 'Dinheiro'];
+
+const minutos = hhmm => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm || '')); if (!m) return null; const v = +m[1] * 60 + +m[2]; return +m[1] <= 24 && +m[2] < 60 ? v : null; };
+export const horaValida = h => minutos(h) != null;
+
+/* Dia da semana (0–6) e minutos desde meia-noite no horário de Brasília. */
+export function agoraSP(date = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date).map(x => [x.type, x.value]));
+  const dia = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  return { dia, min: (+p.hour % 24) * 60 + +p.minute };
+}
+
+/* Intervalo do dia em minutos; fim > 1440 quando passa da meia-noite. */
+function intervalo(h) {
+  if (!h || h.closed) return null;
+  const a = minutos(h.open), f = minutos(h.close);
+  if (a == null || f == null || a === f) return null;
+  return { a, f: f <= a ? f + 1440 : f };
+}
+const hm = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return mm ? `${h}h${String(mm).padStart(2, '0')}` : `${h}h`; };
+
+export function estadoLoja(hours = HORARIOS_PADRAO, date = new Date()) {
+  const { dia, min } = agoraSP(date);
+  const hoje = intervalo(hours[String(dia)]), ontem = intervalo(hours[String((dia + 6) % 7)]);
+  if (hoje && min >= hoje.a && min < hoje.f) return { aberto: true, fechaAs: hm(hoje.f), texto: `Aberto agora · fecha às ${hm(hoje.f)}` };
+  if (ontem && ontem.f > 1440 && min < ontem.f - 1440) return { aberto: true, fechaAs: hm(ontem.f), texto: `Aberto agora · fecha às ${hm(ontem.f)}` };
+  for (let k = 0; k <= 7; k++) {
+    const d = (dia + k) % 7, i = intervalo(hours[String(d)]);
+    if (!i || (k === 0 && i.a <= min)) continue;
+    const quando = k === 0 ? 'hoje' : k === 1 ? 'amanhã' : DIAS[d];
+    return { aberto: false, proxima: { dia: d, hora: hm(i.a), quando }, texto: `Fechado no momento · abre ${quando} às ${hm(i.a)}` };
+  }
+  return { aberto: false, proxima: null, texto: 'Fechado no momento' };
+}
+
+export function textoHorarios(hours = HORARIOS_PADRAO) {
+  return [1, 2, 3, 4, 5, 6, 0].map(d => {
+    const h = hours[String(d)], i = intervalo(h);
+    return { dia: DIAS_LONGOS[d], texto: i ? `${hm(i.a)} às ${hm(i.f)}` : 'Fechado' };
+  });
+}
+
+/* Taxa em centavos para uma distância por ruas em metros. Mesma conta das regras do Firestore. */
+export function taxaEntrega(distM, cfg = ENTREGA_PADRAO) {
+  if (!Number.isSafeInteger(distM) || distM <= 0) throw Error('Distância inválida');
+  if (distM > cfg.maxKm * 1000) return null;
+  const base = cfg.baseKm * 1000;
+  return distM <= base ? cfg.baseFee : cfg.baseFee + cfg.perKm * Math.ceil((distM - base) / 1000);
+}
+
+/* ---------- catálogo do PDV → vitrine ---------- */
+export const PDV_HOST = 'https://sao-luiz-cervejaria.web.app';
+export const semAcento = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export const slug = s => semAcento(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+const ORDEM_CATEGORIAS = ['Combos', 'Cerveja latão', 'Cerveja litrão e 600 ml', 'Cerveja long neck', 'Cerveja retornável 300 ml', 'Chopp', 'Copão', 'Whiskies', 'Vodkas', 'Destilados', 'Mansão Maromba', 'Beats e Ice', 'Maracutala', 'Caipirinhas', 'Vinho', 'Espumantes', 'Energéticos', 'Refrigerantes e sucos', 'Água', 'Gelo + gelo de sabor', 'Picolé Sorvete e Açaí', 'Doces', 'Carvão', 'Narguilé', 'Conveniência'];
+const NOME_CATEGORIA = { 'Gelo + gelo de sabor': 'Gelo', 'Cerveja litrão e 600 ml': 'Litrão e 600 ml', 'Cerveja long neck': 'Long Neck', 'Cerveja retornável 300 ml': 'Retornável', 'Cerveja latão': 'Latão', 'Picolé Sorvete e Açaí': 'Picolé, sorvete e açaí', 'Vinho': 'Vinhos' };
+
+export function fotoProduto(p) {
+  if (typeof p.photoData === 'string' && /^data:image\/webp;base64,/.test(p.photoData)) return p.photoData;
+  const f = String(p.photoPath || '');
+  if (/^\/products\/[\w./?=-]+$/.test(f)) return PDV_HOST + f;
+  if (/^https:\/\//.test(f)) return f;
+  return '';
+}
+
+export const ehKit = p => !!p.blockedReason || p.category === 'Combos';
+
+/* Converte os documentos do PDV em cartões da vitrine. Pausados, sem preço e doses duplas
+ * (que viram opção do copão) não aparecem como produtos. */
+export function montarVitrine(docs) {
+  const ativos = docs.filter(p => p.active !== false && p.name);
+  const cards = [];
+  for (const p of ativos) {
+    if (isDoubleDose(p)) continue;
+    if (!Number.isSafeInteger(p.price) || p.price <= 0) continue;
+    const dupla = doubleDoseFor(p, ativos);
+    const categoria = catalogCategory(p);
+    cards.push({
+      id: p.id, nome: p.name.trim(), descricao: String(p.description || '').trim(), volume: String(p.volume || ''),
+      categoria, categoriaId: slug(categoria), preco: p.price, foto: fotoProduto(p),
+      estoque: Number.isSafeInteger(p.stock) ? p.stock : null,
+      disponivel: p.stock !== 0, kit: ehKit(p), vendidos: p.soldUnits || 0,
+      dupla: dupla && Number.isSafeInteger(dupla.price) && dupla.price > 0 && dupla.active !== false
+        ? { id: dupla.id, nome: dupla.name.trim(), preco: dupla.price, estoque: Number.isSafeInteger(dupla.stock) ? dupla.stock : null, disponivel: dupla.stock !== 0 && p.stock !== 0 } // copão esgotado vale para as duas doses
+        : null,
+    });
+  }
+  cards.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { numeric: true }));
+  return cards;
+}
+
+export function categoriasDaVitrine(cards) {
+  const presentes = [...new Set(cards.map(c => c.categoria))];
+  const pos = c => { const i = ORDEM_CATEGORIAS.indexOf(c); return i < 0 ? 999 : i; };
+  return presentes.sort((a, b) => pos(a) - pos(b) || a.localeCompare(b, 'pt-BR'))
+    .map(c => ({ id: slug(c), nome: NOME_CATEGORIA[c] || c, original: c }));
+}
+
+/* Item do carrinho: chave "id" (produto) ou "id|dupla" (copão com dose dupla). */
+export function linhaDoCarrinho(chave, cards) {
+  const [id, opcao] = String(chave).split('|');
+  const c = cards.find(x => x.id === id);
+  if (!c) return null;
+  if (opcao === 'dupla') {
+    if (!c.dupla) return null;
+    return { chave, productId: c.dupla.id, nome: c.dupla.nome, preco: c.dupla.preco, estoque: c.dupla.estoque, disponivel: c.dupla.disponivel, kit: false, foto: c.foto, card: c };
+  }
+  return { chave, productId: c.id, nome: c.nome + (c.dupla ? ' (dose normal)' : ''), preco: c.preco, estoque: c.estoque, disponivel: c.disponivel, kit: c.kit, foto: c.foto, card: c };
+}
+
+export const brl = cents => (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+export function codigoPedido(date = new Date(), rnd = Math.random) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: '2-digit', month: '2-digit', day: '2-digit' }).formatToParts(date).map(x => [x.type, x.value]));
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = ''; for (let i = 0; i < 4; i++) s += abc[Math.floor(rnd() * abc.length)];
+  return `SL-${p.year}${p.month}${p.day}-${s}`;
+}
+
+export function telefoneValido(t) { const d = String(t || '').replace(/\D/g, ''); return d.length >= 10 && d.length <= 13; }
