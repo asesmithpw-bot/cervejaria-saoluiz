@@ -240,13 +240,13 @@ a.mapa{color:inherit;text-decoration:underline;text-decoration-color:var(--gold)
 body.comItens .acomp{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
 .pedidoStatus{font-family:"Alfa Slab One",serif;font-size:22px;color:var(--gold2)}
 #horarios div span{color:var(--soft)}#pedidoResumo div{display:flex;justify-content:space-between;gap:10px}#pedidoResumo div span{flex:1;min-width:0}#pedidoResumo div b{white-space:nowrap}
-footer{background:#000;border-top:1px solid #2a2418;padding-block:18px 24px;color:var(--soft);font-size:13px;text-align:center}
-body.comItens footer{padding-bottom:96px}
+footer{background:#000;border-top:1px solid #2a2418;padding-block:18px 10px;color:var(--soft);font-size:13px;text-align:center}
+body.comItens footer{padding-bottom:84px}body:has(#linkAcomp:not(.hide)) footer{padding-bottom:68px}body.comItens:has(#linkAcomp:not(.hide)) footer{padding-bottom:140px}
 footer .rodape{display:grid;gap:6px;justify-items:center;max-width:560px}
 footer .rodape p{margin:0;line-height:1.45}
 footer strong{color:var(--ink)}
-footer .credito{margin-top:12px;padding-top:12px;border-top:1px solid #1d1d1d;width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:.75}
-footer .credito img{height:40px;width:auto}footer .credito small{font-size:11px;letter-spacing:.04em;color:#9a9284}
+footer .credito{margin-top:6px;padding:8px 0 0;border-top:1px solid #1d1d1d;width:100%;display:flex;justify-content:center;opacity:1}
+footer .credito img{width:230px;max-width:80%;height:auto;aspect-ratio:480/128}
 @media(min-width:600px){.banner .logo{width:112px;height:112px}.banner h1{font-size:32px}.banner .sub{font-size:15px}.banner .cta{width:auto;padding:0 56px}.infos{max-width:440px}}
 @media(min-width:900px){.banner .wrap{padding-block:22px 14px}.banner h1{font-size:38px}}
 @media(max-width:359px){.sec>.wrap>header h2{font-size:18px}.banner h1{font-size:24px}}
