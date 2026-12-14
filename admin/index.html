@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="../css/loja.css?v=20261214b">
+<link rel="stylesheet" href="../css/loja.css?v=20261215b">
 <link rel="stylesheet" href="../css/admin.css?v=20261215">
 </head>
 <body class="painel">
@@ -64,6 +64,14 @@
         <label class="chk"><input type="checkbox" id="cRetirada"> Aceitar retirada na loja</label>
         <div><b>Formas de pagamento</b><div class="opcoes" id="cPags"></div></div>
       </fieldset>
+      <fieldset><legend>Pix no site</legend>
+        <p class="small">Quando o cliente escolhe Pix, o site mostra o QR Code com o valor certo do pedido. Ele paga e manda o comprovante no WhatsApp. Confira no banco antes de entregar: o site não confirma o pagamento.</p>
+        <div class="dupla"><label>Tipo da chave<select id="cPixTipo"><option value="">Sem Pix no site</option><option value="celular">Celular</option><option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="email">E-mail</option><option value="aleatoria">Chave aleatória</option></select></label>
+          <label>Chave Pix<input id="cPixChave" maxlength="77" autocomplete="off"></label></div>
+        <div class="dupla"><label>Nome do recebedor<input id="cPixNome" maxlength="25" placeholder="Como aparece no banco"></label>
+          <label>Cidade<input id="cPixCidade" maxlength="15" value="Passo Fundo"></label></div>
+        <p class="small" id="cPixInfo"></p>
+      </fieldset>
       <fieldset><legend>Horário de atendimento (Brasília)</legend><div id="cHoras" class="horas"></div>
         <p class="small">Se o fechamento for menor que a abertura (ex.: 16:00 às 02:00), o horário passa da meia-noite.</p></fieldset>
       <fieldset><legend>Entrega</legend>
@@ -87,6 +95,6 @@
 
 <dialog id="dProd"><form class="m" id="fProd" method="dialog" novalidate></form></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="../js/admin/app.js?v=20261215"></script>
+<script type="module" src="../js/admin/app.js?v=20261215b"></script>
 </body>
 </html>

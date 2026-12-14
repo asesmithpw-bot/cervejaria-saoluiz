@@ -16,7 +16,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap"></noscript>
 <link rel="preload" as="image" href="img/logo.png">
-<link rel="stylesheet" href="css/loja.css?v=20261214d">
+<link rel="stylesheet" href="css/loja.css?v=20261215b">
 </head>
 <body>
 
@@ -149,7 +149,7 @@
       <p class="erro" id="bloqueio" role="status"></p>
       <p class="erro" id="erro" role="alert"></p>
       <button type="button" class="gold enviar" id="enviar">Fazer pedido</button>
-      <p class="small" style="margin:0">O pagamento é feito na entrega ou na retirada. Você acompanha a confirmação da loja por aqui.</p>
+      <p class="small" style="margin:0" id="notaEnvio">O pedido vai pronto para o WhatsApp da loja. No Pix, você paga pelo QR Code e manda o comprovante junto.</p>
     </form>
   </div>
 </aside>
@@ -162,8 +162,21 @@
   <div class="totais" id="pedidoResumo"></div>
   <p class="small">Guarde o código do pedido. Dúvidas: (54) 99711-3610.</p>
 </div></dialog>
+<dialog id="pixDlg" aria-labelledby="pixTitulo"><div class="m">
+  <div class="mTopo"><h2 id="pixTitulo">Pague com Pix</h2><button id="pixFechar">Voltar</button></div>
+  <p class="pixValor">Pedido <b id="pixCodigo"></b> · <b id="pixTotal"></b></p>
+  <div class="pixQr" id="pixQr" aria-label="QR Code do Pix"></div>
+  <button type="button" class="ghost" id="pixCopiar">Copiar código Pix (copia e cola)</button>
+  <ol class="pixPassos small">
+    <li>Abra o app do seu banco e pague pelo QR Code ou pelo copia e cola.</li>
+    <li>Tire um print do comprovante.</li>
+    <li>Toque no botão abaixo e, no WhatsApp, anexe o print junto com o pedido.</li>
+  </ol>
+  <button type="button" class="gold enviar" id="pixEnviar">Já paguei · Enviar no WhatsApp</button>
+  <p class="small" id="pixRecebedor"></p>
+</div></dialog>
 <div id="toast" role="status"></div>
 
-<script type="module" src="js/loja/app.js?v=20261215"></script>
+<script type="module" src="js/loja/app.js?v=20261215b"></script>
 </body>
 </html>

@@ -250,3 +250,10 @@ footer .credito img{width:230px;max-width:80%;height:auto;aspect-ratio:480/128}
 @media(min-width:600px){.banner .logo{width:112px;height:112px}.banner h1{font-size:32px}.banner .sub{font-size:15px}.banner .cta{width:auto;padding:0 56px}.infos{max-width:440px}}
 @media(min-width:900px){.banner .wrap{padding-block:22px 14px}.banner h1{font-size:38px}}
 @media(max-width:359px){.sec>.wrap>header h2{font-size:18px}.banner h1{font-size:24px}}
+
+/* Pix no site */
+#pixDlg .m{display:grid;gap:12px}
+.pixValor{margin:0;font-size:1.05rem}
+.pixQr{background:#fff;border-radius:14px;padding:10px;width:min(100%,280px);justify-self:center;line-height:0}
+.pixQr svg{width:100%;height:auto}
+.pixPassos{margin:0;padding-left:20px;display:grid;gap:4px}

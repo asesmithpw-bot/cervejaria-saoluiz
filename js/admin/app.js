@@ -5,6 +5,7 @@ import { db, auth, fs, fa } from '../loja/firebase.js';
 import { criarPdv } from './pdv.js?v=20261215';
 import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja } from '../loja/regras.js?v=20261215';
 import { isDoubleDose, doubleDoseFor } from '../pdv/double-dose.js';
+import { normalizarChavePix, tipoChavePix, textoPix } from '../loja/pix.js?v=20261215b';
 
 const ADMIN_UID = 'BmmtW8ULAGPKl45diJAG7Kzrqyk2';
 const $ = id => document.getElementById(id);
@@ -320,7 +321,9 @@ $('cSugBairros').addEventListener('click', () => {
 $('cBairros').addEventListener('click', e => { const b = e.target.closest('.bDel'); if (b) { b.closest('.bLinha').remove(); $('fLoja').dataset.editando = '1'; } });
 async function salvarLoja(mud) {
   const { updatedAt, updatedBy, ...atual } = base();
-  await fs.setDoc(fs.doc(db, 'storefront', 'config'), { ...atual, ...mud, updatedAt: fs.serverTimestamp(), updatedBy: auth.currentUser.uid });
+  const novo = { ...atual, ...mud, updatedAt: fs.serverTimestamp(), updatedBy: auth.currentUser.uid };
+  if (!novo.pix) delete novo.pix;
+  await fs.setDoc(fs.doc(db, 'storefront', 'config'), novo);
 }
 function pintarLoja() {
   if (!admin) return;
@@ -333,6 +336,9 @@ function pintarLoja() {
   $('cEntrega').checked = d.enabled; $('cBaseKm').value = d.baseKm; $('cBaseFee').value = reais(d.baseFee); $('cPerKm').value = reais(d.perKm); $('cMaxKm').value = d.maxKm; $('cOrigem').value = d.origin;
   $('cMaps').value = c.mapsKey;
   pintarBairros(c.districts);
+  const px = c.pix || {};
+  $('cPixTipo').value = tipoChavePix(px.key); $('cPixChave').value = px.key || ''; $('cPixNome').value = px.name || ''; $('cPixCidade').value = px.city || 'Passo Fundo';
+  $('cPixInfo').textContent = px.key ? 'Pix ativo: o cliente vê o QR Code com o valor ao finalizar.' : 'Sem chave: quem escolher Pix vai direto pro WhatsApp e a loja manda a chave.';
   const nB = Object.keys(c.districts || {}).length;
   $('cMapsInfo').textContent = c.mapsKey ? 'Chave salva: a taxa de entrega é calculada pela distância (a tabela de bairros fica guardada, sem uso).'
     : nB ? `Sem chave: a loja usa a taxa por bairro (${nB} bairro${nB === 1 ? '' : 's'}). Não é preciso chave.`
@@ -356,7 +362,15 @@ $('fLoja').addEventListener('submit', async e => {
     const delivery = { ...atual, enabled: $('cEntrega').checked, baseKm: int($('cBaseKm').value, 0, 50, 'Km da taxa base'), baseFee: centavos($('cBaseFee').value, { vazio: 0 }), perKm: centavos($('cPerKm').value, { vazio: 0 }), maxKm: int($('cMaxKm').value, 1, 100, 'Distância máxima'), origin: $('cOrigem').value.trim().slice(0, 200) };
     if (delivery.origin !== atual.origin) { delivery.originLat = 0; delivery.originLng = 0; }
     const { districts, semValor } = lerBairros();
-    await salvarLoja({ hours, payments: pays, ordersPaused: $('cPausado').checked, notice: $('cAviso').value.trim().slice(0, 300), minOrder: centavos($('cMinimo').value, { vazio: 0 }), pickup: $('cRetirada').checked, delivery, mapsKey: $('cMaps').value.trim().slice(0, 120), districts });
+    let pix = null;
+    if ($('cPixTipo').value) {
+      const key = normalizarChavePix($('cPixTipo').value, $('cPixChave').value);
+      if (!key) throw Error('Chave Pix inválida para o tipo escolhido. Confira os números (celular com DDD).');
+      const name = textoPix($('cPixNome').value, 25), city = textoPix($('cPixCidade').value, 15);
+      if (!name || !city) throw Error('Preencha o nome do recebedor e a cidade do Pix.');
+      pix = { key, name, city };
+    }
+    await salvarLoja({ hours, payments: pays, ordersPaused: $('cPausado').checked, notice: $('cAviso').value.trim().slice(0, 300), minOrder: centavos($('cMinimo').value, { vazio: 0 }), pickup: $('cRetirada').checked, delivery, mapsKey: $('cMaps').value.trim().slice(0, 120), districts, pix });
     delete $('fLoja').dataset.editando;
     const e2 = estadoLoja(hours);
     toast(semValor.length ? `Salvo. ${semValor.length === 1 ? '1 bairro sem taxa ficou' : `${semValor.length} bairros sem taxa ficaram`} de fora:${semValor.slice(0, 3).join(', ')}${semValor.length > 3 ? '…' : ''}` : `Salvo. Agora: ${e2.texto}`);

@@ -2,6 +2,7 @@
  * Catálogo, preços e saldo vêm ao vivo do banco do PDV; o pedido é gravado no mesmo banco
  * e a equipe confirma no painel (/admin), que lança a comanda no PDV. */
 import { db, auth, fs, fa } from './firebase.js';
+import { codigoPix, pixConfigurado } from './pix.js?v=20261215b';
 import {
   estadoLoja, textoHorarios, taxaEntrega, montarVitrine, categoriasDaVitrine, linhaDoCarrinho, brl, codigoPedido,
   semAcento, telefoneValido, bairrosDaLoja, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
@@ -210,7 +211,7 @@ function resumo() {
   $('lTroco').classList.toggle('hide', pag !== 'Dinheiro');
   $('lBairroSel').classList.toggle('hide', !porBairro);
   $('lBairroTxt').classList.toggle('hide', porBairro && !outro);
-  const semMapa = modo === 'entrega' && !entregaAutomatica() && (!porBairro || outro);
+  const semMapa = false;
   $('entregaManual').classList.toggle('hide', !semMapa);
   $('manualTxt').innerHTML = outro
     ? 'Seu bairro ainda não está na nossa lista. Envie o pedido pelo WhatsApp que a loja confirma a entrega e a taxa.'
@@ -222,7 +223,8 @@ function resumo() {
   const bloqueio = motivoBloqueio();
   $('bloqueio').textContent = bloqueio;
   $('enviar').disabled = !!bloqueio || enviando || semMapa;
-  $('enviar').textContent = enviando ? 'Enviando pedido…' : semMapa ? (outro ? 'Para esse bairro, use o WhatsApp' : 'Entrega pelo site em breve') : `Fazer pedido · ${brl(t.tot)}`;
+  const valor = brl(t.tot) + (modo === 'entrega' && t.ent == null ? ' + entrega' : '');
+  $('enviar').textContent = vaiPix() ? `Pagar com Pix · ${valor}` : `Enviar pedido no WhatsApp · ${valor}`;
   $('lnkWhats').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(textoWhatsApp())}`;
   salvar();
 }
@@ -233,7 +235,7 @@ function montarFormulario() {
   $('modos').innerHTML = modos.map(([v, t]) => `<label><input type="radio" name="modo" value="${v}" ${v === modo ? 'checked' : ''}>${t}</label>`).join('');
   const pags = loja.payments?.length ? loja.payments : PAGAMENTOS_PADRAO;
   if (pag && !pags.includes(pag)) pag = '';
-  const rotulo = p => p === 'Pix' ? 'Pix (na entrega ou retirada)' : p === 'Dinheiro' ? 'Dinheiro' : `${p} (maquininha)`;
+  const rotulo = p => p === 'Pix' ? (pixConfigurado(loja.pix) ? 'Pix (QR Code na hora)' : 'Pix')  : p === 'Dinheiro' ? 'Dinheiro' : `${p} (maquininha)`;
   $('pags').innerHTML = pags.map(p => `<label><input type="radio" name="pag" value="${esc(p)}" ${p === pag ? 'checked' : ''}>${esc(rotulo(p))}</label>`).join('');
   let salvo = {}; try { salvo = JSON.parse(localStorage.getItem(CLIENTE) || '{}') || {}; } catch {}
   const bs = bairros(), sel = $('fBairroSel').value || salvo.fBairroSel || '';
@@ -279,12 +281,11 @@ function validar() {
   if (modo === 'entrega') {
     const e = endereco();
     if (entregaPorBairro()) {
-      if (!bairroEscolhido()) return $('fBairroSel').value === OUTRO ? 'Para esse bairro, envie o pedido pelo WhatsApp.' : 'Escolha o seu bairro.';
-      if (!e.rua || !e.numero) return 'Preencha rua e número para a entrega.';
+      if (!$('fBairroSel').value) return 'Escolha o seu bairro.';
+      if (!e.rua || !e.numero || !e.bairro) return 'Preencha rua, número e bairro para a entrega.';
     } else {
       if (!e.rua || !e.numero || !e.bairro) return 'Preencha rua, número e bairro para a entrega.';
-      if (!entregaAutomatica()) return 'Para receber em casa, envie o pedido pelo WhatsApp.';
-      if (!rota) return 'Toque em “Calcular taxa de entrega” antes de fazer o pedido.';
+      if (entregaAutomatica() && !rota) return 'Toque em “Calcular taxa de entrega” antes de fazer o pedido.';
     }
   }
   if (!pag) return 'Escolha a forma de pagamento.';
@@ -297,50 +298,67 @@ function validar() {
 }
 function centavos(v) { const s = String(v).replace(/[R$\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; return Math.round(+s * 100); }
 
+/* Pedido pelo site: monta a mensagem e manda para o WhatsApp da loja.
+   Pix com chave cadastrada no painel: antes mostra o QR Code com o valor; o cliente paga e envia o comprovante. */
+const totalConhecido = () => !(modo === 'entrega' && totais().ent == null);
+const vaiPix = () => pag === 'Pix' && pixConfigurado(loja.pix) && totalConhecido();
+const linkWhats = texto => `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`;
+function abrirWhats(texto) {
+  const url = linkWhats(texto);
+  if (!window.open(url, '_blank')) location.href = url;
+}
+function concluirPedido() {
+  try { localStorage.setItem(CLIENTE, JSON.stringify(Object.fromEntries(['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fBairroSel', 'fComp', 'fRef'].map(k => [k, $(k).value])))); } catch {}
+  carrinho = {}; rota = null; $('fObs').value = ''; $('fTroco').value = '';
+  fecharCarrinho(); vitrine(); resumo();
+}
+
+let pixAtual = null;
 $('enviar').addEventListener('click', async () => {
-  const msg = validar(); $('erro').textContent = msg; if (msg || enviando) return;
-  enviando = true; resumo();
+  const msg = validar(); $('erro').textContent = msg; if (msg) return;
+  const code = codigoPedido(), texto = textoWhatsApp(code);
+  if (!vaiPix()) { abrirWhats(texto); concluirPedido(); return; }
+  const t = totais();
   try {
-    if (!auth.currentUser) await fa.signInAnonymously(auth);
-    const t = totais(), e = endereco(), id = crypto.randomUUID(), b = modo === 'entrega' ? bairroEscolhido() : null;
-    const local = b ? { formatado: `${e.rua}, ${e.numero} - ${b.nome}, Passo Fundo - RS`.slice(0, 200), lat: 0, lng: 0 } : rota && { formatado: rota.formatado, lat: rota.lat, lng: rota.lng };
-    const pedido = {
-      code: codigoPedido(), customerUid: auth.currentUser.uid, status: 'new',
-      createdAt: fs.serverTimestamp(), statusAt: fs.serverTimestamp(),
-      customer: { name: $('fNome').value.trim().slice(0, 80), phone: $('fTel').value.replace(/[^\d+]/g, '').slice(0, 20) },
-      mode: modo,
-      address: modo === 'entrega' ? { street: e.rua.slice(0, 120), number: e.numero.slice(0, 20), district: e.bairro.slice(0, 80), complement: e.complemento.slice(0, 80), reference: e.referencia.slice(0, 120), formatted: local.formatado, lat: local.lat, lng: local.lng } : null,
-      delivery: modo !== 'entrega' ? { distanceM: null, fee: 0 } : b ? { distanceM: null, fee: b.taxa, district: b.id } : { distanceM: rota.distanciaM, fee: rota.taxa },
-      payment: pag, changeFor: pag === 'Dinheiro' && $('fTroco').value.trim() ? centavos($('fTroco').value) : null,
-      note: $('fObs').value.trim().slice(0, 300),
-      items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, kit: l.kit })),
-      subtotal: t.sub, total: t.tot,
-    };
-    await fs.setDoc(fs.doc(db, 'onlineOrders', id), pedido);
-    try {
-      localStorage.setItem(CLIENTE, JSON.stringify(Object.fromEntries(['fNome', 'fTel', 'fRua', 'fNum', 'fBairro', 'fBairroSel', 'fComp', 'fRef'].map(k => [k, $(k).value]))));
-      localStorage.setItem(ULTIMO, JSON.stringify({ id, code: pedido.code, at: Date.now() }));
-    } catch {}
-    carrinho = {}; rota = null; $('fObs').value = ''; $('fTroco').value = '';
-    fecharCarrinho(); vitrine(); acompanhar(id, pedido.code);
+    const pix = codigoPix({ chave: loja.pix.key, nome: loja.pix.name, cidade: loja.pix.city, centavos: t.tot, txid: code });
+    const { default: QR } = await import('../vendor/qrcode.js');
+    $('pixQr').innerHTML = await QR.toString(pix, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' });
+    pixAtual = { pix, texto };
+    $('pixCodigo').textContent = code; $('pixTotal').textContent = brl(t.tot);
+    $('pixRecebedor').textContent = `Recebedor: ${loja.pix.name} · confira o nome no app do banco antes de pagar.`;
+    $('pixCopiar').textContent = 'Copiar código Pix (copia e cola)';
+    $('pixDlg').showModal();
   } catch (err) {
     console.error(err);
-    $('erro').textContent = err?.code === 'permission-denied'
-      ? 'O pedido não foi aceito. Confira o horário e os dados, atualize a página e tente de novo.'
-      : 'Não conseguimos enviar o pedido. Confira sua internet e tente de novo.';
+    abrirWhats(texto); concluirPedido();
   }
-  enviando = false; resumo();
 });
+$('pixCopiar').addEventListener('click', async () => {
+  if (!pixAtual) return;
+  try { await navigator.clipboard.writeText(pixAtual.pix); $('pixCopiar').textContent = 'Código copiado ✓ Cole no app do banco'; }
+  catch { prompt('Copie o código Pix:', pixAtual.pix); }
+});
+$('pixEnviar').addEventListener('click', () => {
+  if (!pixAtual) return;
+  abrirWhats(pixAtual.texto + '\n\n✅ *Paguei pelo Pix.* Segue o comprovante:');
+  pixAtual = null; $('pixDlg').close(); concluirPedido();
+});
+$('pixFechar').addEventListener('click', () => { pixAtual = null; $('pixDlg').close(); });
 
-function textoWhatsApp() {
-  const ls = linhas(), t = totais(), e = endereco();
-  const L = ['*Pedido pelo site* · Cervejaria São Luiz', ''];
+function textoWhatsApp(code) {
+  const ls = linhas(), t = totais(), e = endereco(), b = modo === 'entrega' ? bairroEscolhido() : null;
+  const L = [`*Pedido${code ? ' ' + code : ''}* · Cervejaria São Luiz (site)`, ''];
   ls.forEach(l => L.push(`• ${l.qtd}x ${l.nome} — ${brl(l.preco * l.qtd)}`));
-  L.push('', `Subtotal: ${brl(t.sub)}`, 'Entrega: taxa a confirmar', '');
-  if (pag) L.push(`Pagamento: ${pag}`);
+  L.push('', `Subtotal: ${brl(t.sub)}`);
+  if (modo === 'retirada') L.push('Retirada na loja');
+  else L.push(t.ent != null ? `Entrega${b ? ` (${b.nome})` : ''}: ${taxaTexto(t.ent)}` : 'Entrega: taxa a combinar');
+  L.push(`*Total: ${brl(t.tot)}${t.ent == null && modo === 'entrega' ? ' + entrega' : ''}*`, '');
+  if (pag) L.push(`Pagamento: ${pag}${pag === 'Dinheiro' && $('fTroco').value.trim() ? ` (troco para R$ ${$('fTroco').value.trim()})` : ''}`);
   if ($('fNome').value.trim()) L.push(`Nome: ${$('fNome').value.trim()}`);
-  if (e.rua) L.push(`Endereço: ${e.rua}, ${e.numero}${e.complemento ? ' – ' + e.complemento : ''} – ${e.bairro}`);
-  if (e.referencia) L.push(`Referência: ${e.referencia}`);
+  if ($('fTel').value.trim()) L.push(`Telefone: ${$('fTel').value.trim()}`);
+  if (modo === 'entrega' && e.rua) L.push(`Endereço: ${e.rua}, ${e.numero}${e.complemento ? ' – ' + e.complemento : ''} – ${e.bairro}`);
+  if (modo === 'entrega' && e.referencia) L.push(`Referência: ${e.referencia}`);
+  if ($('fObs').value.trim()) L.push(`Obs.: ${$('fObs').value.trim()}`);
   return L.join('\n');
 }
 
