@@ -7,7 +7,8 @@ import {
   estadoLoja, textoHorarios, taxaEntrega, montarVitrine, categoriasDaVitrine, linhaDoCarrinho, brl, codigoPedido,
   semAcento, telefoneValido, bairrosDaLoja, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
   saboresBaly, saborPadrao, nomeSabor, precoFardo, FARDO, DESCONTO_FARDO,
-} from './regras.js?v=20261216';
+  energeticosCopao, gelosCopao, nomeEnergetico,
+} from './regras.js?v=20261217';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -61,6 +62,10 @@ function maxQtd(l) {
 
 function compra(c) {
   if (!c.disponivel && !(c.dupla && c.dupla.disponivel)) return '<div class="compra"><button class="add" disabled>Esgotado</button></div>';
+  if (montaCopao(c)) {
+    const q = qtdNoCarrinho(c.id);
+    return `<div class="compra"><button class="gold add" data-opcoes="${esc(c.id)}" aria-label="Montar ${esc(c.nome)}">${PLUS}${q ? `Montar · ${q} no carrinho` : 'Montar copão'}</button></div>`;
+  }
   if (c.dupla) {
     const q = qtdNoCarrinho(c.id);
     return `<div class="compra"><button class="gold add" data-opcoes="${esc(c.id)}">${PLUS}${q ? `Escolher · ${q} no carrinho` : 'Escolher dose'}</button></div>`;
@@ -116,20 +121,28 @@ function vitrine() {
 }
 
 /* ---------- detalhe e escolha de dose ---------- */
+/* Copão montado pelo cliente: energético em lata, gelo e dose. */
+const montaCopao = c => c.copao && energeticosCopao(cards).length > 0 && gelosCopao(cards).length > 0;
+function opcoesCopao(nome, lista, marcado, rotulo) {
+  return lista.map(x => `<label><input type="radio" name="${nome}" value="${esc(x.id)}" ${marcado === x.id ? 'checked' : ''} ${x.disponivel ? '' : 'disabled'}><span>${esc(rotulo(x.nome))}</span><b>${x.disponivel ? 'Incluso' : 'Esgotado'}</b></label>`).join('');
+}
 function abrirProduto(c, escolher = false) {
   const sabores = c.baly ? saboresBaly(cards) : [];
-  let opcao = c.dupla && !c.disponivel ? 'dupla' : 'normal', qtd = 1;
+  const copao = montaCopao(c);
+  let opcao = c.dupla && !c.disponivel ? 'dupla' : 'normal', qtd = 1, energia = null, gelo = null;
   if (sabores.length) opcao = 'sabor:' + (saborPadrao(c, sabores)?.id || sabores[0].id);
-  const chave = () => opcao === 'normal' ? c.id : `${c.id}|${opcao}`;
-  const linha = () => linhaDoCarrinho(chave(), cards);
+  const chave = () => copao ? (energia && gelo ? `${c.id}|copao:${opcao}:${energia}:${gelo}` : null) : opcao === 'normal' ? c.id : `${c.id}|${opcao}`;
+  const linha = () => chave() ? linhaDoCarrinho(chave(), cards) : null;
   const fardoOk = () => linhaDoCarrinho(c.id + '|fardo', cards);
   const pintar = () => {
-    const l = linha(), off = !l?.disponivel;
+    const l = linha(), falta = copao && !l, off = !falta && !l?.disponivel;
     $('modalC').innerHTML = `${c.foto ? `<img src="${esc(c.foto)}" alt="${esc(c.nome)}">` : ''}
       <div class="mTopo"><h2>${esc(c.nome)}</h2><button id="mFechar">Fechar</button></div>
       ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ''}${c.volume ? `<p class="small">Volume/quantidade: ${esc(c.volume)}</p>` : ''}
-      ${c.dupla ? `<fieldset class="doses"><legend>Escolha a dose</legend>
-        <label><input type="radio" name="dose" value="normal" ${opcao === 'normal' ? 'checked' : ''} ${c.disponivel ? '' : 'disabled'}><span>Dose normal</span><b>${brl(c.preco)}</b></label>
+      ${copao ? `<fieldset class="doses sabores"><legend>1 · Qual energético você prefere?</legend>${opcoesCopao('energia', energeticosCopao(cards), energia, nomeEnergetico)}</fieldset>
+        <fieldset class="doses sabores"><legend>2 · Qual gelo você prefere?</legend>${opcoesCopao('gelo', gelosCopao(cards), gelo, n => n)}</fieldset>` : ''}
+      ${c.dupla ? `<fieldset class="doses"><legend>${copao ? '3 · Dose simples ou dupla?' : 'Escolha a dose'}</legend>
+        <label><input type="radio" name="dose" value="normal" ${opcao === 'normal' ? 'checked' : ''} ${c.disponivel ? '' : 'disabled'}><span>${copao ? 'Dose simples' : 'Dose normal'}</span><b>${brl(c.preco)}</b></label>
         <label><input type="radio" name="dose" value="dupla" ${opcao === 'dupla' ? 'checked' : ''} ${c.dupla.disponivel ? '' : 'disabled'}><span>Dose dupla</span><b>${brl(c.dupla.preco)}</b></label></fieldset>` : ''}
       ${c.latao ? (() => { const fl = fardoOk(), okF = fl && fl.disponivel && maxQtd(fl) > 0; return `<fieldset class="doses"><legend>Como você quer?</legend>
         <label><input type="radio" name="dose" value="normal" ${opcao === 'normal' ? 'checked' : ''} ${c.disponivel ? '' : 'disabled'}><span>1 unidade</span><b>${brl(c.preco)}</b></label>
@@ -137,14 +150,21 @@ function abrirProduto(c, escolher = false) {
       ${sabores.length ? `<fieldset class="doses sabores"><legend>Qual sabor do seu energético?</legend>
         ${sabores.map(sb => `<label><input type="radio" name="dose" value="sabor:${esc(sb.id)}" ${opcao === 'sabor:' + sb.id ? 'checked' : ''} ${sb.disponivel ? '' : 'disabled'}><span>${esc(nomeSabor(sb.nome))}</span><b>${sb.disponivel ? 'Incluso' : 'Esgotado'}</b></label>`).join('')}
         <p class="small">O preço do combo não muda com o sabor.</p></fieldset>` : ''}
-      <div class="mCompra">${off ? '<span class="selo off" style="position:static">Esgotado</span>' : `
+      ${copao ? '<p class="small">O energético e o gelo estão inclusos. A dose dupla tem o valor indicado.</p>' : ''}
+      <div class="mCompra">${falta ? `<button class="gold" disabled>${energia ? 'Escolha o gelo' : 'Escolha o energético'}</button>` : off ? '<span class="selo off" style="position:static">Esgotado</span>' : `
         <div class="qtd on" role="group" aria-label="Quantidade"><button data-mq="-1" aria-label="Diminuir" ${qtd <= 1 ? 'disabled' : ''}>−</button><output>${qtd}</output><button data-mq="1" aria-label="Aumentar" ${qtd + (carrinho[l.chave] || 0) >= maxQtd(l) ? 'disabled' : ''}>+</button></div>
         <button class="gold" id="mAdd">Adicionar · ${brl(l.preco * qtd)}</button>`}</div>
       ${l?.unidades ? `<p class="small fardoResumo">${qtd} fardo${qtd > 1 ? 's' : ''} = ${qtd * FARDO} unidades · desconto de ${brl(DESCONTO_FARDO * qtd)}</p>` : ''}`;
     $('mFechar').addEventListener('click', () => $('modal').close());
     $('mAdd')?.addEventListener('click', () => { mudar(l.chave, qtd); $('modal').close(); });
   };
-  $('modalC').onchange = e => { if (e.target.name === 'dose') { opcao = e.target.value; qtd = 1; pintar(); } };
+  $('modalC').onchange = e => {
+    if (e.target.name === 'dose') opcao = e.target.value;
+    else if (e.target.name === 'energia') energia = e.target.value;
+    else if (e.target.name === 'gelo') gelo = e.target.value;
+    else return;
+    qtd = 1; const topo = $('modalC').scrollTop; pintar(); $('modalC').scrollTop = topo;
+  };
   $('modalC').onclick = e => { const b = e.target.closest('[data-mq]'); if (b) { qtd = Math.max(1, qtd + +b.dataset.mq); pintar(); } };
   pintar();
   $('modal').showModal();
@@ -358,6 +378,7 @@ async function gravarPedido() {
     note: $('fObs').value.trim().slice(0, 300),
     items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, ...(l.kit ? { kit: l.kit } : {}),
       ...(l.sabor ? { flavor: { productId: l.sabor.productId, name: l.sabor.nome.slice(0, 120) } } : {}),
+      ...(l.copao ? { copao: { dose: l.copao.dose, energyId: l.copao.energia.productId, energyName: l.copao.energia.nome.slice(0, 120), iceId: l.copao.gelo.productId, iceName: l.copao.gelo.nome.slice(0, 120) } } : {}),
       ...(l.unidades ? { pack: l.unidades, packDiscount: l.desconto, unitBase: l.precoUnidade } : {}) })),
     subtotal: t.sub, total: t.tot,
   };

@@ -114,6 +114,15 @@ export function saborPadrao(combo, sabores) {
   return ok.find(s => d.includes(semAcento(nomeSabor(s.nome).replace(/^baly\s+/i, '').replace(/ 2L$/, '')))) || ok[0] || null;
 }
 
+/* Copão: o cliente escolhe o energético em lata e o gelo; só a dose dupla muda o preço.
+ * O PDV desconta do estoque o energético e o gelo escolhidos. Saco de gelo 2,5 kg não entra no copão. */
+export const ehEnergeticoLata = c => c.categoria === 'Energéticos' && !/\b2\s?l\b/i.test(c.nome);
+export const ehGeloCopao = c => c.categoria === 'Gelo + gelo de sabor' && !/2[,.]?5\s?kg/i.test(c.nome);
+const ordemNome = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { numeric: true });
+export const energeticosCopao = cards => cards.filter(ehEnergeticoLata).sort(ordemNome);
+export const gelosCopao = cards => cards.filter(ehGeloCopao).sort(ordemNome);
+export const nomeEnergetico = nome => String(nome || '').replace(/^energ[eé]tico\s+/i, '').trim();
+
 /* Converte os documentos do PDV em cartões da vitrine. Pausados, sem preço e doses duplas
  * (que viram opção do copão) não aparecem como produtos. */
 export function montarVitrine(docs) {
@@ -129,7 +138,7 @@ export function montarVitrine(docs) {
       categoria, categoriaId: slug(categoria), preco: p.price, foto: fotoProduto(p),
       estoque: Number.isSafeInteger(p.stock) ? p.stock : null,
       disponivel: p.stock !== 0, kit: ehKit(p), vendidos: p.soldUnits || 0,
-      latao: categoria === 'Cerveja latão' && !isDoubleDose(p), baly: comboComBaly(p),
+      latao: categoria === 'Cerveja latão' && !isDoubleDose(p), baly: comboComBaly(p), copao: p.category === 'Copão',
       dupla: dupla && Number.isSafeInteger(dupla.price) && dupla.price > 0 && dupla.active !== false
         ? { id: dupla.id, nome: dupla.name.trim(), preco: dupla.price, estoque: Number.isSafeInteger(dupla.stock) ? dupla.stock : null, disponivel: dupla.stock !== 0 && p.stock !== 0 } // copão esgotado vale para as duas doses
         : null,
@@ -147,7 +156,8 @@ export function categoriasDaVitrine(cards) {
 }
 
 /* Item do carrinho: chave "id" (produto), "id|dupla" (copão com dose dupla),
- * "id|fardo" (latão em fardo de 12) ou "id|sabor:<id do Baly 2 L>" (combo com o sabor escolhido). */
+ * "id|fardo" (latão em fardo de 12), "id|sabor:<id do Baly 2 L>" (combo com o sabor escolhido)
+ * ou "id|copao:<normal|dupla>:<id do energético>:<id do gelo>" (copão montado). */
 export function linhaDoCarrinho(chave, cards) {
   const [id, opcao] = String(chave).split('|');
   const c = cards.find(x => x.id === id);
@@ -162,6 +172,16 @@ export function linhaDoCarrinho(chave, cards) {
     if (!c.baly || !s || !ehBaly2l(s)) return null;
     return { chave, productId: c.id, nome: `${c.nome} · ${nomeSabor(s.nome)}`, preco: c.preco, sabor: { productId: s.id, nome: s.nome },
       estoque: c.estoque, disponivel: c.disponivel && s.disponivel, kit: true, foto: c.foto, card: c };
+  }
+  if (String(opcao || '').startsWith('copao:')) {
+    const [, dose, energiaId, geloId] = opcao.split(':');
+    const e = cards.find(x => x.id === energiaId), g = cards.find(x => x.id === geloId);
+    const base = dose === 'dupla' ? c.dupla : dose === 'normal' ? c : null;
+    if (!c.copao || !base || !e || !g || !ehEnergeticoLata(e) || !ehGeloCopao(g)) return null;
+    const estoques = [base.estoque, e.estoque, g.estoque].filter(n => n != null);
+    return { chave, productId: base.id, nome: `${base.nome} · ${nomeEnergetico(e.nome)} · ${g.nome}`, preco: base.preco,
+      copao: { dose, energia: { productId: e.id, nome: e.nome }, gelo: { productId: g.id, nome: g.nome } },
+      estoque: estoques.length ? Math.min(...estoques) : null, disponivel: base.disponivel && e.disponivel && g.disponivel, kit: false, foto: c.foto, card: c };
   }
   if (opcao === 'dupla') {
     if (!c.dupla) return null;
