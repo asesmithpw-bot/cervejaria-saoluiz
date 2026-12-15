@@ -225,6 +225,12 @@ a.mapa{color:inherit;text-decoration:underline;text-decoration-color:var(--gold)
 .doses label:has(input:disabled){opacity:.45;cursor:not-allowed}
 .doses input{accent-color:var(--gold);width:20px;height:20px}
 .doses b{color:var(--gold2)}
+.doses span small{display:block;font-size:12px;color:#b9ad97;font-weight:400;margin-top:2px}
+.fardoInfo em,.fardoResumo{color:#7fd18b;font-style:normal}
+.fardoResumo{margin:8px 0 0}
+.item .fardoInfo{margin-top:2px}
+.sabores p.small{margin:2px 0 0}
+@media (min-width:560px){.doses.sabores{grid-template-columns:1fr 1fr}.doses.sabores legend,.doses.sabores p{grid-column:1/-1}}
 .mTopo{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-top:16px}
 .mTopo h2{font-size:21px}
 .mCompra{display:flex;gap:10px;align-items:center;flex-wrap:wrap}

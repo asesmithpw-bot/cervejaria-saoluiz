@@ -37,12 +37,14 @@ function intervalo(h) {
   return { a, f: f <= a ? f + 1440 : f };
 }
 const hm = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return mm ? `${h}h${String(mm).padStart(2, '0')}` : `${h}h`; };
+// Meia-noite por extenso: "fecha à meia-noite" em vez de "fecha às 0h".
+const asHora = m => hm(m) === '0h' ? 'à meia-noite' : `às ${hm(m)}`;
 
 export function estadoLoja(hours = HORARIOS_PADRAO, date = new Date()) {
   const { dia, min } = agoraSP(date);
   const hoje = intervalo(hours[String(dia)]), ontem = intervalo(hours[String((dia + 6) % 7)]);
-  if (hoje && min >= hoje.a && min < hoje.f) return { aberto: true, fechaAs: hm(hoje.f), texto: `Aberto agora · fecha às ${hm(hoje.f)}` };
-  if (ontem && ontem.f > 1440 && min < ontem.f - 1440) return { aberto: true, fechaAs: hm(ontem.f), texto: `Aberto agora · fecha às ${hm(ontem.f)}` };
+  if (hoje && min >= hoje.a && min < hoje.f) return { aberto: true, fechaAs: hm(hoje.f), fechaTexto: asHora(hoje.f), texto: `Aberto agora · fecha ${asHora(hoje.f)}` };
+  if (ontem && ontem.f > 1440 && min < ontem.f - 1440) return { aberto: true, fechaAs: hm(ontem.f), fechaTexto: asHora(ontem.f), texto: `Aberto agora · fecha ${asHora(ontem.f)}` };
   for (let k = 0; k <= 7; k++) {
     const d = (dia + k) % 7, i = intervalo(hours[String(d)]);
     if (!i || (k === 0 && i.a <= min)) continue;
@@ -55,7 +57,7 @@ export function estadoLoja(hours = HORARIOS_PADRAO, date = new Date()) {
 export function textoHorarios(hours = HORARIOS_PADRAO) {
   return [1, 2, 3, 4, 5, 6, 0].map(d => {
     const h = hours[String(d)], i = intervalo(h);
-    return { dia: DIAS_LONGOS[d], texto: i ? `${hm(i.a)} às ${hm(i.f)}` : 'Fechado' };
+    return { dia: DIAS_LONGOS[d], texto: i ? `${hm(i.a)} ${asHora(i.f)}` : 'Fechado' };
   });
 }
 
@@ -95,6 +97,23 @@ export function fotoProduto(p) {
 
 export const ehKit = p => !!p.blockedReason || p.category === 'Combos';
 
+/* Fardo de latão: 12 unidades com R$ 2,00 de desconto no total do fardo (não por unidade). */
+export const FARDO = 12, DESCONTO_FARDO = 200;
+export const precoFardo = unit => unit * FARDO - DESCONTO_FARDO;
+/* Combo com energético: o cliente escolhe o sabor do Baly 2 L; o preço do combo não muda. */
+export const comboComBaly = p => p.category === 'Combos' && /baly|energ[eé]tico/i.test(`${p.name} ${p.description || ''}`);
+export const ehBaly2l = c => /^energ[eé]tico baly .+ 2 ?l$/i.test(String(c.nome || c.name || '').trim());
+export const nomeSabor = nome => String(nome || '').replace(/^energ[eé]tico\s+/i, '').replace(/\s*2\s*l$/i, '').trim() + ' 2L';
+export function saboresBaly(cards) {
+  return cards.filter(c => ehBaly2l(c)).sort((a, b) => (/tradicional/i.test(b.nome) - /tradicional/i.test(a.nome)) || a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+/* Sabor sugerido pela descrição do combo ("1 Baly Melancia 2 L"); sem correspondência, o primeiro disponível. */
+export function saborPadrao(combo, sabores) {
+  const d = semAcento(`${combo.nome} ${combo.descricao}`);
+  const ok = sabores.filter(s => s.disponivel);
+  return ok.find(s => d.includes(semAcento(nomeSabor(s.nome).replace(/^baly\s+/i, '').replace(/ 2L$/, '')))) || ok[0] || null;
+}
+
 /* Converte os documentos do PDV em cartões da vitrine. Pausados, sem preço e doses duplas
  * (que viram opção do copão) não aparecem como produtos. */
 export function montarVitrine(docs) {
@@ -110,6 +129,7 @@ export function montarVitrine(docs) {
       categoria, categoriaId: slug(categoria), preco: p.price, foto: fotoProduto(p),
       estoque: Number.isSafeInteger(p.stock) ? p.stock : null,
       disponivel: p.stock !== 0, kit: ehKit(p), vendidos: p.soldUnits || 0,
+      latao: categoria === 'Cerveja latão' && !isDoubleDose(p), baly: comboComBaly(p),
       dupla: dupla && Number.isSafeInteger(dupla.price) && dupla.price > 0 && dupla.active !== false
         ? { id: dupla.id, nome: dupla.name.trim(), preco: dupla.price, estoque: Number.isSafeInteger(dupla.stock) ? dupla.stock : null, disponivel: dupla.stock !== 0 && p.stock !== 0 } // copão esgotado vale para as duas doses
         : null,
@@ -126,11 +146,23 @@ export function categoriasDaVitrine(cards) {
     .map(c => ({ id: slug(c), nome: NOME_CATEGORIA[c] || c, original: c }));
 }
 
-/* Item do carrinho: chave "id" (produto) ou "id|dupla" (copão com dose dupla). */
+/* Item do carrinho: chave "id" (produto), "id|dupla" (copão com dose dupla),
+ * "id|fardo" (latão em fardo de 12) ou "id|sabor:<id do Baly 2 L>" (combo com o sabor escolhido). */
 export function linhaDoCarrinho(chave, cards) {
   const [id, opcao] = String(chave).split('|');
   const c = cards.find(x => x.id === id);
   if (!c) return null;
+  if (opcao === 'fardo') {
+    if (!c.latao) return null;
+    return { chave, productId: c.id, nome: `Fardo ${FARDO} un · ${c.nome}`, preco: precoFardo(c.preco), unidades: FARDO, desconto: DESCONTO_FARDO, precoUnidade: c.preco,
+      estoque: c.estoque != null ? Math.floor(c.estoque / FARDO) : null, disponivel: c.disponivel && (c.estoque == null || c.estoque >= FARDO), kit: false, foto: c.foto, card: c };
+  }
+  if (String(opcao || '').startsWith('sabor:')) {
+    const s = cards.find(x => x.id === opcao.slice(6));
+    if (!c.baly || !s || !ehBaly2l(s)) return null;
+    return { chave, productId: c.id, nome: `${c.nome} · ${nomeSabor(s.nome)}`, preco: c.preco, sabor: { productId: s.id, nome: s.nome },
+      estoque: c.estoque, disponivel: c.disponivel && s.disponivel, kit: true, foto: c.foto, card: c };
+  }
   if (opcao === 'dupla') {
     if (!c.dupla) return null;
     return { chave, productId: c.dupla.id, nome: c.dupla.nome, preco: c.dupla.preco, estoque: c.dupla.estoque, disponivel: c.dupla.disponivel, kit: false, foto: c.foto, card: c };

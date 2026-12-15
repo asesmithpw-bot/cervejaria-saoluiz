@@ -6,7 +6,8 @@ import { codigoPix, pixConfigurado } from './pix.js?v=20261215b';
 import {
   estadoLoja, textoHorarios, taxaEntrega, montarVitrine, categoriasDaVitrine, linhaDoCarrinho, brl, codigoPedido,
   semAcento, telefoneValido, bairrosDaLoja, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
-} from './regras.js?v=20261215';
+  saboresBaly, saborPadrao, nomeSabor, precoFardo, FARDO, DESCONTO_FARDO,
+} from './regras.js?v=20261216';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,7 +36,7 @@ function pintarHorario() {
   for (const el of document.querySelectorAll('.statusLoja')) {
     el.classList.toggle('aberto', e.aberto && !pausado);
     el.classList.toggle('fechado', !e.aberto || pausado);
-    const curto = !e.aberto ? `Fechado${e.proxima ? ` · abre ${e.proxima.quando === 'hoje' ? '' : e.proxima.quando + ' '}às ${e.proxima.hora}` : ''}` : `Aberto · fecha às ${e.fechaAs}`;
+    const curto = !e.aberto ? `Fechado${e.proxima ? ` · abre ${e.proxima.quando === 'hoje' ? '' : e.proxima.quando + ' '}às ${e.proxima.hora}` : ''}` : `Aberto · fecha ${e.fechaTexto || 'às ' + e.fechaAs}`;
     el.innerHTML = `<i aria-hidden="true"></i>${esc(pausado ? (el.dataset.curto != null ? 'Pedidos pausados' : 'Pedidos online pausados no momento') : el.dataset.curto != null ? curto : e.texto)}`;
   }
   $('horarios').innerHTML = textoHorarios(loja.hours).map(h => `<div><span>${esc(h.dia)}</span><b>${esc(h.texto)}</b></div>`).join('');
@@ -49,13 +50,24 @@ setInterval(pintarHorario, 30000);
 const ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v5c0 1 2 2 2 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V11c0-2 2-3 2-4z"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const qtdNoCarrinho = id => Object.entries(carrinho).filter(([k]) => k.split('|')[0] === id).reduce((t, [, q]) => t + q, 0);
-const maxQtd = l => l.estoque != null ? Math.max(0, l.estoque) : 99;
+/* Unidades e fardos da mesma cerveja dividem o mesmo saldo. */
+function maxQtd(l) {
+  const c = l.card;
+  if (!c || c.estoque == null || !(c.latao)) return l.estoque != null ? Math.max(0, l.estoque) : 99;
+  const usado = Object.entries(carrinho).filter(([k]) => k.split('|')[0] === c.id && k !== l.chave)
+    .reduce((t, [k, q]) => t + q * (k.endsWith('|fardo') ? FARDO : 1), 0);
+  return Math.max(0, Math.floor((c.estoque - usado) / (l.unidades || 1)));
+}
 
 function compra(c) {
   if (!c.disponivel && !(c.dupla && c.dupla.disponivel)) return '<div class="compra"><button class="add" disabled>Esgotado</button></div>';
   if (c.dupla) {
     const q = qtdNoCarrinho(c.id);
     return `<div class="compra"><button class="gold add" data-opcoes="${esc(c.id)}">${PLUS}${q ? `Escolher · ${q} no carrinho` : 'Escolher dose'}</button></div>`;
+  }
+  if (c.latao || (c.baly && saboresBaly(cards).length)) {
+    const q = qtdNoCarrinho(c.id);
+    return `<div class="compra"><button class="gold add" data-opcoes="${esc(c.id)}" aria-label="Adicionar ${esc(c.nome)}">${PLUS}${q ? `Adicionar · ${q} no carrinho` : 'Adicionar'}</button></div>`;
   }
   const q = carrinho[c.id] || 0, nome = esc(c.nome);
   if (!q) return `<div class="compra"><button class="gold add" data-add="${esc(c.id)}" aria-label="Adicionar ${nome} ao carrinho">${PLUS}Adicionar</button></div>`;
@@ -105,8 +117,12 @@ function vitrine() {
 
 /* ---------- detalhe e escolha de dose ---------- */
 function abrirProduto(c, escolher = false) {
+  const sabores = c.baly ? saboresBaly(cards) : [];
   let opcao = c.dupla && !c.disponivel ? 'dupla' : 'normal', qtd = 1;
-  const linha = () => linhaDoCarrinho(opcao === 'dupla' ? c.id + '|dupla' : c.id, cards);
+  if (sabores.length) opcao = 'sabor:' + (saborPadrao(c, sabores)?.id || sabores[0].id);
+  const chave = () => opcao === 'normal' ? c.id : `${c.id}|${opcao}`;
+  const linha = () => linhaDoCarrinho(chave(), cards);
+  const fardoOk = () => linhaDoCarrinho(c.id + '|fardo', cards);
   const pintar = () => {
     const l = linha(), off = !l?.disponivel;
     $('modalC').innerHTML = `${c.foto ? `<img src="${esc(c.foto)}" alt="${esc(c.nome)}">` : ''}
@@ -115,9 +131,16 @@ function abrirProduto(c, escolher = false) {
       ${c.dupla ? `<fieldset class="doses"><legend>Escolha a dose</legend>
         <label><input type="radio" name="dose" value="normal" ${opcao === 'normal' ? 'checked' : ''} ${c.disponivel ? '' : 'disabled'}><span>Dose normal</span><b>${brl(c.preco)}</b></label>
         <label><input type="radio" name="dose" value="dupla" ${opcao === 'dupla' ? 'checked' : ''} ${c.dupla.disponivel ? '' : 'disabled'}><span>Dose dupla</span><b>${brl(c.dupla.preco)}</b></label></fieldset>` : ''}
+      ${c.latao ? (() => { const fl = fardoOk(), okF = fl && fl.disponivel && maxQtd(fl) > 0; return `<fieldset class="doses"><legend>Como você quer?</legend>
+        <label><input type="radio" name="dose" value="normal" ${opcao === 'normal' ? 'checked' : ''} ${c.disponivel ? '' : 'disabled'}><span>1 unidade</span><b>${brl(c.preco)}</b></label>
+        <label><input type="radio" name="dose" value="fardo" ${opcao === 'fardo' ? 'checked' : ''} ${okF ? '' : 'disabled'}><span>Fardo com ${FARDO} unidades<small class="fardoInfo">${okF ? `${FARDO} × ${brl(c.preco)} = ${brl(c.preco * FARDO)} · <em>– ${brl(DESCONTO_FARDO)} no fardo</em>` : 'Sem estoque para fardo no momento'}</small></span><b>${brl(precoFardo(c.preco))}</b></label></fieldset>`; })() : ''}
+      ${sabores.length ? `<fieldset class="doses sabores"><legend>Qual sabor do seu energético?</legend>
+        ${sabores.map(sb => `<label><input type="radio" name="dose" value="sabor:${esc(sb.id)}" ${opcao === 'sabor:' + sb.id ? 'checked' : ''} ${sb.disponivel ? '' : 'disabled'}><span>${esc(nomeSabor(sb.nome))}</span><b>${sb.disponivel ? 'Incluso' : 'Esgotado'}</b></label>`).join('')}
+        <p class="small">O preço do combo não muda com o sabor.</p></fieldset>` : ''}
       <div class="mCompra">${off ? '<span class="selo off" style="position:static">Esgotado</span>' : `
         <div class="qtd on" role="group" aria-label="Quantidade"><button data-mq="-1" aria-label="Diminuir" ${qtd <= 1 ? 'disabled' : ''}>−</button><output>${qtd}</output><button data-mq="1" aria-label="Aumentar" ${qtd + (carrinho[l.chave] || 0) >= maxQtd(l) ? 'disabled' : ''}>+</button></div>
-        <button class="gold" id="mAdd">Adicionar · ${brl(l.preco * qtd)}</button>`}</div>`;
+        <button class="gold" id="mAdd">Adicionar · ${brl(l.preco * qtd)}</button>`}</div>
+      ${l?.unidades ? `<p class="small fardoResumo">${qtd} fardo${qtd > 1 ? 's' : ''} = ${qtd * FARDO} unidades · desconto de ${brl(DESCONTO_FARDO * qtd)}</p>` : ''}`;
     $('mFechar').addEventListener('click', () => $('modal').close());
     $('mAdd')?.addEventListener('click', () => { mudar(l.chave, qtd); $('modal').close(); });
   };
@@ -198,7 +221,7 @@ function resumo() {
   $('itens').innerHTML = n ? ls.map(l => `
     <div class="item">
       <img src="${esc(l.foto || 'img/logo.png')}" alt="">
-      <div><b>${esc(l.nome)}</b><div class="small">${brl(l.preco)} cada${l.disponivel ? '' : ' · <span class="alerta">esgotado</span>'}</div>
+      <div><b>${esc(l.nome)}</b><div class="small">${l.unidades ? `${FARDO} un × ${brl(l.precoUnidade)} – ${brl(l.desconto)} = ${brl(l.preco)} cada fardo` : `${brl(l.preco)} cada`}${l.disponivel ? '' : ' · <span class="alerta">esgotado</span>'}</div>${l.unidades && l.qtd ? `<div class="small fardoInfo">${l.qtd * FARDO} unidades · desconto <em>– ${brl(l.desconto * l.qtd)}</em></div>` : ''}
         <div class="qtd"><button data-car="-1" data-chave="${esc(l.chave)}" aria-label="${l.qtd === 1 ? 'Remover' : 'Diminuir'}">${l.qtd === 1 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>' : '−'}</button><output>${l.qtd}</output><button data-car="1" data-chave="${esc(l.chave)}" aria-label="Aumentar" ${l.qtd >= maxQtd(l) ? 'disabled' : ''}>+</button></div></div>
       <b>${brl(l.preco * l.qtd)}</b>
     </div>`).join('') : '<div class="vazio" style="margin-top:14px"><b>Seu carrinho está vazio</b>Escolha seus produtos para montar o pedido.</div>';
@@ -333,7 +356,9 @@ async function gravarPedido() {
     delivery: modo !== 'entrega' ? { distanceM: null, fee: 0 } : b ? { distanceM: null, fee: b.taxa, district: b.id } : { distanceM: rota.distanciaM, fee: rota.taxa },
     payment: pag, changeFor: pag === 'Dinheiro' && $('fTroco').value.trim() ? centavos($('fTroco').value) : null,
     note: $('fObs').value.trim().slice(0, 300),
-    items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, ...(l.kit ? { kit: l.kit } : {}) })),
+    items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, ...(l.kit ? { kit: l.kit } : {}),
+      ...(l.sabor ? { flavor: { productId: l.sabor.productId, name: l.sabor.nome.slice(0, 120) } } : {}),
+      ...(l.unidades ? { pack: l.unidades, packDiscount: l.desconto, unitBase: l.precoUnidade } : {}) })),
     subtotal: t.sub, total: t.tot,
   };
   if (!jaFoi) await Promise.race([fs.setDoc(docRef, pedido), new Promise((_, n) => setTimeout(() => n(Object.assign(Error('timeout'), { code: 'timeout' })), 15000))]);
