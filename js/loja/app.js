@@ -415,12 +415,14 @@ function acompanhar(id, code, pagouPix = false) {
   $('acompWhats').href = linkWhats(oi);
   $('acompWhats').textContent = pagouPix ? 'Enviar comprovante do Pix no WhatsApp' : 'Falar com a loja no WhatsApp';
   $('pedidoStatus').textContent = 'Enviando…'; $('pedidoDet').textContent = '';
+  $('pedidoStatus').dataset.st = 'wait';
   $('acomp').showModal();
   const ouvir = () => {
     pararAcomp = fs.onSnapshot(fs.doc(db, 'onlineOrders', id), s => {
       if (!s.exists()) return;
       const p = s.data(), [t, d] = STATUS[p.status] || ['', ''];
       $('pedidoStatus').textContent = t;
+      $('pedidoStatus').dataset.st = p.status === 'canceled' ? 'bad' : p.status === 'new' ? 'wait' : 'ok';
       $('pedidoDet').textContent = p.status === 'canceled' ? (p.cancelReason ? `Motivo: ${p.cancelReason}` : 'Fale com a loja para saber mais.') : d;
       $('pedidoResumo').innerHTML = `${p.items.map(i => `<div><span>${i.qty}x ${esc(i.name)}</span><b>${brl(i.unitPrice * i.qty)}</b></div>`).join('')}
         ${p.delivery.fee ? `<div><span>Entrega</span><b>${brl(p.delivery.fee)}</b></div>` : ''}<div class="t"><span>Total · ${esc(p.payment)}</span><b>${brl(p.total)}</b></div>`;

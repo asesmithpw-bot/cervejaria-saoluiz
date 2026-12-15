@@ -258,3 +258,10 @@ footer .credito img{width:230px;max-width:80%;height:auto;aspect-ratio:480/128}
 .pixQr svg{width:100%;height:auto}
 .pixPassos{margin:0;padding-left:20px;display:grid;gap:4px}
 .acompWhats{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;margin:12px 0 4px}
+.pedidoStatus{display:flex;align-items:center;gap:10px}
+.pedidoStatus[data-st]::before{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-family:system-ui,sans-serif;font-size:20px;font-weight:900;line-height:1}
+.pedidoStatus[data-st=wait]::before{content:"…";color:#111;background:var(--gold2)}
+.pedidoStatus[data-st=ok]{color:#4ade80}
+.pedidoStatus[data-st=ok]::before{content:"✓";color:#06210f;background:#4ade80}
+.pedidoStatus[data-st=bad]{color:#f87171}
+.pedidoStatus[data-st=bad]::before{content:"✕";color:#fff;background:#dc2626}
