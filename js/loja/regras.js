@@ -126,7 +126,8 @@ export const nomeEnergetico = nome => String(nome || '').replace(/^energ[eé]tic
 /* Converte os documentos do PDV em cartões da vitrine. Pausados, sem preço e doses duplas
  * (que viram opção do copão) não aparecem como produtos. */
 export function montarVitrine(docs) {
-  const ativos = docs.filter(p => p.active !== false && p.name);
+  // Produto marcado como "não exibir na loja virtual" fica só no PDV.
+  const ativos = docs.filter(p => p.active !== false && p.showOnSite !== false && p.name);
   const cards = [];
   for (const p of ativos) {
     if (isDoubleDose(p)) continue;

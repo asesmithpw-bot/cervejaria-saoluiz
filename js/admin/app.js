@@ -2,8 +2,8 @@
  * configurações da loja só para o administrador. Tudo grava no banco do PDV e as regras
  * do Firestore conferem as permissões no servidor. */
 import { db, auth, fs, fa } from '../loja/firebase.js';
-import { criarPdv } from './pdv.js?v=20261215';
-import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja } from '../loja/regras.js?v=20261215';
+import { criarPdv } from './pdv.js?v=20261218';
+import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja } from '../loja/regras.js?v=20261218';
 import { isDoubleDose, doubleDoseFor } from '../pdv/double-dose.js';
 import { normalizarChavePix, tipoChavePix, textoPix } from '../loja/pix.js?v=20261215b';
 
@@ -75,11 +75,27 @@ function trocarAba(a) {
   if (a === 'loja') pintarLoja();
 }
 
+/* Indicador de integração: verde = confirmado pelo servidor, amarelo = gravação ou leitura pendente, vermelho = sem conexão. */
+const sinc = { cache: true, pendente: false, erro: false, hora: null };
+function pintarSinc() {
+  const e = $('sinc'); if (!e) return;
+  const st = !navigator.onLine || sinc.erro ? 'vermelho' : sinc.pendente || sinc.cache ? 'amarelo' : 'verde';
+  const txt = st === 'verde' ? 'PDV e loja sincronizados' : st === 'amarelo' ? 'Atualização pendente' : 'Falha de comunicação';
+  const hora = sinc.hora ? sinc.hora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—';
+  e.className = 'sinc sinc-' + st; e.hidden = false;
+  e.innerHTML = '<i aria-hidden="true"></i>' + esc(txt) + ' · ' + esc(hora);
+  e.title = txt + '. Última sincronização confirmada: ' + hora;
+}
+addEventListener('online', pintarSinc); addEventListener('offline', pintarSinc);
 function iniciarDados() {
-  paradas.push(fs.onSnapshot(fs.collection(db, 'products'), s => {
+  paradas.push(fs.onSnapshot(fs.collection(db, 'products'), { includeMetadataChanges: true }, s => {
+    sinc.cache = s.metadata.fromCache; sinc.pendente = s.metadata.hasPendingWrites; sinc.erro = false;
+    if (!s.metadata.fromCache && !s.metadata.hasPendingWrites) sinc.hora = new Date();
+    pintarSinc();
+    if (!s.docChanges().length && produtos.length) return;
     produtos = s.docs.map(d => ({ id: d.id, ...d.data() }));
     pintarProdutos(); pintarPedidos();
-  }, e => toast('Erro ao ler produtos: ' + e.message)));
+  }, e => { sinc.erro = true; pintarSinc(); toast('Erro ao ler produtos: ' + e.message); }));
   paradas.push(fs.onSnapshot(fs.doc(db, 'storefront', 'config'), s => {
     loja = s.exists() ? s.data() : null;
     pintarProdutos(); if (aba === 'loja' && !$('fLoja').dataset.editando) pintarLoja();
@@ -171,6 +187,8 @@ function estadoProduto(p) {
   if (!fotoProduto(p)) t.push(['semfoto', 'Sem foto']);
   if (destaques().includes(p.id)) t.push(['destaque', 'Destaque']);
   if (p.blockedReason) t.push(['kit', 'Kit: avulso no PDV']);
+  if (p.showOnSite === false) t.push(['canal', 'Só no PDV']);
+  if (p.showOnPdv === false) t.push(['canal', 'Só na loja']);
   return t;
 }
 function pintarProdutos() {
@@ -210,11 +228,15 @@ function abrirProduto(p) {
       <button type="button" id="pSemFoto" class="${f ? '' : 'hide'}">Remover foto</button><p class="small" id="pFotoInfo">A foto é reduzida automaticamente para carregar rápido no celular.</p></div></div>
     <label>Nome<input id="pNome" maxlength="120" value="${esc(p.name)}" required></label>
     <label>Descrição<textarea id="pDesc" rows="2" maxlength="1200">${esc(p.description || '')}</textarea></label>
+    <div class="dupla"><label>Marca<input id="pMarca" maxlength="80" value="${esc(p.brand || '')}"></label><label>Código de barras<input id="pCod" maxlength="80" autocomplete="off" spellcheck="false" value="${esc(p.barcode || '')}"></label></div>
     <div class="dupla"><label>Categoria<input id="pCat" list="listaCats" maxlength="80" value="${esc(p.category)}" required></label><label>Volume<input id="pVol" maxlength="50" value="${esc(p.volume || '')}"></label></div>
     <datalist id="listaCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
     <div class="dupla"><label>Preço (R$)<input id="pPreco" inputmode="decimal" value="${reais(p.price)}" placeholder="0,00"></label>
       ${ehCopao || novo ? `<label>Dose dupla (R$)<input id="pDupla" inputmode="decimal" value="${reais(dupla?.price)}" placeholder="${ehCopao ? 'sem dose dupla' : 'só para copão'}"></label>` : '<span></span>'}</div>
     <label class="chk"><input type="checkbox" id="pAtivo" ${p.active !== false ? 'checked' : ''}> Ativo (desmarque para pausar: some da loja e do PDV)</label>
+    <fieldset class="canais"><legend>Onde vender</legend>
+      <label class="chk"><input type="checkbox" id="pNoPdv" ${p.showOnPdv === false ? '' : 'checked'}> Exibir no PDV</label>
+      <label class="chk"><input type="checkbox" id="pNaLoja" ${p.showOnSite === false ? '' : 'checked'}> Exibir na loja virtual</label></fieldset>
     <label class="chk"><input type="checkbox" id="pDest" ${dest ? 'checked' : ''}> Mostrar em Destaques na loja</label>
     ${p.blockedReason ? `<p class="small">Kit/pack: no PDV entra como venda avulsa (${esc(p.blockedReason)})</p>` : ''}
     <fieldset class="estoque"><legend>Estoque</legend>${novo ? `<label>Estoque inicial (deixe vazio para não controlar)<input id="pEstIni" inputmode="numeric"></label>` :
@@ -260,11 +282,12 @@ function abrirProduto(p) {
     const preco = centavos($('pPreco').value);
     if (preco === 0) throw Error('O preço deve ser maior que zero.');
     const id = novo ? `loja-${slug(nome)}-${Math.random().toString(36).slice(2, 6)}` : p.id;
-    const dados = { id, name: nome, category: categoria, price: preco, description: $('pDesc').value.trim(), volume: $('pVol').value.trim(), active: $('pAtivo').checked };
+    const dados = { id, name: nome, category: categoria, price: preco, description: $('pDesc').value.trim(), volume: $('pVol').value.trim(), active: $('pAtivo').checked,
+      brand: $('pMarca').value.trim(), barcode: $('pCod').value.trim(), showOnPdv: $('pNoPdv').checked, showOnSite: $('pNaLoja').checked };
     if (fotoNova !== undefined) dados.photoData = fotoNova;
     if (novo) { const ini = $('pEstIni').value.trim(); if (ini) dados.stock = ini; }
     if (!cats.includes(categoria)) await pdv.salvarCategoria(categoria);
-    await pdv.salvarProduto(dados, { criando: novo });
+    await pdv.salvarProduto(dados, { criando: novo, esperado: novo ? undefined : p.updatedAt?.toMillis?.() });
     const duplaTxt = $('pDupla')?.value.trim();
     if (duplaTxt && categoria === 'Copão') {
       const base = { ...p, ...dados, photoPath: p.photoPath || '' };

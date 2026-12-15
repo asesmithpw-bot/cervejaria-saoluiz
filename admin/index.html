@@ -9,12 +9,13 @@
 <link rel="icon" href="../img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="../css/loja.css?v=20261215b">
-<link rel="stylesheet" href="../css/admin.css?v=20261215c">
+<link rel="stylesheet" href="../css/admin.css?v=20261218">
 </head>
 <body class="painel">
 <header id="topo" class="pTopo">
   <div class="wrap bar">
     <a class="marca" id="linkLoja" href="../" aria-label="Abrir a loja"><script>if (/^admin-/.test(location.hostname)) document.getElementById('linkLoja').href = 'https://' + location.hostname.replace(/^admin-/, '') + '/';</script><img src="../img/logo.png" alt="" width="36" height="36"><span><b>Painel</b><small>Cervejaria São Luiz</small></span></a>
+    <span id="sinc" class="sinc" role="status" aria-live="polite" hidden></span>
     <span id="quem" class="small"></span>
     <button id="sair" class="hide">Sair</button>
   </div>
@@ -95,6 +96,6 @@
 
 <dialog id="dProd"><form class="m" id="fProd" method="dialog" novalidate></form></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="../js/admin/app.js?v=20261215c"></script>
+<script type="module" src="../js/admin/app.js?v=20261218"></script>
 </body>
 </html>

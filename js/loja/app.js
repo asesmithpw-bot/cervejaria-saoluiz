@@ -8,7 +8,7 @@ import {
   semAcento, telefoneValido, bairrosDaLoja, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
   saboresBaly, saborPadrao, nomeSabor, precoFardo, FARDO, DESCONTO_FARDO,
   energeticosCopao, gelosCopao, nomeEnergetico,
-} from './regras.js?v=20261217';
+} from './regras.js?v=20261218';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

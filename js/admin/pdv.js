@@ -12,14 +12,25 @@ export function criarPdv({ fs, db, uid, online = () => globalThis.navigator?.onL
   const novoId = () => crypto.randomUUID();
 
   /* ---------- produtos (saveProduct do PDV, sem mexer no código de barras) ---------- */
-  const CAMPOS = ['name', 'price', 'category', 'active', 'variablePrice', 'description', 'photoPath', 'photoData', 'photoRemoved', 'brand', 'volume', 'measure', 'minStock', 'quantity', 'complements', 'source', 'reviewNote', 'priceOptions', 'blockedReason'];
-  async function salvarProduto(p, { criando = false } = {}) {
+  const CAMPOS = ['name', 'price', 'category', 'active', 'variablePrice', 'description', 'photoPath', 'photoData', 'photoRemoved', 'brand', 'volume', 'measure', 'minStock', 'quantity', 'complements', 'source', 'reviewNote', 'priceOptions', 'blockedReason', 'showOnPdv', 'showOnSite'];
+  async function salvarProduto(p, { criando = false, esperado } = {}) {
     exigirOnline();
     const productRef = ref('products', p.id);
     await fs.runTransaction(db, async tx => {
       const existing = await tx.get(productRef), previous = existing.data();
       if (criando && existing.exists()) throw Error('Já existe um produto com esse código.');
       if (!criando && !existing.exists()) throw Error('Produto não encontrado.');
+      // Edição simultânea: se outra tela (PDV ou painel) salvou depois que este formulário abriu, não sobrescreve.
+      if (esperado != null && previous?.updatedAt?.toMillis?.() !== esperado)
+        throw Error('Este produto foi alterado em outra tela enquanto você editava. Feche e abra de novo para ver a versão atual.');
+      // Código de barras: mesma reserva única do PDV (barcodeClaims).
+      const barcode = p.barcode === undefined ? (previous?.barcode ?? '') : String(p.barcode ?? '').trim();
+      if (barcode && !/^[A-Za-z0-9._-]{1,80}$/.test(barcode)) throw Error('Código de barras inválido. Use até 80 caracteres, sem espaços.');
+      const antigo = previous?.barcode || '', mudou = antigo !== barcode;
+      const claimRef = mudou && barcode ? ref('barcodeClaims', 'b-' + barcode) : null;
+      const antigoRef = mudou && /^[A-Za-z0-9._-]{1,80}$/.test(antigo) ? ref('barcodeClaims', 'b-' + antigo) : null;
+      const claim = claimRef ? await tx.get(claimRef) : null, claimAntigo = antigoRef ? await tx.get(antigoRef) : null;
+      if (claim?.exists() && claim.data().productId !== p.id) throw Error('Esse código de barras já pertence a outro produto.');
       const value = {};
       for (const k of CAMPOS) if (p[k] !== undefined) value[k] = p[k];
       if (Object.hasOwn(p, 'photoData')) {
@@ -31,7 +42,9 @@ export function criarPdv({ fs, db, uid, online = () => globalThis.navigator?.onL
       if (!previous) Object.assign(value, { active: p.active ?? true, variablePrice: p.variablePrice ?? false });
       if (draft.category === 'Combos' && !draft.blockedReason) value.blockedReason = 'Vínculo dos componentes do kit ainda pendente.';
       if (!previous && p.stock != null) value.stock = stockQuantity(p.stock);
-      value.barcode = previous?.barcode ?? '';
+      value.barcode = barcode;
+      if (claimAntigo?.data()?.productId === p.id) tx.delete(antigoRef);
+      if (claimRef && !claim?.exists()) tx.set(claimRef, { productId: p.id, barcode, ...stamp() });
       Object.assign(value, stamp());
       if (previous) tx.update(productRef, value); else tx.set(productRef, value);
       tx.set(ref('audit', novoId()), { entity: 'products', entityId: p.id, value: { ...previous, ...value }, actor: uid(), at: fs.serverTimestamp() });
