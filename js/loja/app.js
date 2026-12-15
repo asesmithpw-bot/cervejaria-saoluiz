@@ -211,7 +211,8 @@ function resumo() {
   $('lTroco').classList.toggle('hide', pag !== 'Dinheiro');
   $('lBairroSel').classList.toggle('hide', !porBairro);
   $('lBairroTxt').classList.toggle('hide', porBairro && !outro);
-  const semMapa = false;
+  // Sem taxa definida (bairro fora da lista): o banco não aceita o pedido; só nesse caso a loja combina pelo WhatsApp.
+  const semMapa = modo === 'entrega' && t.ent == null;
   $('entregaManual').classList.toggle('hide', !semMapa);
   $('manualTxt').innerHTML = outro
     ? 'Seu bairro ainda não está na nossa lista. Envie o pedido pelo WhatsApp que a loja confirma a entrega e a taxa.'
@@ -224,7 +225,7 @@ function resumo() {
   $('bloqueio').textContent = bloqueio;
   $('enviar').disabled = !!bloqueio || enviando || semMapa;
   const valor = brl(t.tot) + (modo === 'entrega' && t.ent == null ? ' + entrega' : '');
-  $('enviar').textContent = vaiPix() ? `Pagar com Pix · ${valor}` : `Enviar pedido no WhatsApp · ${valor}`;
+  $('enviar').textContent = enviando ? 'Enviando pedido…' : semMapa ? (outro ? 'Para esse bairro, combine pelo WhatsApp' : 'Escolha o bairro da entrega') : vaiPix() ? `Fazer pedido e pagar com Pix · ${valor}` : `Fazer pedido · ${valor}`;
   $('lnkWhats').href = `https://wa.me/${WHATS}?text=${encodeURIComponent(textoWhatsApp())}`;
   salvar();
 }
@@ -298,8 +299,9 @@ function validar() {
 }
 function centavos(v) { const s = String(v).replace(/[R$\s]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'); if (!/^\d+(\.\d{1,2})?$/.test(s)) return null; return Math.round(+s * 100); }
 
-/* Pedido pelo site: monta a mensagem e manda para o WhatsApp da loja.
-   Pix com chave cadastrada no painel: antes mostra o QR Code com o valor; o cliente paga e envia o comprovante. */
+/* Pedido pelo site: vai direto para o PDV da loja (coleção onlineOrders), que avisa a equipe e abre a comanda ao aceitar.
+   O cliente acompanha a situação pela tela "Acompanhar pedido"; o WhatsApp fica só para falar com a loja sobre o pedido.
+   Pix com chave cadastrada no painel: depois de gravar, mostra o QR Code com o valor. */
 const totalConhecido = () => !(modo === 'entrega' && totais().ent == null);
 const vaiPix = () => pag === 'Pix' && pixConfigurado(loja.pix) && totalConhecido();
 const linkWhats = texto => `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`;
@@ -313,37 +315,71 @@ function concluirPedido() {
   fecharCarrinho(); vitrine(); resumo();
 }
 
-let pixAtual = null;
+let pixAtual = null, pendente = null;
+/* Grava o pedido. O id e o código ficam guardados até dar certo: tentar de novo após uma falha não duplica o pedido. */
+async function gravarPedido() {
+  if (!auth.currentUser) await fa.signInAnonymously(auth);
+  const assinatura = JSON.stringify([carrinho, modo, pag, $('fBairroSel').value, $('fRua').value, $('fNum').value, $('fNome').value, $('fTel').value, $('fObs').value, $('fTroco').value]);
+  if (!pendente || pendente.assinatura !== assinatura) pendente = { id: crypto.randomUUID(), code: codigoPedido(), assinatura };
+  const { id, code } = pendente, docRef = fs.doc(db, 'onlineOrders', id);
+  const jaFoi = await fs.getDoc(docRef).then(s => s.exists(), () => false);
+  const t = totais(), e = endereco(), b = modo === 'entrega' ? bairroEscolhido() : null;
+  const pedido = {
+    code, customerUid: auth.currentUser.uid, status: 'new',
+    createdAt: fs.serverTimestamp(), statusAt: fs.serverTimestamp(),
+    customer: { name: $('fNome').value.trim().slice(0, 80), phone: $('fTel').value.replace(/[^\d+]/g, '').slice(0, 20) },
+    mode: modo,
+    address: modo === 'entrega' ? { street: e.rua.slice(0, 120), number: e.numero.slice(0, 20), district: (b ? b.nome : e.bairro).slice(0, 80), complement: e.complemento.slice(0, 80), reference: e.referencia.slice(0, 120), formatted: `${e.rua}, ${e.numero} - ${b ? b.nome : e.bairro}, Passo Fundo - RS`.slice(0, 200), lat: rota?.lat ?? 0, lng: rota?.lng ?? 0 } : null,
+    delivery: modo !== 'entrega' ? { distanceM: null, fee: 0 } : b ? { distanceM: null, fee: b.taxa, district: b.id } : { distanceM: rota.distanciaM, fee: rota.taxa },
+    payment: pag, changeFor: pag === 'Dinheiro' && $('fTroco').value.trim() ? centavos($('fTroco').value) : null,
+    note: $('fObs').value.trim().slice(0, 300),
+    items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, ...(l.kit ? { kit: l.kit } : {}) })),
+    subtotal: t.sub, total: t.tot,
+  };
+  if (!jaFoi) await Promise.race([fs.setDoc(docRef, pedido), new Promise((_, n) => setTimeout(() => n(Object.assign(Error('timeout'), { code: 'timeout' })), 15000))]);
+  try { localStorage.setItem(ULTIMO, JSON.stringify({ id, code, at: Date.now() })); } catch {}
+  pendente = null;
+  return { id, code, total: t.tot };
+}
 $('enviar').addEventListener('click', async () => {
-  const msg = validar(); $('erro').textContent = msg; if (msg) return;
-  const code = codigoPedido(), texto = textoWhatsApp(code);
-  if (!vaiPix()) { abrirWhats(texto); concluirPedido(); return; }
-  const t = totais();
+  const msg = validar(); $('erro').textContent = msg; if (msg || enviando) return;
+  enviando = true; resumo();
+  const comPix = vaiPix();
   try {
-    const pix = codigoPix({ chave: loja.pix.key, nome: loja.pix.name, cidade: loja.pix.city, centavos: t.tot, txid: code });
+    const p = await gravarPedido();
+    concluirPedido();
+    if (comPix) await mostrarPix(p); else acompanhar(p.id, p.code);
+  } catch (err) {
+    console.error(err);
+    $('erro').textContent = err?.code === 'permission-denied'
+      ? 'O pedido não foi aceito. Confira o horário de funcionamento e os dados, atualize a página e tente de novo.'
+      : 'Não conseguimos enviar o pedido. Confira sua internet e toque em “Fazer pedido” de novo (não duplica).';
+  }
+  enviando = false; resumo();
+});
+async function mostrarPix(p) {
+  try {
+    const pix = codigoPix({ chave: loja.pix.key, nome: loja.pix.name, cidade: loja.pix.city, centavos: p.total, txid: p.code });
     const { default: QR } = await import('../vendor/qrcode.js');
     $('pixQr').innerHTML = await QR.toString(pix, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' });
-    pixAtual = { pix, texto };
-    $('pixCodigo').textContent = code; $('pixTotal').textContent = brl(t.tot);
+    pixAtual = { pix, ...p };
+    $('pixCodigo').textContent = p.code; $('pixTotal').textContent = brl(p.total);
     $('pixRecebedor').textContent = `Recebedor: ${loja.pix.name} · confira o nome no app do banco antes de pagar.`;
     $('pixCopiar').textContent = 'Copiar código Pix (copia e cola)';
     $('pixDlg').showModal();
-  } catch (err) {
-    console.error(err);
-    abrirWhats(texto); concluirPedido();
-  }
-});
+  } catch (err) { console.error(err); acompanhar(p.id, p.code); }
+}
 $('pixCopiar').addEventListener('click', async () => {
   if (!pixAtual) return;
   try { await navigator.clipboard.writeText(pixAtual.pix); $('pixCopiar').textContent = 'Código copiado ✓ Cole no app do banco'; }
   catch { prompt('Copie o código Pix:', pixAtual.pix); }
 });
+/* "Já paguei": o pedido já está na loja; abre o acompanhamento (de lá dá para mandar o comprovante no WhatsApp). */
 $('pixEnviar').addEventListener('click', () => {
   if (!pixAtual) return;
-  abrirWhats(pixAtual.texto + '\n\n✅ *Paguei pelo Pix.* Segue o comprovante:');
-  pixAtual = null; $('pixDlg').close(); concluirPedido();
+  const { id, code } = pixAtual; pixAtual = null; $('pixDlg').close(); acompanhar(id, code, true);
 });
-$('pixFechar').addEventListener('click', () => { pixAtual = null; $('pixDlg').close(); });
+$('pixFechar').addEventListener('click', () => { const p = pixAtual; pixAtual = null; $('pixDlg').close(); if (p) acompanhar(p.id, p.code); });
 
 function textoWhatsApp(code) {
   const ls = linhas(), t = totais(), e = endereco(), b = modo === 'entrega' ? bairroEscolhido() : null;
@@ -372,9 +408,12 @@ const STATUS = {
   canceled: ['Pedido cancelado', ''],
 };
 let pararAcomp = null;
-function acompanhar(id, code) {
+function acompanhar(id, code, pagouPix = false) {
   pararAcomp?.();
   $('pedidoCodigo').textContent = code;
+  const oi = pagouPix ? `Olá! Fiz o pedido ${code} pelo site e paguei pelo Pix. Segue o comprovante:` : `Olá! Quero acompanhar o meu pedido ${code} feito pelo site.`;
+  $('acompWhats').href = linkWhats(oi);
+  $('acompWhats').textContent = pagouPix ? 'Enviar comprovante do Pix no WhatsApp' : 'Falar com a loja no WhatsApp';
   $('pedidoStatus').textContent = 'Enviando…'; $('pedidoDet').textContent = '';
   $('acomp').showModal();
   const ouvir = () => {

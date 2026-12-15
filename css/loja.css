@@ -257,3 +257,4 @@ footer .credito img{width:230px;max-width:80%;height:auto;aspect-ratio:480/128}
 .pixQr{background:#fff;border-radius:14px;padding:10px;width:min(100%,280px);justify-self:center;line-height:0}
 .pixQr svg{width:100%;height:auto}
 .pixPassos{margin:0;padding-left:20px;display:grid;gap:4px}
+.acompWhats{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none;font-weight:700;margin:12px 0 4px}
