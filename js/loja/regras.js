@@ -61,13 +61,40 @@ export function textoHorarios(hours = HORARIOS_PADRAO) {
   });
 }
 
-/* Taxa em centavos para uma distância por ruas em metros. Mesma conta das regras do Firestore. */
-export function taxaEntrega(distM, cfg = ENTREGA_PADRAO) {
+/* Taxa em centavos para uma distância por ruas em metros. Mesma conta das regras do Firestore.
+ * Com tabela por km (cfg.tiers: centavos de 1 km, 2 km, …; km quebrado conta o km de cima) ela vale no lugar
+ * da conta base + por km. Com cfg.freeAbove > 0, pedido com subtotal a partir desse valor não paga entrega. */
+export function taxaEntrega(distM, cfg = ENTREGA_PADRAO, subtotal = 0) {
   if (!Number.isSafeInteger(distM) || distM <= 0) throw Error('Distância inválida');
   if (distM > cfg.maxKm * 1000) return null;
+  if (teleGratis(cfg, subtotal)) return 0;
+  if (Array.isArray(cfg.tiers) && cfg.tiers.length) {
+    const v = cfg.tiers[Math.ceil(distM / 1000) - 1];
+    return Number.isSafeInteger(v) && v >= 0 ? v : null;
+  }
   const base = cfg.baseKm * 1000;
   return distM <= base ? cfg.baseFee : cfg.baseFee + cfg.perKm * Math.ceil((distM - base) / 1000);
 }
+
+export const teleGratis = (cfg, subtotal) => Number.isSafeInteger(cfg?.freeAbove) && cfg.freeAbove > 0 && subtotal >= cfg.freeAbove;
+
+/* Tabela por km do painel: uma linha por km, "1 km = 10,00". Devolve a lista em centavos (1 km, 2 km, …)
+ * ou lança erro dizendo a linha errada. Os km precisam começar em 1 e seguir sem pular. */
+export function lerTabelaKm(texto) {
+  const linhas = String(texto || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!linhas.length) throw Error('Preencha a tabela de tele por km.');
+  const out = [];
+  for (const l of linhas) {
+    const m = /^(\d{1,3})\s*(?:km)?\s*[=:\-–]\s*(?:R\$\s*)?(\d{1,4}(?:[.,]\d{1,2})?)$/i.exec(l);
+    if (!m) throw Error(`Linha da tabela não entendida: "${l}". Use, por exemplo, 3 km = 15,00`);
+    const km = +m[1], c = Math.round(Number(m[2].replace(',', '.')) * 100);
+    if (km !== out.length + 1) throw Error(`A tabela precisa seguir 1 km, 2 km, 3 km… sem pular (veio ${km} km depois de ${out.length} km).`);
+    out.push(c);
+  }
+  if (out.length > 100) throw Error('A tabela vai até no máximo 100 km.');
+  return out;
+}
+export const textoTabelaKm = tiers => (tiers || []).map((c, i) => `${i + 1} km = ${(c / 100).toFixed(2).replace('.', ',')}`).join('\n');
 
 /* Tabela de taxa por bairro (storefront/config.districts = { id: { n: nome, f: centavos } })
  * em lista ordenada por nome. Entradas inválidas ficam de fora. */

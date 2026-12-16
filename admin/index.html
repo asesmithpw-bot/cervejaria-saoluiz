@@ -77,15 +77,20 @@
         <p class="small">Se o fechamento for menor que a abertura (ex.: 16:00 às 02:00), o horário passa da meia-noite.</p></fieldset>
       <fieldset><legend>Entrega</legend>
         <label class="chk"><input type="checkbox" id="cEntrega"> Fazer entregas</label>
-        <div class="dupla"><label>Até quantos km a taxa base<input id="cBaseKm" inputmode="numeric"></label><label>Taxa base (R$)<input id="cBaseFee" inputmode="decimal"></label></div>
-        <div class="dupla"><label>A cada km a mais (R$)<input id="cPerKm" inputmode="decimal"></label><label>Distância máxima (km)<input id="cMaxKm" inputmode="numeric"></label></div>
+        <label class="chk"><input type="checkbox" id="cAuto"> Calcular a tele pela distância (OpenRouteService)</label>
+        <div id="cAutoBloco">
+          <label>Tabela da tele por km (uma linha por km; km quebrado conta o km de cima)<textarea id="cTabelaKm" rows="8" spellcheck="false" placeholder="1 km = 10,00&#10;2 km = 12,00&#10;3 km = 15,00"></textarea></label>
+          <p class="small">O último km da tabela é a distância máxima de entrega. Acima dele, o site avisa que não entrega.</p>
+          <label>Tele grátis a partir de (R$; vazio = nunca)<input id="cGratis" inputmode="decimal"></label>
+        </div>
+        <div class="dupla hide"><label>Até quantos km a taxa base<input id="cBaseKm" inputmode="numeric"></label><label>Taxa base (R$)<input id="cBaseFee" inputmode="decimal"></label></div>
+        <div class="dupla hide"><label>A cada km a mais (R$)<input id="cPerKm" inputmode="decimal"></label><label>Distância máxima (km)<input id="cMaxKm" inputmode="numeric"></label></div>
         <label>Endereço de saída<input id="cOrigem" maxlength="200"></label>
         <div class="bairros"><b>Taxa por bairro</b>
-          <p class="small">Sem chave do Google Maps, o cliente escolhe o bairro no carrinho e a taxa daqui entra no pedido. Bairro fora da lista vai para o WhatsApp. Taxa 0,00 = entrega grátis.</p>
+          <p class="small">Sem a tele pela distância, o cliente escolhe o bairro no carrinho e a taxa daqui entra no pedido. Com ela ligada, a taxa do bairro vale quando o endereço não é achado no mapa. Bairro fora da lista vai para o WhatsApp. Taxa 0,00 = entrega grátis.</p>
           <div id="cBairros"></div>
           <div class="acoesEst"><button type="button" id="cAddBairro">+ Adicionar bairro</button><button type="button" id="cSugBairros">Sugerir bairros de Passo Fundo</button></div>
         </div>
-        <label>Chave do Google Maps (opcional)<input id="cMaps" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Cole aqui a chave criada no Google Cloud"></label>
         <p class="small" id="cMapsInfo"></p>
       </fieldset>
       <p class="erro" id="cErro" role="alert"></p>
@@ -96,6 +101,6 @@
 
 <dialog id="dProd"><form class="m" id="fProd" method="dialog" novalidate></form></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="../js/admin/app.js?v=20261218"></script>
+<script type="module" src="../js/admin/app.js?v=20261216t"></script>
 </body>
 </html>

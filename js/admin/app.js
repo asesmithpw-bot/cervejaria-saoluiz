@@ -3,7 +3,7 @@
  * do Firestore conferem as permissões no servidor. */
 import { db, auth, fs, fa } from '../loja/firebase.js';
 import { criarPdv } from './pdv.js?v=20261218';
-import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja } from '../loja/regras.js?v=20261218';
+import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja, lerTabelaKm, textoTabelaKm } from '../loja/regras.js?v=20261216t';
 import { isDoubleDose, doubleDoseFor } from '../pdv/double-dose.js';
 import { normalizarChavePix, tipoChavePix, textoPix } from '../loja/pix.js?v=20261215b';
 
@@ -12,6 +12,9 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200); }
 const reais = c => c == null ? '' : (c / 100).toFixed(2).replace('.', ',');
+/* Tabela sugerida da Cervejaria São Luiz (combinada com o dono em 15/12/2026): R$ 10 até 1 km … R$ 21 em 6 km,
+ * mais R$ 2 por km até 19 km e R$ 50 em 20 km. Só preenche o campo; vale depois de salvar. */
+const TABELA_KM_PADRAO = [1000, 1200, 1500, 1600, 1800, 2100, ...Array.from({ length: 13 }, (_, i) => 2300 + i * 200), 5000];
 function centavos(v, { vazio = null } = {}) {
   const s = String(v ?? '').trim().replace(/^R\$\s*/, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
   if (!s) return vazio;
@@ -375,18 +378,20 @@ function pintarLoja() {
     <input type="time" value="${esc(h.open || '')}" aria-label="Abre ${DIAS_LONGOS[d]}"><span>às</span><input type="time" value="${esc(h.close || '')}" aria-label="Fecha ${DIAS_LONGOS[d]}"></div>`; }).join('');
   const d = c.delivery;
   $('cEntrega').checked = d.enabled; $('cBaseKm').value = d.baseKm; $('cBaseFee').value = reais(d.baseFee); $('cPerKm').value = reais(d.perKm); $('cMaxKm').value = d.maxKm; $('cOrigem').value = d.origin;
-  $('cMaps').value = c.mapsKey;
+  $('cAuto').checked = d.auto === true; $('cTabelaKm').value = textoTabelaKm(d.tiers?.length ? d.tiers : TABELA_KM_PADRAO); $('cGratis').value = d.freeAbove > 0 ? reais(d.freeAbove) : '';
+  $('cAutoBloco').classList.toggle('hide', !$('cAuto').checked);
   pintarBairros(c.districts);
   const px = c.pix || {};
   $('cPixTipo').value = tipoChavePix(px.key); $('cPixChave').value = px.key || ''; $('cPixNome').value = px.name || ''; $('cPixCidade').value = px.city || 'Passo Fundo';
   $('cPixInfo').textContent = px.key ? 'Pix ativo: o cliente vê o QR Code com o valor ao finalizar.' : 'Sem chave: quem escolher Pix vai direto pro WhatsApp e a loja manda a chave.';
   const nB = Object.keys(c.districts || {}).length;
-  $('cMapsInfo').textContent = c.mapsKey ? 'Chave salva: a taxa de entrega é calculada pela distância (a tabela de bairros fica guardada, sem uso).'
-    : nB ? `Sem chave: a loja usa a taxa por bairro (${nB} bairro${nB === 1 ? '' : 's'}). Não é preciso chave.`
-    : 'Sem chave e sem bairros: a loja aceita retirada pelo site; para entrega, mostra o WhatsApp.';
+  $('cMapsInfo').textContent = d.auto === true ? `Tele pela distância ligada (até ${(d.tiers || []).length} km).${nB ? ` Endereço não achado no mapa usa a taxa do bairro (${nB} bairro${nB === 1 ? '' : 's'}).` : ''}`
+    : nB ? `A loja usa a taxa por bairro (${nB} bairro${nB === 1 ? '' : 's'}).`
+    : 'Sem tele pela distância e sem bairros: a loja aceita retirada pelo site; para entrega, mostra o WhatsApp.';
   $('cErro').textContent = ''; delete $('fLoja').dataset.editando;
 }
 $('fLoja').addEventListener('input', () => { $('fLoja').dataset.editando = '1'; });
+$('cAuto').addEventListener('change', () => $('cAutoBloco').classList.toggle('hide', !$('cAuto').checked));
 $('fLoja').addEventListener('submit', async e => {
   e.preventDefault(); $('cErro').textContent = ''; $('cSalvar').disabled = true;
   try {
@@ -402,6 +407,17 @@ $('fLoja').addEventListener('submit', async e => {
     const atual = base().delivery;
     const delivery = { ...atual, enabled: $('cEntrega').checked, baseKm: int($('cBaseKm').value, 0, 50, 'Km da taxa base'), baseFee: centavos($('cBaseFee').value, { vazio: 0 }), perKm: centavos($('cPerKm').value, { vazio: 0 }), maxKm: int($('cMaxKm').value, 1, 100, 'Distância máxima'), origin: $('cOrigem').value.trim().slice(0, 200) };
     if (delivery.origin !== atual.origin) { delivery.originLat = 0; delivery.originLng = 0; }
+    delivery.auto = $('cAuto').checked;
+    if (delivery.auto || $('cTabelaKm').value.trim()) { delivery.tiers = lerTabelaKm($('cTabelaKm').value); delivery.maxKm = delivery.tiers.length; }
+    const gratis = centavos($('cGratis').value, { vazio: 0 });
+    if (gratis == null) throw Error('Tele grátis: informe um valor em reais ou deixe vazio.');
+    delivery.freeAbove = gratis;
+    let saida = '';
+    if (delivery.auto && !(delivery.originLat && delivery.originLng)) {
+      const { acharOrigem } = await import('../loja/mapa.js?v=20261216t');
+      const o = await acharOrigem(delivery.origin);
+      delivery.originLat = o.lat; delivery.originLng = o.lng; saida = o.formatado;
+    }
     const { districts, semValor } = lerBairros();
     let pix = null;
     if ($('cPixTipo').value) {
@@ -411,10 +427,11 @@ $('fLoja').addEventListener('submit', async e => {
       if (!name || !city) throw Error('Preencha o nome do recebedor e a cidade do Pix.');
       pix = { key, name, city };
     }
-    await salvarLoja({ hours, payments: pays, ordersPaused: $('cPausado').checked, notice: $('cAviso').value.trim().slice(0, 300), minOrder: centavos($('cMinimo').value, { vazio: 0 }), pickup: $('cRetirada').checked, delivery, mapsKey: $('cMaps').value.trim().slice(0, 120), districts, pix });
+    await salvarLoja({ hours, payments: pays, ordersPaused: $('cPausado').checked, notice: $('cAviso').value.trim().slice(0, 300), minOrder: centavos($('cMinimo').value, { vazio: 0 }), pickup: $('cRetirada').checked, delivery, mapsKey: base().mapsKey || '', districts, pix });
     delete $('fLoja').dataset.editando;
     const e2 = estadoLoja(hours);
-    toast(semValor.length ? `Salvo. ${semValor.length === 1 ? '1 bairro sem taxa ficou' : `${semValor.length} bairros sem taxa ficaram`} de fora:${semValor.slice(0, 3).join(', ')}${semValor.length > 3 ? '…' : ''}` : `Salvo. Agora: ${e2.texto}`);
+    if (saida) toast(`Ponto de saída da tele: ${saida}. Confira se é a loja.`);
+    else toast(semValor.length ? `Salvo. ${semValor.length === 1 ? '1 bairro sem taxa ficou' : `${semValor.length} bairros sem taxa ficaram`} de fora:${semValor.slice(0, 3).join(', ')}${semValor.length > 3 ? '…' : ''}` : `Salvo. Agora: ${e2.texto}`);
   } catch (err) { console.error(err); $('cErro').textContent = err.message; }
   $('cSalvar').disabled = false;
 });
