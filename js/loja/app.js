@@ -5,10 +5,10 @@ import { db, auth, fs, fa } from './firebase.js';
 import { codigoPix, pixConfigurado } from './pix.js?v=20261215b';
 import {
   estadoLoja, textoHorarios, taxaEntrega, montarVitrine, categoriasDaVitrine, linhaDoCarrinho, brl, codigoPedido,
-  semAcento, telefoneValido, bairrosDaLoja, teleGratis, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
+  semAcento, telefoneValido, bairrosDaLoja, teleGratis, taxaCartao, HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO,
   saboresBaly, saborPadrao, nomeSabor, precoFardo, FARDO, DESCONTO_FARDO,
   energeticosCopao, gelosCopao, nomeEnergetico,
-} from './regras.js?v=20261216t';
+} from './regras.js?v=20261216c';
 
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -207,7 +207,9 @@ function totais() {
   const b = bairroEscolhido();
   const ent = modo === 'retirada' ? 0 : b ? (teleGratis(loja.delivery, sub) ? 0 : b.taxa)
     : entregaAutomatica() && !entregaPorBairro() ? (rota ? taxaEntrega(rota.distanciaM, loja.delivery, sub) : null) : null;
-  return { sub, ent, tot: sub + (ent || 0) };
+  // Cartão na entrega: + taxa da maquininha (já somada em ent; card guarda quanto é).
+  const card = modo === 'entrega' && ent != null ? taxaCartao(loja.delivery, pag, sub) : 0;
+  return { sub, ent: ent == null ? null : ent + card, card, tot: sub + (ent || 0) + card };
 }
 /* Tele pela distância (servidor da tele + tabela por km do painel). Se o endereço não for achado no mapa,
  * o cliente escolhe o bairro e vale a taxa fixa do bairro. */
@@ -256,7 +258,7 @@ function resumo() {
   $('fin').classList.toggle('hide', !n);
   $('tSub').textContent = brl(t.sub);
   const porBairro = modo === 'entrega' && entregaPorBairro(), outro = porBairro && $('fBairroSel').value === OUTRO, b = bairroEscolhido();
-  $('tEnt').textContent = modo === 'retirada' ? 'Retirada (sem taxa)' : t.ent != null ? taxaTexto(t.ent) : porBairro ? (outro ? 'A combinar' : 'Escolha o bairro') : entregaAutomatica() ? 'Calcule pelo endereço' : 'A combinar';
+  $('tEnt').textContent = modo === 'retirada' ? 'Retirada (sem taxa)' : t.ent != null ? taxaTexto(t.ent) + (t.card ? ` (com ${brl(t.card)} da maquininha)` : '') : porBairro ? (outro ? 'A combinar' : 'Escolha o bairro') : entregaAutomatica() ? 'Calcule pelo endereço' : 'A combinar';
   $('tTot').textContent = brl(t.tot) + (modo === 'entrega' && t.ent == null ? ' + entrega' : '');
   $('blocoEnd').classList.toggle('hide', modo !== 'entrega');
   $('lTroco').classList.toggle('hide', pag !== 'Dinheiro');
@@ -273,7 +275,7 @@ function resumo() {
   $('calcular').classList.toggle('hide', !(modo === 'entrega' && entregaAutomatica() && !entregaPorBairro()));
   $('rota').innerHTML = modo !== 'entrega' ? ''
     : porBairro ? (b ? `Entrega no bairro <b>${esc(b.nome)}</b> · taxa <b>${taxaTexto(b.taxa)}</b>` : '')
-    : rota && t.ent != null ? `Entrega para <b>${esc(rota.formatado)}</b> · ${(rota.distanciaM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km · taxa <b>${taxaTexto(t.ent)}</b>` : '';
+    : rota && t.ent != null ? `Entrega para <b>${esc(rota.formatado)}</b> · ${(rota.distanciaM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km · taxa <b>${taxaTexto(t.ent)}</b>${t.card ? ` (com ${brl(t.card)} da maquininha do cartão)` : ''}` : '';
   const bloqueio = motivoBloqueio();
   $('bloqueio').textContent = bloqueio;
   $('enviar').disabled = !!bloqueio || enviando || semMapa || autoSemRota;
@@ -387,7 +389,7 @@ async function gravarPedido() {
     customer: { name: $('fNome').value.trim().slice(0, 80), phone: $('fTel').value.replace(/[^\d+]/g, '').slice(0, 20) },
     mode: modo,
     address: modo === 'entrega' ? { street: e.rua.slice(0, 120), number: e.numero.slice(0, 20), district: (b ? b.nome : e.bairro).slice(0, 80), complement: e.complemento.slice(0, 80), reference: e.referencia.slice(0, 120), formatted: `${e.rua}, ${e.numero} - ${b ? b.nome : e.bairro}, Passo Fundo - RS`.slice(0, 200), lat: rota?.lat ?? 0, lng: rota?.lng ?? 0 } : null,
-    delivery: modo !== 'entrega' ? { distanceM: null, fee: 0 } : b ? { distanceM: null, fee: t.ent, district: b.id } : { distanceM: rota.distanciaM, fee: t.ent },
+    delivery: modo !== 'entrega' ? { distanceM: null, fee: 0 } : b ? { distanceM: null, fee: t.ent, district: b.id, ...(t.card ? { card: t.card } : {}) } : { distanceM: rota.distanciaM, fee: t.ent, ...(t.card ? { card: t.card } : {}) },
     payment: pag, changeFor: pag === 'Dinheiro' && $('fTroco').value.trim() ? centavos($('fTroco').value) : null,
     note: $('fObs').value.trim().slice(0, 300),
     items: linhas().map(l => ({ productId: l.productId, name: l.nome.slice(0, 120), unitPrice: l.preco, qty: l.qtd, ...(l.kit ? { kit: l.kit } : {}),
@@ -447,7 +449,7 @@ function textoWhatsApp(code) {
   ls.forEach(l => L.push(`• ${l.qtd}x ${l.nome} — ${brl(l.preco * l.qtd)}`));
   L.push('', `Subtotal: ${brl(t.sub)}`);
   if (modo === 'retirada') L.push('Retirada na loja');
-  else L.push(t.ent != null ? `Entrega${b ? ` (${b.nome})` : ''}: ${taxaTexto(t.ent)}` : 'Entrega: taxa a combinar');
+  else L.push(t.ent != null ? `Entrega${b ? ` (${b.nome})` : ''}: ${taxaTexto(t.ent)}${t.card ? ` (com ${brl(t.card)} da maquininha)` : ''}` : 'Entrega: taxa a combinar');
   L.push(`*Total: ${brl(t.tot)}${t.ent == null && modo === 'entrega' ? ' + entrega' : ''}*`, '');
   if (pag) L.push(`Pagamento: ${pag}${pag === 'Dinheiro' && $('fTroco').value.trim() ? ` (troco para R$ ${$('fTroco').value.trim()})` : ''}`);
   if ($('fNome').value.trim()) L.push(`Nome: ${$('fNome').value.trim()}`);

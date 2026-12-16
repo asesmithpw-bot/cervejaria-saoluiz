@@ -175,7 +175,7 @@ export function criarPdv({ fs, db, uid, online = () => globalThis.navigator?.onL
     if (pedido.delivery?.fee > 0) {
       const km = pedido.delivery.distanceM ? ` ${(pedido.delivery.distanceM / 1000).toFixed(1).replace('.', ',')} km`
         : pedido.address?.district ? ` - ${String(pedido.address.district).slice(0, 40)}` : '';
-      ops.push({ id: `${orderId}-taxa`, type: 'custom', orderId, description: `Taxa de entrega${km}`, price: pedido.delivery.fee });
+      ops.push({ id: `${orderId}-taxa`, type: 'custom', orderId, description: `Taxa de entrega${km}${pedido.delivery.card ? ' + maquininha' : ''}`.slice(0, 80), price: pedido.delivery.fee });
     }
     return { orderId, ops, avisos };
   }

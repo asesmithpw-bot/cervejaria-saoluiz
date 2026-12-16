@@ -2,8 +2,8 @@
  * configurações da loja só para o administrador. Tudo grava no banco do PDV e as regras
  * do Firestore conferem as permissões no servidor. */
 import { db, auth, fs, fa } from '../loja/firebase.js';
-import { criarPdv } from './pdv.js?v=20261218';
-import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja, lerTabelaKm, textoTabelaKm } from '../loja/regras.js?v=20261216t';
+import { criarPdv } from './pdv.js?v=20261216c';
+import { HORARIOS_PADRAO, ENTREGA_PADRAO, PAGAMENTOS_PADRAO, DIAS_LONGOS, brl, fotoProduto, slug, estadoLoja, lerTabelaKm, textoTabelaKm } from '../loja/regras.js?v=20261216c';
 import { isDoubleDose, doubleDoseFor } from '../pdv/double-dose.js';
 import { normalizarChavePix, tipoChavePix, textoPix } from '../loja/pix.js?v=20261215b';
 
@@ -148,7 +148,7 @@ function cardPedido(p) {
     <div><b>${esc(p.customer?.name)}</b> · <a href="tel:${esc(p.customer?.phone)}">${esc(p.customer?.phone)}</a> · <a href="https://wa.me/55${esc(String(p.customer?.phone || '').replace(/\D/g, '').replace(/^55/, ''))}" target="_blank" rel="noopener">WhatsApp</a></div>
     <div>${p.mode === 'entrega' ? `<b>Entrega</b> · <a href="${mapa}" target="_blank" rel="noopener">${esc(a.street)}, ${esc(a.number)}${a.complement ? ' – ' + esc(a.complement) : ''} – ${esc(a.district)}</a>${a.reference ? `<br><span class="small">Ref.: ${esc(a.reference)}</span>` : ''}<br><span class="small">${p.delivery?.distanceM ? `${(p.delivery.distanceM / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km por ruas` : `Taxa do bairro ${esc(a.district)}`}</span>` : '<b>Retirada na loja</b>'}</div>
     <div class="itensP">${p.items.map(i => `<div><span>${i.qty}x ${esc(i.name)}${i.kit ? ' <small>(kit)</small>' : ''}</span><b>${brl(i.unitPrice * i.qty)}</b></div>`).join('')}
-      ${p.delivery?.fee ? `<div><span>Taxa de entrega</span><b>${brl(p.delivery.fee)}</b></div>` : ''}
+      ${p.delivery?.fee ? `<div><span>Taxa de entrega${p.delivery.card ? ` (com ${brl(p.delivery.card)} da maquininha)` : ''}</span><b>${brl(p.delivery.fee)}</b></div>` : ''}
       <div class="t"><span>Total · ${esc(p.payment)}${p.changeFor ? ` · troco para ${brl(p.changeFor)}` : ''}</span><b>${brl(p.total)}</b></div></div>
     ${p.note ? `<div class="nota">Obs.: ${esc(p.note)}</div>` : ''}
     ${p.cancelReason ? `<div class="nota">Motivo: ${esc(p.cancelReason)}</div>` : ''}
@@ -378,7 +378,7 @@ function pintarLoja() {
     <input type="time" value="${esc(h.open || '')}" aria-label="Abre ${DIAS_LONGOS[d]}"><span>às</span><input type="time" value="${esc(h.close || '')}" aria-label="Fecha ${DIAS_LONGOS[d]}"></div>`; }).join('');
   const d = c.delivery;
   $('cEntrega').checked = d.enabled; $('cBaseKm').value = d.baseKm; $('cBaseFee').value = reais(d.baseFee); $('cPerKm').value = reais(d.perKm); $('cMaxKm').value = d.maxKm; $('cOrigem').value = d.origin;
-  $('cAuto').checked = d.auto === true; $('cTabelaKm').value = textoTabelaKm(d.tiers?.length ? d.tiers : TABELA_KM_PADRAO); $('cGratis').value = d.freeAbove > 0 ? reais(d.freeAbove) : '';
+  $('cAuto').checked = d.auto === true; $('cTabelaKm').value = textoTabelaKm(d.tiers?.length ? d.tiers : TABELA_KM_PADRAO); $('cGratis').value = d.freeAbove > 0 ? reais(d.freeAbove) : ''; $('cCartao').value = d.cardFee > 0 ? reais(d.cardFee) : '';
   $('cAutoBloco').classList.toggle('hide', !$('cAuto').checked);
   pintarBairros(c.districts);
   const px = c.pix || {};
@@ -412,6 +412,9 @@ $('fLoja').addEventListener('submit', async e => {
     const gratis = centavos($('cGratis').value, { vazio: 0 });
     if (gratis == null) throw Error('Tele grátis: informe um valor em reais ou deixe vazio.');
     delivery.freeAbove = gratis;
+    const cartao = centavos($('cCartao').value, { vazio: 0 });
+    if (cartao == null || cartao > 5000) throw Error('Taxa do cartão na entrega: informe um valor até R$ 50,00 ou deixe vazio.');
+    delivery.cardFee = cartao;
     let saida = '';
     if (delivery.auto && !(delivery.originLat && delivery.originLng)) {
       const { acharOrigem } = await import('../loja/mapa.js?v=20261216t');

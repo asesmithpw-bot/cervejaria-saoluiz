@@ -76,6 +76,10 @@ export function taxaEntrega(distM, cfg = ENTREGA_PADRAO, subtotal = 0) {
   return distM <= base ? cfg.baseFee : cfg.baseFee + cfg.perKm * Math.ceil((distM - base) / 1000);
 }
 
+/* Entrega paga com cartão: o motoboy volta com a maquininha, então soma cfg.cardFee na tele (não vale com tele grátis). */
+export const PAGAMENTOS_CARTAO = ['Cartão de débito', 'Cartão de crédito'];
+export const taxaCartao = (cfg, pagamento, subtotal) =>
+  PAGAMENTOS_CARTAO.includes(pagamento) && Number.isSafeInteger(cfg?.cardFee) && cfg.cardFee > 0 && !teleGratis(cfg, subtotal) ? cfg.cardFee : 0;
 export const teleGratis = (cfg, subtotal) => Number.isSafeInteger(cfg?.freeAbove) && cfg.freeAbove > 0 && subtotal >= cfg.freeAbove;
 
 /* Tabela por km do painel: uma linha por km, "1 km = 10,00". Devolve a lista em centavos (1 km, 2 km, …)

@@ -83,6 +83,8 @@
           <p class="small">O último km da tabela é a distância máxima de entrega. Acima dele, o site avisa que não entrega.</p>
           <label>Tele grátis a partir de (R$; vazio = nunca)<input id="cGratis" inputmode="decimal"></label>
         </div>
+        <label>Entrega paga com cartão: somar na tele (R$; vazio = nada)<input id="cCartao" inputmode="decimal"></label>
+        <p class="small">É a volta do motoboy com a maquininha. Não é cobrada quando a tele sai grátis.</p>
         <div class="dupla hide"><label>Até quantos km a taxa base<input id="cBaseKm" inputmode="numeric"></label><label>Taxa base (R$)<input id="cBaseFee" inputmode="decimal"></label></div>
         <div class="dupla hide"><label>A cada km a mais (R$)<input id="cPerKm" inputmode="decimal"></label><label>Distância máxima (km)<input id="cMaxKm" inputmode="numeric"></label></div>
         <label>Endereço de saída<input id="cOrigem" maxlength="200"></label>
@@ -101,6 +103,6 @@
 
 <dialog id="dProd"><form class="m" id="fProd" method="dialog" novalidate></form></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="../js/admin/app.js?v=20261216t"></script>
+<script type="module" src="../js/admin/app.js?v=20261216c"></script>
 </body>
 </html>
